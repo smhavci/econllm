@@ -23,6 +23,8 @@ function cubukGrafik({ baslik, altBaslik, satirlar, birim = "%", referans = null
   const genislik = ust - alt || 1;
   const konum = (deger) => ((deger - alt) / genislik) * 100;
   const sifir = konum(0);
+  // Eksi deger varsa cubuklar sifirdan iki yone uzanir; sifir noktasi ayri bir cizgiyle gosterilir.
+  const eksiVar = alt < 0;
   return el("figure", { sinif: "grafik" },
     el("figcaption", null, el("span", { sinif: "grafik_baslik", metin: baslik }), altBaslik ? el("span", { sinif: "grafik_alt", metin: altBaslik }) : null),
     el("div", { sinif: "grafik_govde", role: "list" }, gecerli.map((s) => {
@@ -34,18 +36,21 @@ function cubukGrafik({ baslik, altBaslik, satirlar, birim = "%", referans = null
         el("span", { sinif: "grafik_ad", metin: s.ad }),
         el("span", { sinif: "grafik_iz" },
           konumlu(`grafik_cubuk${s.deger < 0 ? " eksi" : ""}`, sol, en),
+          eksiVar ? konumlu("grafik_sifir", sifir) : null,
           referans ? konumlu("grafik_referans", konum(referans.deger)) : null),
         el("span", { sinif: "grafik_deger" }, sayiMetni(s.deger, birim), s.not ? el("span", { sinif: "grafik_not", metin: s.not }) : null));
     })),
-    referans ? el("p", { sinif: "grafik_aciklama" }, el("span", { sinif: "grafik_referans_ornek" }), `${referans.ad}: ${sayiMetni(referans.deger, birim)}`) : null);
+    referans || eksiVar ? el("p", { sinif: "grafik_aciklama" },
+      eksiVar ? el("span", { sinif: "grafik_aciklama_oge" }, el("span", { sinif: "grafik_sifir_ornek" }), `Solid line: 0${birim} (bars to the left are negative)`) : null,
+      referans ? el("span", { sinif: "grafik_aciklama_oge" }, el("span", { sinif: "grafik_referans_ornek" }), `Dashed line: ${referans.ad.toLowerCase()} ${sayiMetni(referans.deger, birim)}`) : null) : null);
 }
 
-const YARI = { ad: "Dashed line = half of the cases", deger: 50 };
+const YARI = { ad: "Half of the cases", deger: 50 };
 
 const CIZICILER = {
   rank_sector_relative_strength: (c) => cubukGrafik({
     baslik: `${c.sektor}: return over the last ${c.pencere_gun} trading days`, altBaslik: `${c.pencere_baslangic} → ${c.pencere_bitis}`,
-    satirlar: (c.siralama_en_zayiftan_en_gucluye || []).map((s) => ({ ad: s.hisse, deger: s.getiri_yuzde, not: `${s.medyana_fark_puan} pts vs median` })),
+    satirlar: (c.siralama_en_zayiftan_en_gucluye || []).map((s) => ({ ad: s.hisse, deger: s.getiri_yuzde, not: `${s.medyana_fark_puan > 0 ? "+" : ""}${s.medyana_fark_puan} vs median` })),
     referans: { ad: "Sector median", deger: c.sektor_medyan_getiri_yuzde },
   }),
   detect_reversal_events: (c) => cubukGrafik({
