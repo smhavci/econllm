@@ -1,6 +1,6 @@
 {
  "proje": "CSE-481 Engineering Economics - Integrated BIST 100 Agentic Financial Analytics Harness",
- "olusturma_zamani_utc": "2026-11-30T17:31:19+00:00",
+ "olusturma_zamani_utc": "2026-11-30T17:42:14+00:00",
  "veri_donemi": {
   "baslangic": "2024-01-01",
   "kesim_tarihi": "2026-09-10"
@@ -331,8 +331,8 @@
    },
    {
     "yol": "src/econllm/arayuz/sayfa/icerik.css",
-    "boyut_bayt": 15302,
-    "sha256": "f59bbac6044e22ec4fa1c40a971d6999bc1c2daa0518d593f1bacb7431f44f46"
+    "boyut_bayt": 15465,
+    "sha256": "9052178e13e439d342862d8253db91345e413726e20976472b6311ef18cdc7c3"
    },
    {
     "yol": "src/econllm/arayuz/sayfa/ikon.js",
