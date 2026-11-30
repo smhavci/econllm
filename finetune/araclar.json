@@ -1,0 +1,587 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_stock_history",
+   "description": "Bir hissenin tarih araligindaki gunluk fiyat/hacim (OHLCV) ozetini ve veri ust bilgisini getirir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu, or. 'THYAO'."
+     },
+     "start": {
+      "type": "string",
+      "description": "Baslangic, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Bitis, YYYY-AA-GG."
+     }
+    },
+    "required": [
+     "ticker"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_index_history",
+   "description": "Karsilastirma endeksinin (XU100 / BIST 100) tarih araligindaki ozetini getirir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "index": {
+      "type": "string",
+      "description": "Endeks kodu. Yalniz 'XU100' desteklenir."
+     },
+     "start": {
+      "type": "string",
+      "description": "Baslangic, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Bitis, YYYY-AA-GG."
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "check_data_quality",
+   "description": "Analizde kullanilacak hisselerin verisini denetler: eksik/bayat fiyat, bozuk gecmis, asiri gunluk hareket, bilanco-fiyat donem uyumu ve kesim tarihi (ileriye bakma) kontrolleri. Sonuc: PASS, PASS_WITH_WARNINGS, INVESTIGATE, ANALYSIS_UNSAFE ya da HARD_BLOCK. Her analizde hesap araclarindan ONCE cagrilmasi zorunludur.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tickers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Denetlenecek hisseler."
+     },
+     "start": {
+      "type": "string",
+      "description": "Analiz donemi baslangici, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Analiz donemi bitisi, YYYY-AA-GG."
+     },
+     "needs_fundamentals": {
+      "type": "boolean",
+      "description": "Analiz bilanco verisi kullanacaksa true."
+     }
+    },
+    "required": [
+     "tickers"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "calculate_indicators",
+   "description": "Bir hissenin belirli bir tarihteki teknik gosterge degerlerini ve durumlarini hesaplar: SMA, EMA, KAMA, RSI, MACD, Bollinger, ATR, Supertrend, Ichimoku. Teknik analiz sorularinda olay taramasindan ONCE cagrilir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu, or. 'ASELS'."
+     },
+     "start": {
+      "type": "string",
+      "description": "Donem baslangici, YYYY-AA-GG. Varsayilan 2024-01-01."
+     },
+     "end": {
+      "type": "string",
+      "description": "Gostergelerin okunacagi tarih, YYYY-AA-GG. Varsayilan 2026-09-10."
+     }
+    },
+    "required": [
+     "ticker"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "detect_reversal_events",
+   "description": "Bir hissede teknik olaylari (or. alt Bollinger bandina dokunus) tarihleriyle bulur; her olaydan sonraki 1/3/5/10 gunluk getirileri, basarili/basarisiz sayilarini, birlesik kosul karsilastirmasini ve piyasa rejimine gore kirilimi verir. Ileri getirisi tamamlanmamis olaylari istatistige KATMAZ ve ayrica bildirir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu, or. 'ASELS'."
+     },
+     "event_type": {
+      "type": "string",
+      "enum": [
+       "bollinger_lower_touch",
+       "bollinger_upper_touch",
+       "bollinger_middle_test",
+       "rsi_trough",
+       "rsi_peak",
+       "supertrend_flip_up",
+       "supertrend_flip_down",
+       "kama_cross_up",
+       "kama_cross_down",
+       "kama_slope_up",
+       "kama_slope_down",
+       "ichimoku_breakout_up",
+       "ichimoku_breakdown",
+       "ichimoku_cloud_rejection",
+       "ichimoku_return_into_cloud"
+      ],
+      "description": "Olay turu."
+     },
+     "start": {
+      "type": "string",
+      "description": "Donem baslangici, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Donem bitisi, YYYY-AA-GG."
+     },
+     "horizons": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Ileri getiri ufuklari (gun). Varsayilan [1,3,5,10]."
+     }
+    },
+    "required": [
+     "ticker",
+     "event_type"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "find_support_resistance",
+   "description": "Bir hissenin pivot noktalarini kumeleyerek destek ve direnc bolgelerini bulur: seviye, dokunus sayisi, son dokunus tarihi ve dokunus sonrasi donus gucu.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu."
+     },
+     "start": {
+      "type": "string",
+      "description": "Baslangic, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Bitis, YYYY-AA-GG."
+     },
+     "tolerance": {
+      "type": "number",
+      "description": "Kumeleme toleransi (yuzde). Varsayilan 2.0."
+     }
+    },
+    "required": [
+     "ticker"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "rank_sector_relative_strength",
+   "description": "Bir sektordeki (emsal grubundaki) hisselerin son N islem gunundeki getirilerini, sektor medyanina farkini (lag score) ve siralamasini verir. Sektorun gerisinde kalan ve lider hisseyi bulmak icin kullanilir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sector": {
+      "type": "string",
+      "description": "Sektor adi, or. 'perakende', 'bankacilik', 'otomotiv'."
+     },
+     "tickers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Soruda hisseler acikca sayildiysa o hisseler, or. ['BIMAS','MGROS','MAVI']."
+     },
+     "horizon": {
+      "type": "integer",
+      "description": "Getiri penceresi, islem gunu. Varsayilan 20."
+     },
+     "end": {
+      "type": "string",
+      "description": "Analiz tarihi, YYYY-AA-GG. Varsayilan kesim tarihi 2026-09-10."
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "test_weekday_pattern",
+   "description": "Bir hissede haftanin gunu / cok gunlu oruntuyu test eder (or. Pzt-Sal-Car dusus, ardindan Per-Cum yukselis). Gerceklesme sayisi, ortalama ve medyan getiri, kosulsuz getiriyle karsilastirma, islem maliyeti sonrasi sonuc verir. Orneklem ici ve orneklem disi donemleri AYRI raporlar.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu, or. 'THYAO'."
+     },
+     "condition_days": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "MON",
+        "TUE",
+        "WED",
+        "THU",
+        "FRI"
+       ]
+      },
+      "description": "Kosul gunleri, or. ['MON','TUE','WED']."
+     },
+     "condition_direction": {
+      "type": "string",
+      "enum": [
+       "down",
+       "up"
+      ],
+      "description": "Kosul gunlerinin toplam yonu."
+     },
+     "target_days": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "MON",
+        "TUE",
+        "WED",
+        "THU",
+        "FRI"
+       ]
+      },
+      "description": "Hedef gunler, or. ['THU','FRI']."
+     },
+     "target_direction": {
+      "type": "string",
+      "enum": [
+       "down",
+       "up"
+      ],
+      "description": "Hedef gunlerde beklenen yon."
+     },
+     "start": {
+      "type": "string",
+      "description": "Orneklem ici baslangic, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Orneklem ici bitis, YYYY-AA-GG."
+     },
+     "oos_start": {
+      "type": "string",
+      "description": "Orneklem disi baslangic (varsa), YYYY-AA-GG."
+     },
+     "oos_end": {
+      "type": "string",
+      "description": "Orneklem disi bitis (varsa), YYYY-AA-GG."
+     }
+    },
+    "required": [
+     "ticker",
+     "condition_days",
+     "condition_direction",
+     "target_days",
+     "target_direction"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_fundamental_metrics",
+   "description": "Bir hissenin, verilen tarih araliginda KAP'ta ACIKLANMIS ceyreklik bilancolarindan temel gostergeleri getirir: FAVOK marji, Net Borc/FAVOK, net kar marji, ROE, cari oran, buyume. Her ceyrek icin ceyrek sonu degil KAP aciklama zamani verilir (point-in-time).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu, or. 'TUPRS'."
+     },
+     "start": {
+      "type": "string",
+      "description": "Aciklama tarihi araliginin baslangici, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Aciklama tarihi araliginin bitisi, YYYY-AA-GG."
+     }
+    },
+    "required": [
+     "ticker"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "calculate_fundamental_change",
+   "description": "Bir hissenin her bilanco aciklamasinda temel gostergelerin onceki ceyrege ve gecen yila gore degisimini, aciklama sonrasi 1/5/20 gunluk getirileri ve XU100'e ve sektor sepetine gore anormal getirileri hesaplar. Iyilesen ve kotulesen ceyreklerin fiyat tepkisini karsilastirir. Tamamlanmamis getiri pencerelerini eksik veri olarak isaretler.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu, or. 'TUPRS'."
+     },
+     "start": {
+      "type": "string",
+      "description": "Aciklama tarihi araliginin baslangici, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Aciklama tarihi araliginin bitisi, YYYY-AA-GG."
+     },
+     "horizons": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Getiri ufuklari (gun). Varsayilan [1,5,20]."
+     }
+    },
+    "required": [
+     "ticker"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_macro_context",
+   "description": "Verilen tarih araligi icin makro baglami getirir: USD/TRY, EUR/TRY, TCMB politika faizi, TUFE (TUIK) ve Fed faiz araligi; yayin tarihleriyle. 'ticker' verilirse kur degisimi ile o hissenin getirisi arasindaki TARIHSEL iliskiyi de hesaplar (kurun yukseldigi haftalarda hisse kac kez yukseldi/dustu).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "string",
+      "description": "Donem baslangici, YYYY-AA-GG. Varsayilan 2024-01-01."
+     },
+     "end": {
+      "type": "string",
+      "description": "Donem bitisi, YYYY-AA-GG. Varsayilan 2026-09-10."
+     },
+     "ticker": {
+      "type": "string",
+      "description": "Kur-hisse iliskisi istenen hisse kodu (istege bagli), or. 'EREGL'."
+     },
+     "fx": {
+      "type": "string",
+      "enum": [
+       "USDTRY",
+       "EURTRY"
+      ],
+      "description": "Iliski icin kur. Varsayilan USDTRY."
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_news_events",
+   "description": "Bir hisse ya da konu icin, tarih araligindaki zaman damgali haber/bildirim olaylarini getirir (kaynak ve yayin zamaniyla). Olaylar baglam kanitidir; sayisal piyasa verisinin yerine gecmez.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "description": "Hisse kodu (istege bagli)."
+     },
+     "topic": {
+      "type": "string",
+      "description": "Konu etiketi, or. 'bilanco', 'kur', 'faiz' (istege bagli)."
+     },
+     "start": {
+      "type": "string",
+      "description": "Baslangic, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Bitis, YYYY-AA-GG."
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_speech_features",
+   "description": "Onceden yaziya dokulmus bir kamuya acik finans videosunun konu, iddia ve durus etiketlerini kaynak ve zaman damgasiyla getirir. Uzman yorumu baglam kanitidir, dogrulanmis gercek degildir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "source_id": {
+      "type": "string",
+      "description": "Kaynak kimligi. Bos birakilirsa mevcut kaynaklar listelenir."
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "build_evidence_bundle",
+   "description": "Kayitli bir analizin kanit paketini getirir: gozlenen tum kanitlar (tam kume) ve sonucu gerekcelendirmek icin kullanilan kanitlar (taahhut edilen kume). Canli analizde bu paket BUILD_EVIDENCE durumunda harness tarafindan derlenir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "analysis_id": {
+      "type": "string",
+      "description": "Analiz kimligi (iz kaydindaki 'analiz_kimligi')."
+     }
+    },
+    "required": [
+     "analysis_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "run_backtest",
+   "description": "Bir kurali gecmis veride test eder ve performans + olay ozetini verir. Stratejiler: 'sector_laggard_catch_up' (sektor medyaninin gerisinde kalan hisse sonraki 5/10/20 gunde farki kapatti mi; isabet orani ve yanlis pozitifler), 'technical_event' (bir teknik olaydan sonra islem), 'weekday_pattern' (haftanin gunu oruntusu). Islem maliyeti ve kayma dahildir; XU100 ve al-tut ile karsilastirir. Guclu bir sonuc (aday etiketi) vermeden ONCE cagrilmalidir.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "sector_laggard_catch_up",
+       "technical_event",
+       "weekday_pattern"
+      ],
+      "description": "Test edilecek strateji."
+     },
+     "ticker": {
+      "type": "string",
+      "description": "Odak hisse, or. 'MAVI'."
+     },
+     "sector": {
+      "type": "string",
+      "description": "sector_laggard_catch_up icin sektor adi."
+     },
+     "tickers": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "sector_laggard_catch_up icin emsal hisseler."
+     },
+     "start": {
+      "type": "string",
+      "description": "Test donemi baslangici, YYYY-AA-GG."
+     },
+     "end": {
+      "type": "string",
+      "description": "Test donemi bitisi, YYYY-AA-GG."
+     },
+     "horizons": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Elde tutma sureleri (gun). Varsayilan [5,10,20]."
+     },
+     "lookback": {
+      "type": "integer",
+      "description": "Geride kalma olcum penceresi (gun). Varsayilan 20."
+     },
+     "min_lag": {
+      "type": "number",
+      "description": "Geride kalma esigi (yuzde puan, pozitif sayi). Verilmezse odak hissenin bitis tarihindeki farki kullanilir."
+     },
+     "event_type": {
+      "type": "string",
+      "enum": [
+       "bollinger_lower_touch",
+       "bollinger_upper_touch",
+       "bollinger_middle_test",
+       "rsi_trough",
+       "rsi_peak",
+       "supertrend_flip_up",
+       "supertrend_flip_down",
+       "kama_cross_up",
+       "kama_cross_down",
+       "kama_slope_up",
+       "kama_slope_down",
+       "ichimoku_breakout_up",
+       "ichimoku_breakdown",
+       "ichimoku_cloud_rejection",
+       "ichimoku_return_into_cloud"
+      ],
+      "description": "technical_event icin olay turu."
+     },
+     "condition_days": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "weekday_pattern icin kosul gunleri."
+     },
+     "condition_direction": {
+      "type": "string",
+      "enum": [
+       "down",
+       "up"
+      ]
+     },
+     "target_days": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "weekday_pattern icin hedef gunler."
+     },
+     "target_direction": {
+      "type": "string",
+      "enum": [
+       "down",
+       "up"
+      ]
+     }
+    },
+    "required": [
+     "strategy"
+    ]
+   }
+  }
+ }
+]

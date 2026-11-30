@@ -1,0 +1,27 @@
+{
+  "kayit": "degerlendirme/tam/20261128T053833_ed1ff939.json",
+  "kaynak_sha256": "eb0c58289795997737fa8d200c6ca37b5ca3f1451399f0c71b757388769a3f38",
+  "zaman": "2026-11-30T16:54:34.185+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "For TCELL, 9 quarters of balance sheet data were released between 2024-01-01 and 2026-03-31; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin decreased from 45.52% in the first announcement (2023/Q4, KAP 2024-03-20 19:44) to 43.34% in the last announcement (2025/Q4, KAP 2026-03-05 18:47); Net Debt/EBITDA decreased from 0.54 to 0.5 during the same period (E12) (E20). There are 4 improved, 1 mixed, and 4 deteriorated announcements compared to the previous quarter. In the improved quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based -1.45 points, sector-based -1.32 points; 5 days XU100-based 1.54 points, sector-based -2.37 points; 20 days XU100-based 0.85 points, sector-based 0.31 points (E21). In the deteriorated quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based -0.56 points, sector-based 0.28 points; 5 days XU100-based -1.03 points, sector-based -0.94 points; 20 days XU100-based -1.61 points, sector-based -8.32 points (E23). The abnormal return over 5 days XU100-based is better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. Missing data: 2025/Q4 (announcement 2026-03-05 18:47; incomplete: [20] days) (E24). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E25). The number of announcements in each class is below the threshold, so the results are based on a small sample (E27, E28, E29).",
+    "uyarilar": [
+      "Historical association does not imply causation; improved balance sheets do not mean prices will rise.",
+      "Some return windows in the last announcement were not completed as of the analysis date; marked as missing data and not included in the averages.",
+      "Small sample: number of announcements per class is below 10."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:54:34.185+03:00",
+      "sure_sn": 28.46,
+      "ham_cikti": "{\"explanation\": \"For TCELL, 9 quarters of balance sheet data were released between 2024-01-01 and 2026-03-31; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin decreased from 45.52% in the first announcement (2023/Q4, KAP 2024-03-20 19:44) to 43.34% in the last announcement (2025/Q4, KAP 2026-03-05 18:47); Net Debt/EBITDA decreased from 0.54 to 0.5 during the same period (E12) (E20). There are 4 improved, 1 mixed, and 4 deteriorated announcements compared to the previous quarter. In the improved quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based -1.45 points, sector-based -1.32 points; 5 days XU100-based 1.54 points, sector-based -2.37 points; 20 days XU100-based 0.85 points, sector-based 0.31 points (E21). In the deteriorated quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based -0.56 points, sector-based 0.28 points; 5 days XU100-based -1.03 points, sector-based -0.94 points; 20 days XU100-based -1.61 points, sector-based -8.32 points (E23). The abnormal return over 5 days XU100-based is better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. Missing data: 2025/Q4 (announcement 2026-03-05 18:47; incomplete: [20] days) (E24). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E25). The number of announcements in each class is below the threshold, so the results are based on a small sample (E27, E28, E29).\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Some return windows in the last announcement were not completed as of the analysis date; marked as missing data and not included in the averages.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 1012,
+      "cikti_token": 605
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+ "ufuk_gun": 10,
+ "varsayimlar": {
+  "sinyal_kaydirma_gun": 1,
+  "giris_cikis": "Sinyal t gunu kapanisinda olusur; giris t+1 kapanisi, cikis ufuk kadar islem gunu sonra kapanis.",
+  "tek_yon_komisyon_yuzde": 0.1,
+  "tek_yon_kayma_yuzde": 0.05,
+  "gidis_donus_maliyet_yuzde": 0.3
+ },
+ "donemler": {
+  "egitim (2024-01-01 - 2025-06-30)": {
+   "A": {
+    "sinyal": 386,
+    "istatistik_disi": 13,
+    "islem_sayisi": 373,
+    "ortalama_brut_getiri_yuzde": 1.07,
+    "ortalama_net_getiri_yuzde": 0.77,
+    "medyan_net_getiri_yuzde": 0.52,
+    "kazanma_orani_yuzde": 53.35,
+    "bilesik_net_getiri_yuzde": 564.16,
+    "azami_dusus_yuzde": -93.95,
+    "sharpe": 0.53,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.41,
+    "xu100_farki_puan": -0.64
+   },
+   "B": {
+    "sinyal": 122,
+    "istatistik_disi": 3,
+    "islem_sayisi": 119,
+    "ortalama_brut_getiri_yuzde": 0.65,
+    "ortalama_net_getiri_yuzde": 0.35,
+    "medyan_net_getiri_yuzde": 0.75,
+    "kazanma_orani_yuzde": 56.3,
+    "bilesik_net_getiri_yuzde": 8.38,
+    "azami_dusus_yuzde": -65.8,
+    "sharpe": 0.23,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.09,
+    "xu100_farki_puan": -0.73
+   },
+   "C": {
+    "sinyal": 73,
+    "istatistik_disi": 1,
+    "islem_sayisi": 72,
+    "ortalama_brut_getiri_yuzde": 0.91,
+    "ortalama_net_getiri_yuzde": 0.61,
+    "medyan_net_getiri_yuzde": 0.9,
+    "kazanma_orani_yuzde": 59.72,
+    "bilesik_net_getiri_yuzde": 27.64,
+    "azami_dusus_yuzde": -55.35,
+    "sharpe": 0.41,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.32,
+    "xu100_farki_puan": -0.71
+   },
+   "D": {
+    "sinyal": 73,
+    "istatistik_disi": 1,
+    "islem_sayisi": 72,
+    "ortalama_brut_getiri_yuzde": 0.91,
+    "ortalama_net_getiri_yuzde": 0.61,
+    "medyan_net_getiri_yuzde": 0.9,
+    "kazanma_orani_yuzde": 59.72,
+    "bilesik_net_getiri_yuzde": 27.64,
+    "azami_dusus_yuzde": -55.35,
+    "sharpe": 0.41,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.32,
+    "xu100_farki_puan": -0.71
+   },
+   "E": {
+    "sinyal": 70,
+    "istatistik_disi": 1,
+    "islem_sayisi": 69,
+    "ortalama_brut_getiri_yuzde": 0.81,
+    "ortalama_net_getiri_yuzde": 0.51,
+    "medyan_net_getiri_yuzde": 0.77,
+    "kazanma_orani_yuzde": 59.42,
+    "bilesik_net_getiri_yuzde": 17.25,
+    "azami_dusus_yuzde": -55.35,
+    "sharpe": 0.34,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.35,
+    "xu100_farki_puan": -0.83
+   }
+  },
+  "sinama (2025-07-01 - 2026-09-10)": {
+   "A": {
+    "sinyal": 305,
+    "istatistik_disi": 13,
+    "islem_sayisi": 292,
+    "ortalama_brut_getiri_yuzde": 2.4,
+    "ortalama_net_getiri_yuzde": 2.1,
+    "medyan_net_getiri_yuzde": 1.4,
+    "kazanma_orani_yuzde": 58.56,
+    "bilesik_net_getiri_yuzde": 22837.6,
+    "azami_dusus_yuzde": -53.81,
+    "sharpe": 1.56,
+    "xu100_ayni_pencere_ortalama_yuzde": 2.26,
+    "xu100_farki_puan": -0.16
+   },
+   "B": {
+    "sinyal": 106,
+    "istatistik_disi": 3,
+    "islem_sayisi": 103,
+    "ortalama_brut_getiri_yuzde": 2.07,
+    "ortalama_net_getiri_yuzde": 1.77,
+    "medyan_net_getiri_yuzde": 0.22,
+    "kazanma_orani_yuzde": 54.37,
+    "bilesik_net_getiri_yuzde": 382.44,
+    "azami_dusus_yuzde": -32.65,
+    "sharpe": 1.28,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.24,
+    "xu100_farki_puan": 0.52
+   },
+   "C": {
+    "sinyal": 73,
+    "istatistik_disi": 3,
+    "islem_sayisi": 70,
+    "ortalama_brut_getiri_yuzde": 1.86,
+    "ortalama_net_getiri_yuzde": 1.56,
+    "medyan_net_getiri_yuzde": 0.09,
+    "kazanma_orani_yuzde": 52.86,
+    "bilesik_net_getiri_yuzde": 151.34,
+    "azami_dusus_yuzde": -34.21,
+    "sharpe": 1.11,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.01,
+    "xu100_farki_puan": 0.55
+   },
+   "D": {
+    "sinyal": 73,
+    "istatistik_disi": 3,
+    "islem_sayisi": 70,
+    "ortalama_brut_getiri_yuzde": 1.86,
+    "ortalama_net_getiri_yuzde": 1.56,
+    "medyan_net_getiri_yuzde": 0.09,
+    "kazanma_orani_yuzde": 52.86,
+    "bilesik_net_getiri_yuzde": 151.34,
+    "azami_dusus_yuzde": -34.21,
+    "sharpe": 1.11,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.01,
+    "xu100_farki_puan": 0.55
+   },
+   "E": {
+    "sinyal": 73,
+    "istatistik_disi": 3,
+    "islem_sayisi": 70,
+    "ortalama_brut_getiri_yuzde": 1.86,
+    "ortalama_net_getiri_yuzde": 1.56,
+    "medyan_net_getiri_yuzde": 0.09,
+    "kazanma_orani_yuzde": 52.86,
+    "bilesik_net_getiri_yuzde": 151.34,
+    "azami_dusus_yuzde": -34.21,
+    "sharpe": 1.11,
+    "xu100_ayni_pencere_ortalama_yuzde": 1.01,
+    "xu100_farki_puan": 0.55
+   }
+  }
+ }
+}

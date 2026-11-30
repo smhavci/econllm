@@ -1,0 +1,46 @@
+{
+  "kayit": "degerlendirme/tam/20261128T053034_c9d64c3e.json",
+  "kaynak_sha256": "d65a87063f6b015f2004c8a0c36d33f1a005a7dd8bb9c601d969a8706c3e115c",
+  "zaman": "2026-11-30T16:56:57.147+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "For FROTO, 5 quarterly balance sheets were released between 2025-07-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E3). The EBITDA margin dropped from 6.46% in the first announcement (2025/Q2, KAP 2025-07-30 19:56) to 4.51% in the last announcement (2026/Q2, KAP 2026-08-04 21:38); Net Debt/EBITDA rose from 1.55 to 2.07 during the same period (E9) (E13). There is 1 improved, 1 mixed, and 3 deteriorated classification compared to the previous quarter. In the improved quarters (1 announcement), the average abnormal return after announcement: 1 day XU100-based -1.48 points, sector-based -0.62 points; 5 days XU100-based 4.63 points, sector-based 4.2 points; 20 days XU100-based 11.84 points, sector-based 13.46 points (E14). In the deteriorated quarters (3 announcements), the average abnormal return after announcement: 1 day XU100-based -1.74 points, sector-based 0.21 points; 5 days XU100-based 1.55 points, sector-based 2.73 points; 20 days XU100-based -4.15 points, sector-based 2.44 points (E16). The abnormal return over 5 days is better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E17). These results only indicate historical co-occurrence; it cannot be stated that improved balance sheets increase prices (E18). The number of announcements in each class is below the threshold, so the results contain a small sample size bias (E19, E20, E21).",
+    "uyarilar": [
+      "Historical association does not imply causation; improved balance sheets do not mean prices will rise.",
+      "Small sample: number of announcements per class is below 10."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "1",
+          "100",
+          "20",
+          "5"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 1, 100, 20, 5"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:56:36.596+03:00",
+      "sure_sn": 23.3,
+      "ham_cikti": "{\"explanation\": \"For FROTO, 5 quarterly balance sheets were released between 2025-07-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E3). The EBITDA margin dropped from 6.46% in the first announcement (2025/Q2, KAP 2025-07-30 19:56) to 4.51% in the last announcement (2026/Q2, KAP 2026-08-04 21:38); Net Debt/EBITDA rose from 1.55 to 2.07 during the same period (E9) (E13). There is 1 improved, 1 mixed, and 3 deteriorated classification compared to the previous quarter. In the improved quarters (1 announcement), the average abnormal return after announcement: 1 day XU100-based -1.48 points, sector-based -0.62 points; 5 days XU100-based 4.63 points, sector-based 4.2 points; 20 days XU100-based 11.84 points, sector-based 13.46 points (E14). In the deteriorated quarters (3 announcements), the average abnormal return after announcement: 1 day XU100-based -1.74 points, sector-based 0.21 points; 5 days XU100-based 1.55 points, sector-based 2.73 points; 20 days XU100-based -4.15 points, sector-based 2.44 points (E16). The abnormal return over 5 days is better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E17). These results only indicate historical co-occurrence; it cannot be stated that improved balance sheets increase prices (E18). The number of announcements in each class is below the threshold, so the results contain a small sample size bias (E19, E20, E21).\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 949,
+      "cikti_token": 544
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:56:57.147+03:00",
+      "sure_sn": 20.55,
+      "ham_cikti": "{\"explanation\": \"For FROTO, 5 quarterly balance sheets were released between 2025-07-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E3). The EBITDA margin dropped from 6.46% in the first announcement (2025/Q2, KAP 2025-07-30 19:56) to 4.51% in the last announcement (2026/Q2, KAP 2026-08-04 21:38); Net Debt/EBITDA rose from 1.55 to 2.07 during the same period (E9) (E13). There is 1 improved, 1 mixed, and 3 deteriorated classification compared to the previous quarter. In the improved quarters (1 announcement), the average abnormal return after announcement: 1 day XU100-based -1.48 points, sector-based -0.62 points; 5 days XU100-based 4.63 points, sector-based 4.2 points; 20 days XU100-based 11.84 points, sector-based 13.46 points (E14). In the deteriorated quarters (3 announcements), the average abnormal return after announcement: 1 day XU100-based -1.74 points, sector-based 0.21 points; 5 days XU100-based 1.55 points, sector-based 2.73 points; 20 days XU100-based -4.15 points, sector-based 2.44 points (E16). The abnormal return over 5 days is better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E17). These results only indicate historical co-occurrence; it cannot be stated that improved balance sheets increase prices (E18). The number of announcements in each class is below the threshold, so the results contain a small sample size bias (E19, E20, E21).\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 1549,
+      "cikti_token": 544
+    }
+  ]
+}

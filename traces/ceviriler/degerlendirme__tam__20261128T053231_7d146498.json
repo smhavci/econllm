@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T053231_7d146498.json",
+  "kaynak_sha256": "35c89c7b7f78c5ab50fa1028ef93008c4a0a6041822473c016212119565434ae",
+  "zaman": "2026-11-30T16:56:13.287+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "For TUPRS, 11 quarters of balance sheets were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 12.37% in the first announcement (2023/Q4, KAP 2024-03-04 19:33) to 13.71% in the last announcement (2026/Q2, KAP 2026-08-04 18:24); Net Debt/EBITDA decreased from -0.65 to -1.12 over the same period (E14) (E24). There are 5 improved, 4 mixed, and 2 deteriorated announcements compared to the previous quarter. In the improved quarters (5 announcements), the average abnormal return after announcement: 1 day XU100-based 1.39 points, sector-based 1.5 points; 5 days XU100-based 3.16 points, sector-based 4.81 points; 20 days XU100-based 5.69 points, sector-based 2.29 points (E25). In the deteriorated quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based -2.06 points, sector-based -2.75 points; 5 days XU100-based -3.16 points, sector-based -3.98 points; 20 days XU100-based 5.17 points, sector-based 7.29 points (E27). The abnormal returns over 5 days XU100-based are better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods for 1, 5, and 20 days have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results include a small sample warning (E30, E31, E32).",
+    "uyarilar": [
+      "Historical relationship does not imply causation; improvement in balance sheet does not mean price will rise.",
+      "Small sample: number of announcements per class is below 10."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:56:13.287+03:00",
+      "sure_sn": 20.54,
+      "ham_cikti": "{\"explanation\": \"For TUPRS, 11 quarters of balance sheets were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 12.37% in the first announcement (2023/Q4, KAP 2024-03-04 19:33) to 13.71% in the last announcement (2026/Q2, KAP 2026-08-04 18:24); Net Debt/EBITDA decreased from -0.65 to -1.12 over the same period (E14) (E24). There are 5 improved, 4 mixed, and 2 deteriorated announcements compared to the previous quarter. In the improved quarters (5 announcements), the average abnormal return after announcement: 1 day XU100-based 1.39 points, sector-based 1.5 points; 5 days XU100-based 3.16 points, sector-based 4.81 points; 20 days XU100-based 5.69 points, sector-based 2.29 points (E25). In the deteriorated quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based -2.06 points, sector-based -2.75 points; 5 days XU100-based -3.16 points, sector-based -3.98 points; 20 days XU100-based 5.17 points, sector-based 7.29 points (E27). The abnormal returns over 5 days XU100-based are better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods for 1, 5, and 20 days have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results include a small sample warning (E30, E31, E32).\", \"warnings\": [\"Historical relationship does not imply causation; improvement in balance sheet does not mean price will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 952,
+      "cikti_token": 563
+    }
+  ]
+}

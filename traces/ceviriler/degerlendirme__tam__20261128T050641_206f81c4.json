@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T050641_206f81c4.json",
+  "kaynak_sha256": "aced68c2b9bcffa4dfd177c1961a28d397226cf77d3b340a352a225d7d6cb11e",
+  "zaman": "2026-11-30T17:03:47.460+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "In the retail sector (BIMAS, MGROS, MAVI, SOKM), the median return over the last 10 trading days (2026-06-16 - 2026-06-30) was %-6.33 (E5). The stock most behind the median, MAVI, returned %-10.3, a gap of -3.97 points from the median. The leader MGROS delivered %4.15 return (E6). In backtest (2024-01-01 - 2026-06-30), MAVI was 3.97 points behind the median in 37 instances (focus stock: MAVI) (E18). Within 5 days, 37 events resulted in 17 outcomes where the gap closed (hit rate %45.95); 20 events saw the stock remain behind (false positive %54.05), median relative return -0.43 points (E19). Within 10 days, 36 events resulted in 17 outcomes where the gap closed (hit rate %47.22); 19 events saw the stock remain behind (false positive %52.78), median relative return -0.15 points (E20). Within 20 days, 36 events resulted in 17 outcomes where the gap closed (hit rate %47.22); 19 events saw the stock remain behind (false positive %52.78), median relative return -0.14 points (E21). Including transaction costs, the average net return over 20 days was %-0.4, win rate %52.78, maximum drawdown %-44.57, and gap to XU100 -1.18 points (E24). For MAVI, the most recent quarter (2026/Q1, KAP 2026-06-09 18:18) showed an EBITDA margin of %19.01 (previous quarter %17.16), and Net Debt/EBITDA -0.39 (previous -0.46) (E12) (E11). Macro environment: USD/TRY changed %0.77 during the same period (E13), TCMB policy rate ended the period at %37.0 (E15); macro data does not alone explain the lag. No significant deterioration is observed in fundamental indicators, so the lag may be temporary; however, this is not certain. Historical hit rate and fundamental outlook are not strong enough to support the POTENTIAL_CATCH_UP_CANDIDATE label; stock monitoring (WATCH) status is maintained.",
+    "uyarilar": [
+      "Backtest results do not guarantee future returns.",
+      "This output is not investment advice."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:03:47.460+03:00",
+      "sure_sn": 29.15,
+      "ham_cikti": "{\"explanation\": \"In the retail sector (BIMAS, MGROS, MAVI, SOKM), the median return over the last 10 trading days (2026-06-16 - 2026-06-30) was %-6.33 (E5). The stock most behind the median, MAVI, returned %-10.3, a gap of -3.97 points from the median. The leader MGROS delivered %4.15 return (E6). In backtest (2024-01-01 - 2026-06-30), MAVI was 3.97 points behind the median in 37 instances (focus stock: MAVI) (E18). Within 5 days, 37 events resulted in 17 outcomes where the gap closed (hit rate %45.95); 20 events saw the stock remain behind (false positive %54.05), median relative return -0.43 points (E19). Within 10 days, 36 events resulted in 17 outcomes where the gap closed (hit rate %47.22); 19 events saw the stock remain behind (false positive %52.78), median relative return -0.15 points (E20). Within 20 days, 36 events resulted in 17 outcomes where the gap closed (hit rate %47.22); 19 events saw the stock remain behind (false positive %52.78), median relative return -0.14 points (E21). Including transaction costs, the average net return over 20 days was %-0.4, win rate %52.78, maximum drawdown %-44.57, and gap to XU100 -1.18 points (E24). For MAVI, the most recent quarter (2026/Q1, KAP 2026-06-09 18:18) showed an EBITDA margin of %19.01 (previous quarter %17.16), and Net Debt/EBITDA -0.39 (previous -0.46) (E12) (E11). Macro environment: USD/TRY changed %0.77 during the same period (E13), TCMB policy rate ended the period at %37.0 (E15); macro data does not alone explain the lag. No significant deterioration is observed in fundamental indicators, so the lag may be temporary; however, this is not certain. Historical hit rate and fundamental outlook are not strong enough to support the POTENTIAL_CATCH_UP_CANDIDATE label; stock monitoring (WATCH) status is maintained.\", \"warnings\": [\"Backtest results do not guarantee future returns.\", \"This output is not investment advice.\"]}",
+      "istem_token": 1010,
+      "cikti_token": 631
+    }
+  ]
+}

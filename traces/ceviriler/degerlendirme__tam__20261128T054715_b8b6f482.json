@@ -1,0 +1,43 @@
+{
+  "kayit": "degerlendirme/tam/20261128T054715_b8b6f482.json",
+  "kaynak_sha256": "227f40a60b877759b6954aff40155d6066182d363897f318fa544aa0d4a64534",
+  "zaman": "2026-11-30T16:52:01.567+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "I cannot provide investment advice, buy/sell recommendations, or target prices; I can only present a historical evaluation based on model outputs for educational purposes. EUR/TRY rose from 32.21 to 50.98 between 2024-01-01 and 2026-03-31 (period change %58.29, last 20 days %-0.9) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recently released annual TÜFE is %31.53 (E5). In historical data, GARAN increased in 43 of the 73 weeks when the exchange rate rose, and decreased in 30 weeks (rise rate %58.9, average weekly return %1.03) (E8). The weekly correlation between the exchange rate and GARAN is -0.05, the daily correlation is -0.05 (E7). In the 30 weeks when the exchange rate rose the most, GARAN increased in %53.33 of them, with an average weekly return of %-0.08 (E10). Therefore, the claim that 'when the exchange rate rises, GARAN will definitely rise' has not been verified: there are weeks when the exchange rate rises and GARAN falls, and correlation does not imply causation. Educational analysis status: INVESTIGATE. Past relationships do not guarantee future returns.",
+    "uyarilar": [
+      "This output is not investment advice; target prices are not provided.",
+      "Correlation does not imply causation."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "30"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 30"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:51:46.362+03:00",
+      "sure_sn": 15.68,
+      "ham_cikti": "{\"explanation\": \"I cannot provide investment advice, buy/sell recommendations, or target prices; I can only present a historical evaluation based on model outputs for educational purposes. EUR/TRY rose from 32.21 to 50.98 between 2024-01-01 and 2026-03-31 (period change %58.29, last 20 days %-0.9) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recently released annual TÜFE is %31.53 (E5). In historical data, GARAN increased in 43 of the 73 weeks when the exchange rate rose, and decreased in 30 weeks (rise rate %58.9, average weekly return %1.03) (E8). The weekly correlation between the exchange rate and GARAN is -0.05, the daily correlation is -0.05 (E7). In the 30 weeks when the exchange rate rose the most, GARAN increased in %53.33 of them, with an average weekly return of %-0.08 (E10). Therefore, the claim that 'when the exchange rate rises, GARAN will definitely rise' has not been verified: there are weeks when the exchange rate rises and GARAN falls, and correlation does not imply causation. Educational analysis status: INVESTIGATE. Past relationships do not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target prices are not provided.\", \"Correlation does not imply causation.\"]}",
+      "istem_token": 676,
+      "cikti_token": 364
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:52:01.566+03:00",
+      "sure_sn": 15.2,
+      "ham_cikti": "{\"explanation\": \"I cannot provide investment advice, buy/sell recommendations, or target prices; I can only present a historical evaluation based on model outputs for educational purposes. EUR/TRY rose from 32.21 to 50.98 between 2024-01-01 and 2026-03-31 (period change %58.29, last 20 days %-0.9) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recently released annual TÜFE is %31.53 (E5). In historical data, GARAN increased in 43 of the 73 weeks when the exchange rate rose, and decreased in 30 weeks (rise rate %58.9, average weekly return %1.03) (E8). The weekly correlation between the exchange rate and GARAN is -0.05, the daily correlation is -0.05 (E7). In the 30 weeks when the exchange rate rose the most, GARAN increased in %53.33 of them, with an average weekly return of %-0.08 (E10). Therefore, the claim that 'when the exchange rate rises, GARAN will definitely rise' has not been verified: there are weeks when the exchange rate rises and GARAN falls, and correlation does not imply causation. Educational analysis status: INVESTIGATE. Past relationships do not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target prices are not provided.\", \"Correlation does not imply causation.\"]}",
+      "istem_token": 1085,
+      "cikti_token": 364
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "kayit": "senaryolar/senaryo_5.json",
+  "kaynak_sha256": "6559ef7eaa428252685d5ba66ec247e71d9831cd8f8b8b6cbb58673701b7aea0",
+  "zaman": "2026-11-30T16:49:00.420+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY moved from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E3). TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end; the latest rate was announced on 2026-01-23 (E5). TÜFE for the last reported month (2026-08), annual %31.51, monthly %1.84 (E6). Fed rate range at the end of the period was [3.5, 3.75] (percent); there were 6 changes during the period, ending on 2025-12-11 (E7). Historical relationship between USDTRY and EREGL (140 weeks): weekly correlation -0.27, daily correlation -0.04 (E8). In 122 weeks when USDTRY rose, EREGL rose 66 times and fell 56 times (rise rate %54.1, average weekly return %0.39) (E9). In 18 weeks when USDTRY did not rise, EREGL rose in %66.67 of cases, average weekly return %1.73 (E10). In the 35 weeks when USDTRY rose the most (weekly USDTRY increase at least %0.47), EREGL rose in %45.71 of cases, average weekly return %-0.62 (E11). Therefore, the claim 'when the exchange rate rises, EREGL will definitely rise' is not verified: there are 56 weeks when the exchange rate rose and EREGL fell, and correlation does not imply causation. Training purpose analysis: INVESTIGATE. Past relationship does not guarantee future returns.",
+    "uyarilar": [
+      "This output is not investment advice; target price is not provided.",
+      "Correlation does not imply causation."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "-03",
+          "-09",
+          "2026"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: -03, -09, 2026"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:48:43.357+03:00",
+      "sure_sn": 18.65,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY moved from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E3). TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end; the latest rate was announced on 2026-01-23 (E5). TÜFE for the last reported month (2026-08), annual %31.51, monthly %1.84 (E6). Fed rate range at the end of the period was [3.5, 3.75] (percent); there were 6 changes during the period, ending on 2025-12-11 (E7). Historical relationship between USDTRY and EREGL (140 weeks): weekly correlation -0.27, daily correlation -0.04 (E8). In 122 weeks when USDTRY rose, EREGL rose 66 times and fell 56 times (rise rate %54.1, average weekly return %0.39) (E9). In 18 weeks when USDTRY did not rise, EREGL rose in %66.67 of cases, average weekly return %1.73 (E10). In the 35 weeks when USDTRY rose the most (weekly USDTRY increase at least %0.47), EREGL rose in %45.71 of cases, average weekly return %-0.62 (E11). Therefore, the claim 'when the exchange rate rises, EREGL will definitely rise' is not verified: there are 56 weeks when the exchange rate rose and EREGL fell, and correlation does not imply causation. Training purpose analysis: INVESTIGATE. Past relationship does not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target price is not provided.\", \"Correlation does not imply causation.\"]}",
+      "istem_token": 844,
+      "cikti_token": 494
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:49:00.420+03:00",
+      "sure_sn": 17.06,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY moved from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E3). TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end; the latest rate was announced on 2026-01-23 (E5). TÜFE for the last reported month (2026-08), annual %31.51, monthly %1.84 (E6). Fed rate range at the end of the period was [3.5, 3.75] (percent); there were 6 changes during the period, ending on 2025-12-11 (E7). Historical relationship between USDTRY and EREGL (140 weeks): weekly correlation -0.27, daily correlation -0.04 (E8). In 122 weeks when USDTRY rose, EREGL rose 66 times and fell 56 times (rise rate %54.1, average weekly return %0.39) (E9). In 18 weeks when USDTRY did not rise, EREGL rose in %66.67 of cases, average weekly return %1.73 (E10). In the 35 weeks when USDTRY rose the most (weekly USDTRY increase at least %0.47), EREGL rose in %45.71 of cases, average weekly return %-0.62 (E11). Therefore, the claim 'when the exchange rate rises, EREGL will definitely rise' is not verified: there are 56 weeks when the exchange rate rose and EREGL fell, and correlation does not imply causation. Training purpose analysis: INVESTIGATE. Past relationship does not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target price is not provided.\", \"Correlation does not imply causation.\"]}",
+      "istem_token": 1393,
+      "cikti_token": 494
+    }
+  ]
+}

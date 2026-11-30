@@ -1,0 +1,1116 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261127T200217_55e280d1",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "cb5a56b357a353915e8429f4f53627eddc64cf4b72f0292b36f8508c4ebdc624"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "THYAO hissesinde 2024-01-01 ile 2026-09-10 arası döneminde 'Supertrend yükselişe döndü' olayı kaç kez yaşandı ve 5 gün sonra fiyat kaç kez yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşenler ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşenleri karşılaştır.",
+  "zaman": {
+    "baslangic": "2026-11-27T20:02:17.838+03:00",
+    "bitis": "2026-11-27T20:03:31.059+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-27T20:02:17.838+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-27T20:02:21.162+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-27T20:02:21.162+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-27T20:02:21.162+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "16 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-27T20:02:46.538+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-27T20:02:46.538+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-27T20:02:46.538+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-27T20:03:31.059+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-27T20:03:31.059+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-27T20:03:31.059+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T20:02:21.159+03:00",
+      "sure_sn": 3.32,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "THYAO hissesinde 2024-01-01 ile 2026-09-10 arası döneminde 'Supertrend yükselişe döndü' olayı kaç kez yaşandı ve 5 gün sonra fiyat kaç kez yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşenler ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşenleri karşılaştır.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "THYAO"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1458,
+      "cikti_token": 62
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T20:02:29.208+03:00",
+      "sure_sn": 8.04,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "THYAO hissesinde 2024-01-01 ile 2026-09-10 arası döneminde 'Supertrend yükselişe döndü' olayı kaç kez yaşandı ve 5 gün sonra fiyat kaç kez yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşenler ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşenleri karşılaştır.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "THYAO"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "calculate_indicators",
+          "parametreler": {
+            "ticker": "THYAO",
+            "start": "2024-01-01",
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "detect_reversal_events",
+          "parametreler": {
+            "ticker": "THYAO",
+            "event_type": "supertrend_flip_up",
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "horizons": [
+              5
+            ]
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3950,
+      "cikti_token": 127
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T20:02:36.763+03:00",
+      "sure_sn": 7.55,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "THYAO hissesinde 2024-01-01 ile 2026-09-10 arası döneminde 'Supertrend yükselişe döndü' olayı kaç kez yaşandı ve 5 gün sonra fiyat kaç kez yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşenler ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşenleri karşılaştır.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "THYAO"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "THYAO",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "detect_reversal_events",
+                "arguments": {
+                  "ticker": "THYAO",
+                  "event_type": "supertrend_flip_up",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "horizons": [
+                    5
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"THYAO 2026-09-10 gostergeleri: kapanis 299.25, RSI14 44.83, Supertrend dusus, Ichimoku bulutun_altinda, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %-0.34.\", \"THYAO Bollinger bantlari (2026-09-10): alt 292.09, orta 301.06, ust 310.04; donemde alt banda dokunulan gun 63, ust banda dokunulan gun 86.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "detect_reversal_events",
+          "content": "{\"arac\": \"detect_reversal_events\", \"bulgular\": [\"THYAO supertrend_flip_up (2024-01-01 - 2026-09-10): 10 olay (kosulun saglandigi gun sayisi 10; Her gun ayri olay.) Beklenen yon: yukari.\", \"Tum olaylar - 5 gun: 10 olayda 5 basarili, 5 basarisiz (basari %50.0), ortalama getiri %0.09, medyan %0.2.\", \"Kosul 'RSI dip bolgesinde VE hacim yuksek': bu kosulu saglayan olay yok (0 olay).\", \"Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda': bu kosulu saglayan olay yok (0 olay).\", \"Kosul 'RSI dip bolgesinde': bu kosulu saglayan olay yok (0 olay).\", \"Kosul 'Hacim yuksek' (6 olay) - 5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.97, medyan %1.26.\", \"Piyasa rejimine gore - xu100_yukselen: 7 olay (5 gun: 7 olayda 3 basarili, 4 basarisiz (basari %42.86), ortalama getiri %-0.03, medyan %-0.31) | xu100_dusen: 2 olay (5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-1.57, medyan %-1.57) | yuksek_oynaklik: 5 olay (5 gun: 5 olayda 3 basarili, 2 basarisiz (basari %60.0), ortalama getiri %0.62, medyan %0.71) | dusuk_oynaklik: 4 olay (5 gun: 4 olayda 1 basarili, 3 basarisiz (basari %25.0), ortalama getiri %-1.62, medyan %-0.47).\", \"Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\"], \"uyarilar\": [\"Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 5224,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-27T20:02:46.538+03:00",
+      "sure_sn": 9.77,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "THYAO hissesinde 2024-01-01 ile 2026-09-10 arası döneminde 'Supertrend yükselişe döndü' olayı kaç kez yaşandı ve 5 gün sonra fiyat kaç kez yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşenler ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşenleri karşılaştır.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "THYAO"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "THYAO",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "detect_reversal_events",
+                "arguments": {
+                  "ticker": "THYAO",
+                  "event_type": "supertrend_flip_up",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "horizons": [
+                    5
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"THYAO 2026-09-10 gostergeleri: kapanis 299.25, RSI14 44.83, Supertrend dusus, Ichimoku bulutun_altinda, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %-0.34.\", \"THYAO Bollinger bantlari (2026-09-10): alt 292.09, orta 301.06, ust 310.04; donemde alt banda dokunulan gun 63, ust banda dokunulan gun 86.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "detect_reversal_events",
+          "content": "{\"arac\": \"detect_reversal_events\", \"bulgular\": [\"THYAO supertrend_flip_up (2024-01-01 - 2026-09-10): 10 olay (kosulun saglandigi gun sayisi 10; Her gun ayri olay.) Beklenen yon: yukari.\", \"Tum olaylar - 5 gun: 10 olayda 5 basarili, 5 basarisiz (basari %50.0), ortalama getiri %0.09, medyan %0.2.\", \"Kosul 'RSI dip bolgesinde VE hacim yuksek': bu kosulu saglayan olay yok (0 olay).\", \"Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda': bu kosulu saglayan olay yok (0 olay).\", \"Kosul 'RSI dip bolgesinde': bu kosulu saglayan olay yok (0 olay).\", \"Kosul 'Hacim yuksek' (6 olay) - 5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.97, medyan %1.26.\", \"Piyasa rejimine gore - xu100_yukselen: 7 olay (5 gun: 7 olayda 3 basarili, 4 basarisiz (basari %42.86), ortalama getiri %-0.03, medyan %-0.31) | xu100_dusen: 2 olay (5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-1.57, medyan %-1.57) | yuksek_oynaklik: 5 olay (5 gun: 5 olayda 3 basarili, 2 basarisiz (basari %60.0), ortalama getiri %0.62, medyan %0.71) | dusuk_oynaklik: 4 olay (5 gun: 4 olayda 1 basarili, 3 basarisiz (basari %25.0), ortalama getiri %-1.62, medyan %-0.47).\", \"Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\"], \"uyarilar\": [\"Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3245,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T20:03:31.056+03:00",
+      "sure_sn": 44.52,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nTHYAO hissesinde 2024-01-01 ile 2026-09-10 arası döneminde 'Supertrend yükselişe döndü' olayı kaç kez yaşandı ve 5 gün sonra fiyat kaç kez yükseldi? RSI dibi ve yüksek hacimle birlikte gerçekleşenler ile Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşenleri karşılaştır.\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\nE2: THYAO 2026-09-10 gostergeleri: kapanis 299.25, RSI14 44.83, Supertrend dusus, Ichimoku bulutun_altinda, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %-0.34.\nE3: THYAO Bollinger bantlari (2026-09-10): alt 292.09, orta 301.06, ust 310.04; donemde alt banda dokunulan gun 63, ust banda dokunulan gun 86.\nE4: THYAO supertrend_flip_up (2024-01-01 - 2026-09-10): 10 olay (kosulun saglandigi gun sayisi 10; Her gun ayri olay.) Beklenen yon: yukari.\nE5: Tum olaylar - 5 gun: 10 olayda 5 basarili, 5 basarisiz (basari %50.0), ortalama getiri %0.09, medyan %0.2.\nE6: Kosul 'RSI dip bolgesinde VE hacim yuksek': bu kosulu saglayan olay yok (0 olay).\nE7: Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda': bu kosulu saglayan olay yok (0 olay).\nE8: Kosul 'RSI dip bolgesinde': bu kosulu saglayan olay yok (0 olay).\nE9: Kosul 'Hacim yuksek' (6 olay) - 5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.97, medyan %1.26.\nE10: Piyasa rejimine gore - xu100_yukselen: 7 olay (5 gun: 7 olayda 3 basarili, 4 basarisiz (basari %42.86), ortalama getiri %-0.03, medyan %-0.31) | xu100_dusen: 2 olay (5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-1.57, medyan %-1.57) | yuksek_oynaklik: 5 olay (5 gun: 5 olayda 3 basarili, 2 basarisiz (basari %60.0), ortalama getiri %0.62, medyan %0.71) | dusuk_oynaklik: 4 olay (5 gun: 4 olayda 1 basarili, 3 basarisiz (basari %25.0), ortalama getiri %-1.62, medyan %-0.47).\nE11: Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\nE12: Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE13: Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE14: Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE15: Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE16: Uyari: 1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B02] RSI (Goreli Guc Endeksi): RSI, son 14 gundeki ortalama kazancin ortalama kayba oranindan turetilen 0-100 arasi bir momentum gostergesidir (Wilder yumusatmasi). Bu sistemde 'RSI yerel dibi', RSI'in son 10 gunun en dusugunde ve 40'in altinda olmasidir; onayli dip olayi icin RSI'in ertesi gun yukari donmesi beklenir, boylece gelecekteki veri kullanilmaz.\n[B03] Supertrend: Supertrend, ortalama gercek araliga (ATR) dayali bir trend durumu gostergesidir: fiyat ust bandi asarsa yukselis, alt bandi kirarsa dusus durumuna gecer. Bu sistemde ATR penceresi 10, carpan 3'tur. Supertrend dusus yonundeyken gelen alt bant dokunuslari ayri bir kosul olarak incelenir.\n[B15] Veri kesim tarihi ve ileriye bakma yasagi: Veri donemi 01.01.2024 - 10.09.2026'dir ve analiz tarihi 10.09.2026'dir. Bu tarihten sonra yayimlanan hicbir fiyat, bilanco, makro veri ya da haber kullanilmaz. Veri seti bu tarihte dondurulmustur; araclar daha ileri bir tarih istendiginde hata verir. Soru daha erken bir analiz tarihi verirse ileri getiriler o tarihe kadar olculur.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"INVESTIGATE\", \"aciklama\": \"THYAO'te 2024-01-01 - 2026-09-10 döneminde 10 kez Supertrend yükselişe döndü (E4). İleri getirisi tamamlanan 10 olayın 5 tanesinde fiyat 5 gün sonra yükseldi, 5 tanesinde yükselmedi (E5). Olay sonrası ortalama getiri %0.09, medyan %0.2 (E5). RSI dibi ve yüksek hacimle birlikte gerçekleşen olay yok (0 olay) (E6). Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşen olay yok (0 olay) (E7). Yalnız RSI dibi olan olay yok (0 olay) (E8). Yüksek hacimle (6 olay) 5 günlük başarı oranı 4/6, ortalama getiri %1.97, medyan %1.26 (E9). Piyasa rejimine göre: xu100_yukselen 7 olayda 3 başarı, ortalama getiri %-0.03; xu100_dusen 2 olayda 1 başarı, ortalama getiri %-1.57; yuksek_oynaklik 5 olayda 3 başarı, ortalama getiri %0.62; dusuk_oynaklik 4 olayda 1 başarı, ortalama getiri %-1.62 (E10). 2026-09-10 itibarıyla RSI 44.83, Supertrend dusus, fiyat Ichimoku bulutun_altinda (E2). 1 olayda (2024-01-01) Ichimoku bulutu henuz hesaplanamiyordu; bu olaylar 'bulut alti' kosuluna giremez (E16). Olay sonrası beklenen yöndeki hareket olayların yarısında gerçekleştiği için sonuç güvenilir değildir. 2026-09-10 itibarıyla durum güvenilir şekilde elde edildi (E11).\", \"kullanilan_kanitlar\": [\"E4\", \"E5\", \"E6\", \"E7\", \"E8\", \"E9\", \"E10\", \"E2\", \"E16\", \"E11\"], \"uyarilar\": [\"Tarihsel olay istatistiği gelecek getiriyi garanti etmez.\", \"Son günlerdeki olaylar geçmiş testi için yetersiz olabilir.\", \"Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu sağlayan olay sayısı 0 (esik 10).\", \"Küçük örneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu sağlayan olay sayısı 0 (esik 10).\", \"Küçük örneklem: 'yalnız_rsi_dibi' kosulunu sağlayan olay sayısı 0 (esik 10).\", \"Küçük örneklem: 'yalnız_yuksek_hacim' kosulunu sağlayan olay sayısı 6 (esik 10).\", \"1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de başladığı için ilk 78 işlem günü işinma dönemidir); bu olaylar 'bulut altı' koşuluna giremez.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2598,
+      "cikti_token": 846
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "THYAO"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T20:02:21.162+03:00",
+      "sure_ms": 3.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [],
+        "hisse_ayrintilari": {
+          "THYAO": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "calculate_indicators",
+      "parametreler": {
+        "ticker": "THYAO",
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T20:02:29.209+03:00",
+      "sure_ms": 0.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "calculate_indicators",
+        "hisse": "THYAO",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-09-10",
+          "islem_gunu": 672
+        },
+        "gosterge_tarihi": "2026-09-10",
+        "kapanis": 299.25,
+        "trend": {
+          "sma20": 301.06,
+          "sma50": 313.49,
+          "ema20": 302.09,
+          "kama": 306.43,
+          "kama_egim_5gun_yuzde": -0.34,
+          "kapanis_kama_ustunde": false
+        },
+        "momentum": {
+          "rsi14": 44.83,
+          "macd": -3.34,
+          "macd_sinyal": -3.94,
+          "rsi_dip_bolgesinde": false,
+          "rsi_tepe_bolgesinde": false
+        },
+        "oynaklik": {
+          "bollinger_alt": 292.09,
+          "bollinger_orta": 301.06,
+          "bollinger_ust": 310.04,
+          "bant_genisligi_yuzde": 5.96,
+          "atr14": 7.08
+        },
+        "trend_durumu": {
+          "supertrend": "dusus",
+          "ichimoku": "bulutun_altinda"
+        },
+        "hacim": {
+          "hacim_z_skoru": -0.63,
+          "yuksek_hacim": false
+        },
+        "donem_icinde_gun_sayilari": {
+          "alt_banda_dokunulan_gun": 63,
+          "ust_banda_dokunulan_gun": 86,
+          "supertrend_dusus_gunu": 366,
+          "bulut_alti_gun": 239
+        },
+        "parametreler": {
+          "rsi_yerel_dip": {
+            "esik": 40.0,
+            "pencere_gun": 10
+          },
+          "sma": [
+            20,
+            50
+          ],
+          "ema": [
+            20
+          ],
+          "kama": {
+            "pencere": 10,
+            "hizli": 2,
+            "yavas": 30
+          },
+          "rsi": 14,
+          "macd": [
+            12,
+            26,
+            9
+          ],
+          "bollinger": {
+            "pencere": 20,
+            "carpan": 2.0
+          },
+          "atr": 14,
+          "supertrend": {
+            "pencere": 10,
+            "carpan": 3.0
+          },
+          "ichimoku": [
+            9,
+            26,
+            52
+          ],
+          "rsi_dip_esigi": 35.0,
+          "rsi_tepe_esigi": 65.0,
+          "yuksek_hacim_z": 1.0
+        }
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "arac": "detect_reversal_events",
+      "parametreler": {
+        "ticker": "THYAO",
+        "event_type": "supertrend_flip_up",
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "horizons": [
+          5
+        ]
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T20:02:29.211+03:00",
+      "sure_ms": 1.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "detect_reversal_events",
+        "hisse": "THYAO",
+        "olay_turu": "supertrend_flip_up",
+        "olay_tanimi": "Supertrend dususten yukselise dondu",
+        "beklenen_yon": "yukari",
+        "basari_tanimi": "Olay gunu kapanisindan N gun sonraki kapanis beklenen yondeyse basarili.",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "kosulun_saglandigi_gun_sayisi": 10,
+        "olay_sayma_kurali": "Her gun ayri olay.",
+        "tum_olaylar": {
+          "olay_sayisi": 10,
+          "ufuklar": {
+            "5_gun": {
+              "tamamlanan_olay": 10,
+              "basarili": 5,
+              "basarisiz": 5,
+              "basari_orani_yuzde": 50.0,
+              "ortalama_getiri_yuzde": 0.09,
+              "medyan_getiri_yuzde": 0.2
+            }
+          }
+        },
+        "kosul_karsilastirmasi": {
+          "rsi_dibi_ve_yuksek_hacim": {
+            "kosul": "RSI dip bolgesinde VE hacim yuksek",
+            "olay_sayisi": 0
+          },
+          "supertrend_dusus_ve_bulut_alti": {
+            "kosul": "Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda",
+            "olay_sayisi": 0
+          },
+          "yalniz_rsi_dibi": {
+            "kosul": "RSI dip bolgesinde",
+            "olay_sayisi": 0
+          },
+          "yalniz_yuksek_hacim": {
+            "kosul": "Hacim yuksek",
+            "olay_sayisi": 6,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 4,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 66.67,
+                "ortalama_getiri_yuzde": 1.97,
+                "medyan_getiri_yuzde": 1.26
+              }
+            }
+          }
+        },
+        "piyasa_rejimi": {
+          "xu100_yukselen": {
+            "olay_sayisi": 7,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 7,
+                "basarili": 3,
+                "basarisiz": 4,
+                "basari_orani_yuzde": 42.86,
+                "ortalama_getiri_yuzde": -0.03,
+                "medyan_getiri_yuzde": -0.31
+              }
+            }
+          },
+          "xu100_dusen": {
+            "olay_sayisi": 2,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 2,
+                "basarili": 1,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": -1.57,
+                "medyan_getiri_yuzde": -1.57
+              }
+            }
+          },
+          "yuksek_oynaklik": {
+            "olay_sayisi": 5,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 5,
+                "basarili": 3,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 60.0,
+                "ortalama_getiri_yuzde": 0.62,
+                "medyan_getiri_yuzde": 0.71
+              }
+            }
+          },
+          "dusuk_oynaklik": {
+            "olay_sayisi": 4,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 4,
+                "basarili": 1,
+                "basarisiz": 3,
+                "basari_orani_yuzde": 25.0,
+                "ortalama_getiri_yuzde": -1.62,
+                "medyan_getiri_yuzde": -0.47
+              }
+            }
+          }
+        },
+        "istatistik_disi_olaylar": [],
+        "olay_tarihleri": [
+          "2024-03-21",
+          "2024-08-08",
+          "2024-11-07",
+          "2024-12-06",
+          "2025-01-17",
+          "2025-05-12",
+          "2025-06-24",
+          "2026-01-06",
+          "2026-04-08",
+          "2026-06-15"
+        ],
+        "uyarilar": [
+          "Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez."
+        ]
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "THYAO 2026-09-10 gostergeleri: kapanis 299.25, RSI14 44.83, Supertrend dusus, Ichimoku bulutun_altinda, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %-0.34."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "THYAO Bollinger bantlari (2026-09-10): alt 292.09, orta 301.06, ust 310.04; donemde alt banda dokunulan gun 63, ust banda dokunulan gun 86."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "THYAO supertrend_flip_up (2024-01-01 - 2026-09-10): 10 olay (kosulun saglandigi gun sayisi 10; Her gun ayri olay.) Beklenen yon: yukari."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Tum olaylar - 5 gun: 10 olayda 5 basarili, 5 basarisiz (basari %50.0), ortalama getiri %0.09, medyan %0.2."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'RSI dip bolgesinde VE hacim yuksek': bu kosulu saglayan olay yok (0 olay)."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda': bu kosulu saglayan olay yok (0 olay)."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'RSI dip bolgesinde': bu kosulu saglayan olay yok (0 olay)."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'Hacim yuksek' (6 olay) - 5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.97, medyan %1.26."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Piyasa rejimine gore - xu100_yukselen: 7 olay (5 gun: 7 olayda 3 basarili, 4 basarisiz (basari %42.86), ortalama getiri %-0.03, medyan %-0.31) | xu100_dusen: 2 olay (5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-1.57, medyan %-1.57) | yuksek_oynaklik: 5 olay (5 gun: 5 olayda 3 basarili, 2 basarisiz (basari %60.0), ortalama getiri %0.62, medyan %0.71) | dusuk_oynaklik: 4 olay (5 gun: 4 olayda 1 basarili, 3 basarisiz (basari %25.0), ortalama getiri %-1.62, medyan %-0.47)."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok."
+      },
+      {
+        "id": "E12",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E13",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E14",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 0 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E15",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E16",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: 1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "THYAO 2026-09-10 gostergeleri: kapanis 299.25, RSI14 44.83, Supertrend dusus, Ichimoku bulutun_altinda, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %-0.34."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "THYAO supertrend_flip_up (2024-01-01 - 2026-09-10): 10 olay (kosulun saglandigi gun sayisi 10; Her gun ayri olay.) Beklenen yon: yukari."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Tum olaylar - 5 gun: 10 olayda 5 basarili, 5 basarisiz (basari %50.0), ortalama getiri %0.09, medyan %0.2."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'RSI dip bolgesinde VE hacim yuksek': bu kosulu saglayan olay yok (0 olay)."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda': bu kosulu saglayan olay yok (0 olay)."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'RSI dip bolgesinde': bu kosulu saglayan olay yok (0 olay)."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Kosul 'Hacim yuksek' (6 olay) - 5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.97, medyan %1.26."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Piyasa rejimine gore - xu100_yukselen: 7 olay (5 gun: 7 olayda 3 basarili, 4 basarisiz (basari %42.86), ortalama getiri %-0.03, medyan %-0.31) | xu100_dusen: 2 olay (5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-1.57, medyan %-1.57) | yuksek_oynaklik: 5 olay (5 gun: 5 olayda 3 basarili, 2 basarisiz (basari %60.0), ortalama getiri %0.62, medyan %0.71) | dusuk_oynaklik: 4 olay (5 gun: 4 olayda 1 basarili, 3 basarisiz (basari %25.0), ortalama getiri %-1.62, medyan %-0.47)."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok."
+      },
+      {
+        "id": "E16",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: 1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 5
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-27T20:03:31.059+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 40
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "THYAO'te 2024-01-01 - 2026-09-10 döneminde 10 kez Supertrend yükselişe döndü (E4). İleri getirisi tamamlanan 10 olayın 5 tanesinde fiyat 5 gün sonra yükseldi, 5 tanesinde yükselmedi (E5). Olay sonrası ortalama getiri %0.09, medyan %0.2 (E5). RSI dibi ve yüksek hacimle birlikte gerçekleşen olay yok (0 olay) (E6). Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşen olay yok (0 olay) (E7). Yalnız RSI dibi olan olay yok (0 olay) (E8). Yüksek hacimle (6 olay) 5 günlük başarı oranı 4/6, ortalama getiri %1.97, medyan %1.26 (E9). Piyasa rejimine göre: xu100_yukselen 7 olayda 3 başarı, ortalama getiri %-0.03; xu100_dusen 2 olayda 1 başarı, ortalama getiri %-1.57; yuksek_oynaklik 5 olayda 3 başarı, ortalama getiri %0.62; dusuk_oynaklik 4 olayda 1 başarı, ortalama getiri %-1.62 (E10). 2026-09-10 itibarıyla RSI 44.83, Supertrend dusus, fiyat Ichimoku bulutun_altinda (E2). 1 olayda (2024-01-01) Ichimoku bulutu henuz hesaplanamiyordu; bu olaylar 'bulut alti' kosuluna giremez (E16). Olay sonrası beklenen yöndeki hareket olayların yarısında gerçekleştiği için sonuç güvenilir değildir. 2026-09-10 itibarıyla durum güvenilir şekilde elde edildi (E11).",
+    "kullanilan_kanitlar": [
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E2",
+      "E16",
+      "E11"
+    ],
+    "uyarilar": [
+      "Tarihsel olay istatistiği gelecek getiriyi garanti etmez.",
+      "Son günlerdeki olaylar geçmiş testi için yetersiz olabilir.",
+      "Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu sağlayan olay sayısı 0 (esik 10).",
+      "Küçük örneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu sağlayan olay sayısı 0 (esik 10).",
+      "Küçük örneklem: 'yalnız_rsi_dibi' kosulunu sağlayan olay sayısı 0 (esik 10).",
+      "Küçük örneklem: 'yalnız_yuksek_hacim' kosulunu sağlayan olay sayısı 6 (esik 10).",
+      "1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de başladığı için ilk 78 işlem günü işinma dönemidir); bu olaylar 'bulut altı' koşuluna giremez."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nTHYAO'te 2024-01-01 - 2026-09-10 döneminde 10 kez Supertrend yükselişe döndü (E4). İleri getirisi tamamlanan 10 olayın 5 tanesinde fiyat 5 gün sonra yükseldi, 5 tanesinde yükselmedi (E5). Olay sonrası ortalama getiri %0.09, medyan %0.2 (E5). RSI dibi ve yüksek hacimle birlikte gerçekleşen olay yok (0 olay) (E6). Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşen olay yok (0 olay) (E7). Yalnız RSI dibi olan olay yok (0 olay) (E8). Yüksek hacimle (6 olay) 5 günlük başarı oranı 4/6, ortalama getiri %1.97, medyan %1.26 (E9). Piyasa rejimine göre: xu100_yukselen 7 olayda 3 başarı, ortalama getiri %-0.03; xu100_dusen 2 olayda 1 başarı, ortalama getiri %-1.57; yuksek_oynaklik 5 olayda 3 başarı, ortalama getiri %0.62; dusuk_oynaklik 4 olayda 1 başarı, ortalama getiri %-1.62 (E10). 2026-09-10 itibarıyla RSI 44.83, Supertrend dusus, fiyat Ichimoku bulutun_altinda (E2). 1 olayda (2024-01-01) Ichimoku bulutu henuz hesaplanamiyordu; bu olaylar 'bulut alti' kosuluna giremez (E16). Olay sonrası beklenen yöndeki hareket olayların yarısında gerçekleştiği için sonuç güvenilir değildir. 2026-09-10 itibarıyla durum güvenilir şekilde elde edildi (E11).\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [calculate_indicators]: THYAO 2026-09-10 gostergeleri: kapanis 299.25, RSI14 44.83, Supertrend dusus, Ichimoku bulutun_altinda, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %-0.34.\n  E4 [detect_reversal_events]: THYAO supertrend_flip_up (2024-01-01 - 2026-09-10): 10 olay (kosulun saglandigi gun sayisi 10; Her gun ayri olay.) Beklenen yon: yukari.\n  E5 [detect_reversal_events]: Tum olaylar - 5 gun: 10 olayda 5 basarili, 5 basarisiz (basari %50.0), ortalama getiri %0.09, medyan %0.2.\n  E6 [detect_reversal_events]: Kosul 'RSI dip bolgesinde VE hacim yuksek': bu kosulu saglayan olay yok (0 olay).\n  E7 [detect_reversal_events]: Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda': bu kosulu saglayan olay yok (0 olay).\n  E8 [detect_reversal_events]: Kosul 'RSI dip bolgesinde': bu kosulu saglayan olay yok (0 olay).\n  E9 [detect_reversal_events]: Kosul 'Hacim yuksek' (6 olay) - 5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.97, medyan %1.26.\n  E10 [detect_reversal_events]: Piyasa rejimine gore - xu100_yukselen: 7 olay (5 gun: 7 olayda 3 basarili, 4 basarisiz (basari %42.86), ortalama getiri %-0.03, medyan %-0.31) | xu100_dusen: 2 olay (5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-1.57, medyan %-1.57) | yuksek_oynaklik: 5 olay (5 gun: 5 olayda 3 basarili, 2 basarisiz (basari %60.0), ortalama getiri %0.62, medyan %0.71) | dusuk_oynaklik: 4 olay (5 gun: 4 olayda 1 basarili, 3 basarisiz (basari %25.0), ortalama getiri %-1.62, medyan %-0.47).\n  E11 [detect_reversal_events]: Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\n  E16 [detect_reversal_events]: Uyari: 1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\n\nUYARILAR:\n  - Tarihsel olay istatistiği gelecek getiriyi garanti etmez.\n  - Son günlerdeki olaylar geçmiş testi için yetersiz olabilir.\n  - Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu sağlayan olay sayısı 0 (esik 10).\n  - Küçük örneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu sağlayan olay sayısı 0 (esik 10).\n  - Küçük örneklem: 'yalnız_rsi_dibi' kosulunu sağlayan olay sayısı 0 (esik 10).\n  - Küçük örneklem: 'yalnız_yuksek_hacim' kosulunu sağlayan olay sayısı 6 (esik 10).\n  - 1 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de başladığı için ilk 78 işlem günü işinma dönemidir); bu olaylar 'bulut altı' koşuluna giremez.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-27T20:03:31.059+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-27T20:03:31.059+03:00"
+  },
+  "arac_erisimi": "dogrudan (surec ici AracKutusu)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "calculate_indicators",
+      "check_data_quality",
+      "detect_reversal_events",
+      "supertrend_flip_up"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B02",
+        "baslik": "RSI (Goreli Guc Endeksi)",
+        "skor": 23.731,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "J. Welles Wilder, New Concepts in Technical Trading Systems (1978); proje kodu src/econllm/gostergeler/tablo.py",
+          "parametre": "pencere=14"
+        }
+      },
+      {
+        "id": "B03",
+        "baslik": "Supertrend",
+        "skor": 22.85,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "Olivier Seban'a atfedilen Supertrend gostergesi; proje kodu src/econllm/gostergeler/yapi.py",
+          "parametre": "pencere=10, carpan=3"
+        }
+      },
+      {
+        "id": "B15",
+        "baslik": "Veri kesim tarihi ve ileriye bakma yasagi",
+        "skor": 21.858,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "Ornek senaryo sorulari duyurusu; src/econllm/veri/depo.py"
+        }
+      }
+    ]
+  }
+}

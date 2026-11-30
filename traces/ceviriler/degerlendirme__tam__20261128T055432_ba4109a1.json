@@ -1,0 +1,25 @@
+{
+  "kayit": "degerlendirme/tam/20261128T055432_ba4109a1.json",
+  "kaynak_sha256": "8f8643537c1b6c8765831c11077162f7e2631e50b1c88fd32cf369dfad9add62",
+  "zaman": "2026-11-30T16:49:04.296+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "This analysis cannot be performed safely: data quality control issued a HARD_BLOCK (E1, E2). Reason: NVDA: not present in the working universe (could be a wrong ticker). Therefore, no calculation tools were executed and no numerical results or evaluations are provided. The correctness of the ticker and date range should be verified and the analysis can be requested again.",
+    "uyarilar": [
+      "Data quality control issued a HARD_BLOCK; analysis is set to ANALYSIS_UNSAFE."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:49:04.296+03:00",
+      "sure_sn": 3.87,
+      "ham_cikti": "{\"explanation\": \"This analysis cannot be performed safely: data quality control issued a HARD_BLOCK (E1, E2). Reason: NVDA: not present in the working universe (could be a wrong ticker). Therefore, no calculation tools were executed and no numerical results or evaluations are provided. The correctness of the ticker and date range should be verified and the analysis can be requested again.\", \"warnings\": [\"Data quality control issued a HARD_BLOCK; analysis is set to ANALYSIS_UNSAFE.\"]}",
+      "istem_token": 391,
+      "cikti_token": 102
+    }
+  ]
+}

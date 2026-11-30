@@ -1,0 +1,1276 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261129T230447_3100b469",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "MGROS perakende sektöründe son 20 işlem gününde geride mi kaldı? Son bilançosunda FAVÖK marjı nasıldı ve bu dönemde dolar kuru ne yaptı?",
+  "zaman": {
+    "baslangic": "2026-11-29T23:04:47.922+03:00",
+    "bitis": "2026-11-29T23:06:27.825+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-29T23:04:47.922+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-29T23:04:51.268+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-29T23:04:51.268+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-29T23:04:51.268+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "19 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-29T23:05:21.937+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-29T23:05:21.937+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-29T23:05:21.937+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS.; POTENTIAL_CATCH_UP_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-29T23:06:27.825+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-29T23:06:27.825+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-29T23:06:27.825+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T23:04:51.260+03:00",
+      "sure_sn": 3.34,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MGROS perakende sektöründe son 20 işlem gününde geride mi kaldı? Son bilançosunda FAVÖK marjı nasıldı ve bu dönemde dolar kuru ne yaptı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "MGROS"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": true
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1391,
+      "cikti_token": 61
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T23:05:01.778+03:00",
+      "sure_sn": 10.51,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MGROS perakende sektöründe son 20 işlem gününde geride mi kaldı? Son bilançosunda FAVÖK marjı nasıldı ve bu dönemde dolar kuru ne yaptı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "MGROS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"MGROS: 1 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "rank_sector_relative_strength",
+          "parametreler": {
+            "sector": "perakende",
+            "ticker": "MGROS",
+            "horizon": 20,
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "get_fundamental_metrics",
+          "parametreler": {
+            "ticker": "MGROS",
+            "start": "2025-09-30",
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "get_macro_context",
+          "parametreler": {
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "ticker": "MGROS",
+            "fx": "USDTRY"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3922,
+      "cikti_token": 167
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T23:05:10.636+03:00",
+      "sure_sn": 8.84,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MGROS perakende sektöründe son 20 işlem gününde geride mi kaldı? Son bilançosunda FAVÖK marjı nasıldı ve bu dönemde dolar kuru ne yaptı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "MGROS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"MGROS: 1 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "perakende",
+                  "ticker": "MGROS",
+                  "horizon": 20,
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "MGROS",
+                  "start": "2025-09-30",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "ticker": "MGROS",
+                  "fx": "USDTRY"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Perakende (BIMAS, MGROS, MAVI, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %6.2.\", \"En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan.\", \"Siralama (zayiftan gucluye): MAVI %-5.06 (fark -11.26 puan); MGROS %-1.81 (fark -8.01 puan); BIMAS %14.21 (fark 8.01 puan); SOKM %14.88 (fark 8.68 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"MGROS icin 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\", \"2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVOK marji %8.49, Net Borc/FAVOK -0.0, net kar marji %3.52, ROE %10.87.\", \"2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVOK marji %7.15, Net Borc/FAVOK 0.14, net kar marji %0.89, ROE %8.18.\", \"2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVOK marji %4.84, Net Borc/FAVOK 0.22, net kar marji %1.47, ROE %9.46.\", \"2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVOK marji %4.3, Net Borc/FAVOK 0.19, net kar marji %-0.4, ROE %7.86.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\", \"EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\", \"TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - MGROS tarihsel iliski (140 hafta): haftalik korelasyon -0.3, gunluk korelasyon -0.02.\", \"Kurun yukseldigi 122 haftada MGROS 68 kez yukseldi, 54 kez dustu (yukselme orani %55.74; ortalama haftalik getiri %0.39).\", \"Kurun yukselmedigi 18 haftada MGROS yukselme orani %66.67, ortalama haftalik getiri %1.16.\", \"Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) MGROS yukselme orani %48.57, ortalama haftalik getiri %-0.11.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 5330,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-29T23:05:21.937+03:00",
+      "sure_sn": 11.3,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MGROS perakende sektöründe son 20 işlem gününde geride mi kaldı? Son bilançosunda FAVÖK marjı nasıldı ve bu dönemde dolar kuru ne yaptı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "MGROS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"MGROS: 1 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "perakende",
+                  "ticker": "MGROS",
+                  "horizon": 20,
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "MGROS",
+                  "start": "2025-09-30",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "ticker": "MGROS",
+                  "fx": "USDTRY"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Perakende (BIMAS, MGROS, MAVI, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %6.2.\", \"En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan.\", \"Siralama (zayiftan gucluye): MAVI %-5.06 (fark -11.26 puan); MGROS %-1.81 (fark -8.01 puan); BIMAS %14.21 (fark 8.01 puan); SOKM %14.88 (fark 8.68 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"MGROS icin 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\", \"2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVOK marji %8.49, Net Borc/FAVOK -0.0, net kar marji %3.52, ROE %10.87.\", \"2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVOK marji %7.15, Net Borc/FAVOK 0.14, net kar marji %0.89, ROE %8.18.\", \"2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVOK marji %4.84, Net Borc/FAVOK 0.22, net kar marji %1.47, ROE %9.46.\", \"2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVOK marji %4.3, Net Borc/FAVOK 0.19, net kar marji %-0.4, ROE %7.86.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\", \"EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\", \"TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - MGROS tarihsel iliski (140 hafta): haftalik korelasyon -0.3, gunluk korelasyon -0.02.\", \"Kurun yukseldigi 122 haftada MGROS 68 kez yukseldi, 54 kez dustu (yukselme orani %55.74; ortalama haftalik getiri %0.39).\", \"Kurun yukselmedigi 18 haftada MGROS yukselme orani %66.67, ortalama haftalik getiri %1.16.\", \"Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) MGROS yukselme orani %48.57, ortalama haftalik getiri %-0.11.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3351,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-29T23:06:27.823+03:00",
+      "sure_sn": 65.89,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nMGROS perakende sektöründe son 20 işlem gününde geride mi kaldı? Son bilançosunda FAVÖK marjı nasıldı ve bu dönemde dolar kuru ne yaptı?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: MGROS: 1 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\nE3: Perakende (BIMAS, MGROS, MAVI, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %6.2.\nE4: En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan.\nE5: Siralama (zayiftan gucluye): MAVI %-5.06 (fark -11.26 puan); MGROS %-1.81 (fark -8.01 puan); BIMAS %14.21 (fark 8.01 puan); SOKM %14.88 (fark 8.68 puan).\nE6: MGROS icin 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\nE7: 2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVOK marji %8.49, Net Borc/FAVOK -0.0, net kar marji %3.52, ROE %10.87.\nE8: 2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVOK marji %7.15, Net Borc/FAVOK 0.14, net kar marji %0.89, ROE %8.18.\nE9: 2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVOK marji %4.84, Net Borc/FAVOK 0.22, net kar marji %1.47, ROE %9.46.\nE10: 2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVOK marji %4.3, Net Borc/FAVOK 0.19, net kar marji %-0.4, ROE %7.86.\nE11: USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\nE12: EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\nE13: TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\nE14: TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\nE15: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\nE16: USDTRY - MGROS tarihsel iliski (140 hafta): haftalik korelasyon -0.3, gunluk korelasyon -0.02.\nE17: Kurun yukseldigi 122 haftada MGROS 68 kez yukseldi, 54 kez dustu (yukselme orani %55.74; ortalama haftalik getiri %0.39).\nE18: Kurun yukselmedigi 18 haftada MGROS yukselme orani %66.67, ortalama haftalik getiri %1.16.\nE19: Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) MGROS yukselme orani %48.57, ortalama haftalik getiri %-0.11.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B07] Sektor geride kalma (lag score) ve yakalama: Geride kalma skoru, hissenin belirli penceredeki getirisinden emsal grubunun medyan getirisinin cikarilmasidir (yuzde puan). Geride kalan hisse otomatik olarak firsat degildir: geride kalma temel bozulmadan kaynaklaniyorsa kalici olabilir. Bu yuzden benzer gecmis olaylarda farkin 5/10/20 gunde kapanip kapanmadigi test edilir ve geride kalmaya devam eden olaylar yanlis pozitif olarak raporlanir.\n[B09] FAVOK marji ve Net Borc/FAVOK: FAVOK (faiz, amortisman ve vergi oncesi kar) = brut kar - pazarlama, genel yonetim ve Ar-Ge giderleri + amortisman. FAVOK marji = FAVOK / hasilat. Net Borc/FAVOK = (kisa ve uzun vadeli finansal borc - nakit ve finansal yatirimlar) / son dort ceyrek FAVOK toplami; oran dustukce kaldirac azalir, negatif deger net nakit pozisyonunu gosterir. Banka ve sigorta sirketlerinde bu oranlar uygulanmaz.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\n- POTENTIAL_CATCH_UP_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"INVESTIGATE\", \"aciklama\": \"Perakende emsal grubunda (BIMAS, MGROS, MAVI, SOKM) 2026-08-13 - 2026-09-10 arasındaki son 20 işlem gününde sektor medyan getirisi %6.2 (E3). En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan. MGROS için 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi (E6). 2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVÖK marji %8.49, Net Borc/FAVÖK -0.0, net kar marji %3.52, ROE %10.87 (E7). 2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVÖK marji %7.15, Net Borc/FAVÖK 0.14, net kar marji %0.89, ROE %8.18 (E8). 2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVÖK marji %4.84, Net Borc/FAVÖK 0.22, net kar marji %1.47, ROE %9.46 (E9). 2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVÖK marji %4.3, Net Borc/FAVÖK 0.19, net kar marji %-0.4, ROE %7.86 (E10). USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (dönem değişimi %67.09; son 20 gün %1.53) (E11). TCMB politika faizi dönem başında %42.5, dönem sonunda %37.0; dönemde 11 değişiklik, sonuncusu 2026-01-23 (E13). TUFE (TUIK) son açıklanan ay 2026-08 (yayın 2026-09-03): yıllık %31.51, aylık %1.84 (E14). Fed faiz aralığı dönem sonu [3.5, 3.75] (yüzde); dönemde 6 değişiklik, sonuncusu 2025-12-11 (E15). USDTRY - MGROS tarihsel ilişkisi (140 hafta): haftalık korelasyon -0.3, günlük korelasyon -0.02 (E16). Kurun yükseldiği 122 haftada MGROS 68 kez yükseldi, 54 kez düştü (yükselme oranı %55.74; ortalama haftalık getiri %0.39) (E17). Kurun yükselmediği 18 haftada MGROS yükselme oranı %66.67, ortalama haftalık getiri %1.16 (E18). Kurun en çok yükseldiği 35 haftada (haftalık kur artışı en az %0.47) MGROS yükselme oranı %48.57, ortalama haftalık getiri %-0.11 (E19). FAVÖK marjı ilk açıklamada %8.49, son açıklamada %4.3; Net Borc/FAVÖK -0.0 seviyesinden 0.19 seviyesine geldi (E7) (E10). Makro bağlamda belirgin bir bozulma görülmediği için geride kalma yapısal nedenle açıklanabilir; ancak bu kesin değildir. Benzer geçmiş olayların 5/10/20 günde kapanıp kapanmadığı test edilmediği için geride kalmaya devam eden olaylar yanlış pozitif olarak raporlanabilir. Bu nedenle analitik durum INVESTIGATE olarak belirlendi.\", \"kullanilan_kanitlar\": [\"E3\", \"E6\", \"E7\", \"E8\", \"E9\", \"E10\", \"E11\", \"E13\", \"E14\", \"E15\", \"E16\", \"E17\", \"E18\", \"E19\"], \"uyarilar\": [\"Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\", \"Geçmiş testi (run_backtest) yapılmadığı için POTENTIAL_CATCH_UP_CANDIDATE etiketi kullanılmaz.\", \"Korelasyon nedensellik değildir.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2699,
+      "cikti_token": 1249
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "MGROS"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": true
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:04:51.268+03:00",
+      "sure_ms": 7.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "MGROS: 1 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi."
+        ],
+        "hisse_ayrintilari": {
+          "MGROS": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10",
+            "aciklanan_bilanco": 11,
+            "son_aciklama": "2026-08-11"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "arac": "rank_sector_relative_strength",
+      "parametreler": {
+        "sector": "perakende",
+        "ticker": "MGROS",
+        "horizon": 20,
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:05:01.783+03:00",
+      "sure_ms": 5.3,
+      "gecerli": true,
+      "cikti": {
+        "arac": "rank_sector_relative_strength",
+        "sektor": "Perakende",
+        "hisseler": [
+          "BIMAS",
+          "MGROS",
+          "MAVI",
+          "SOKM"
+        ],
+        "pencere_gun": 20,
+        "pencere_baslangic": "2026-08-13",
+        "pencere_bitis": "2026-09-10",
+        "sektor_medyan_getiri_yuzde": 6.2,
+        "siralama_en_zayiftan_en_gucluye": [
+          {
+            "sira": 1,
+            "hisse": "MAVI",
+            "getiri_yuzde": -5.06,
+            "medyana_fark_puan": -11.26
+          },
+          {
+            "sira": 2,
+            "hisse": "MGROS",
+            "getiri_yuzde": -1.81,
+            "medyana_fark_puan": -8.01
+          },
+          {
+            "sira": 3,
+            "hisse": "BIMAS",
+            "getiri_yuzde": 14.21,
+            "medyana_fark_puan": 8.01
+          },
+          {
+            "sira": 4,
+            "hisse": "SOKM",
+            "getiri_yuzde": 14.88,
+            "medyana_fark_puan": 8.68
+          }
+        ],
+        "en_geride_kalan": {
+          "sira": 1,
+          "hisse": "MAVI",
+          "getiri_yuzde": -5.06,
+          "medyana_fark_puan": -11.26
+        },
+        "lider": {
+          "sira": 4,
+          "hisse": "SOKM",
+          "getiri_yuzde": 14.88,
+          "medyana_fark_puan": 8.68
+        },
+        "aciklama": "medyana_fark_puan = hisse getirisi - sektor medyan getirisi (yuzde puan). Negatif = geride.",
+        "uyarilar": [],
+        "emsal_sayisi": 4
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "LOAD_FUNDAMENTALS",
+      "arac": "get_fundamental_metrics",
+      "parametreler": {
+        "ticker": "MGROS",
+        "start": "2025-09-30",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2025-09-30",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:05:01.794+03:00",
+      "sure_ms": 10.5,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_fundamental_metrics",
+        "hisse": "MGROS",
+        "sirket_turu": "sanayi_ticaret",
+        "aciklama_araligi": {
+          "baslangic": "2025-09-30",
+          "bitis": "2026-09-10"
+        },
+        "aciklanan_ceyrek_sayisi": 4,
+        "tarih_kurali": "Her ceyrek KAP'taki ilk 'Finansal Rapor' bildiriminin yayin zamaniyla eslenir; 2026-09-10 sonrasinda aciklanan bilancolar veri setinde yoktur.",
+        "ceyrekler": [
+          {
+            "donem": "2025/Q3",
+            "donem_sonu": "2025-09-30",
+            "kap_aciklama_zamani": "2025-11-06 20:04",
+            "net_kar_mn_tl": 5340.0,
+            "roe_yuzde": 10.87,
+            "roa_yuzde": 4.21,
+            "net_kar_yillik_degisim_yuzde": 15.82,
+            "hasilat_mn_tl": 151527.0,
+            "favok_mn_tl": 12866.0,
+            "favok_marji_yuzde": 8.49,
+            "net_kar_marji_yuzde": 3.52,
+            "net_borc_favok": -0.0,
+            "cari_oran": 0.81,
+            "borc_ozkaynak": 0.4,
+            "hasilat_yillik_degisim_yuzde": 35.84,
+            "isletme_nakit_akisi_mn_tl": 16745.0
+          },
+          {
+            "donem": "2025/Q4",
+            "donem_sonu": "2025-12-31",
+            "kap_aciklama_zamani": "2026-03-05 00:40",
+            "net_kar_mn_tl": 1167.0,
+            "roe_yuzde": 8.18,
+            "roa_yuzde": 3.09,
+            "net_kar_yillik_degisim_yuzde": -11.43,
+            "hasilat_mn_tl": 130616.0,
+            "favok_mn_tl": 9335.0,
+            "favok_marji_yuzde": 7.15,
+            "net_kar_marji_yuzde": 0.89,
+            "net_borc_favok": 0.14,
+            "cari_oran": 0.79,
+            "borc_ozkaynak": 0.4,
+            "hasilat_yillik_degisim_yuzde": 19.23,
+            "isletme_nakit_akisi_mn_tl": 6703.0
+          },
+          {
+            "donem": "2026/Q1",
+            "donem_sonu": "2026-03-31",
+            "kap_aciklama_zamani": "2026-05-05 21:57",
+            "net_kar_mn_tl": 1610.0,
+            "roe_yuzde": 9.46,
+            "roa_yuzde": 3.64,
+            "net_kar_yillik_degisim_yuzde": 19.28,
+            "hasilat_mn_tl": 109237.0,
+            "favok_mn_tl": 5290.0,
+            "favok_marji_yuzde": 4.84,
+            "net_kar_marji_yuzde": 1.47,
+            "net_borc_favok": 0.22,
+            "cari_oran": 0.8,
+            "borc_ozkaynak": 0.41,
+            "hasilat_yillik_degisim_yuzde": 6.42,
+            "isletme_nakit_akisi_mn_tl": 6723.0
+          },
+          {
+            "donem": "2026/Q2",
+            "donem_sonu": "2026-06-30",
+            "kap_aciklama_zamani": "2026-08-11 21:43",
+            "net_kar_mn_tl": -532.0,
+            "roe_yuzde": 7.86,
+            "roa_yuzde": 2.92,
+            "net_kar_yillik_degisim_yuzde": -190.4,
+            "hasilat_mn_tl": 132061.0,
+            "favok_mn_tl": 5678.0,
+            "favok_marji_yuzde": 4.3,
+            "net_kar_marji_yuzde": -0.4,
+            "net_borc_favok": 0.19,
+            "cari_oran": 0.8,
+            "borc_ozkaynak": 0.42,
+            "hasilat_yillik_degisim_yuzde": 2.9,
+            "isletme_nakit_akisi_mn_tl": 11115.0
+          }
+        ],
+        "not": "Tutarlar Is Yatirim'in yayimladigi (TMS 29 enflasyon duzeltmeli olabilen) tablolardandir; ceyreklik tutar, birikimli tutarlarin farkidir. Son 12 ay toplamlari farkli donem satin alma gucleri icerebilir (yaklasik deger).",
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 4,
+      "asama": "analiz",
+      "durum": "LOAD_MACRO_CONTEXT",
+      "arac": "get_macro_context",
+      "parametreler": {
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "ticker": "MGROS",
+        "fx": "USDTRY"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:05:01.799+03:00",
+      "sure_ms": 5.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_macro_context",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "usd_try": {
+          "donem_basi": 29.02,
+          "donem_basi_tarihi": "2024-01-01",
+          "donem_sonu": 48.49,
+          "donem_sonu_tarihi": "2026-09-10",
+          "donem_degisimi_yuzde": 67.09,
+          "son_20_gun_degisimi_yuzde": 1.53
+        },
+        "eur_try": {
+          "donem_basi": 32.21,
+          "donem_basi_tarihi": "2024-01-01",
+          "donem_sonu": 56.51,
+          "donem_sonu_tarihi": "2026-09-10",
+          "donem_degisimi_yuzde": 75.47,
+          "son_20_gun_degisimi_yuzde": 2.62
+        },
+        "tcmb_politika_faizi": {
+          "donem_basi_yuzde": 42.5,
+          "donem_sonu_yuzde": 37.0,
+          "son_degisiklik_tarihi": "2026-01-23",
+          "donem_ici_degisiklik_sayisi": 11,
+          "degisiklikler": [
+            {
+              "tarih": "2024-01-26",
+              "oran_yuzde": 45.0
+            },
+            {
+              "tarih": "2024-03-22",
+              "oran_yuzde": 50.0
+            },
+            {
+              "tarih": "2024-12-27",
+              "oran_yuzde": 47.5
+            },
+            {
+              "tarih": "2025-01-24",
+              "oran_yuzde": 45.0
+            },
+            {
+              "tarih": "2025-03-07",
+              "oran_yuzde": 42.5
+            },
+            {
+              "tarih": "2025-04-18",
+              "oran_yuzde": 46.0
+            },
+            {
+              "tarih": "2025-07-25",
+              "oran_yuzde": 43.0
+            },
+            {
+              "tarih": "2025-09-12",
+              "oran_yuzde": 40.5
+            },
+            {
+              "tarih": "2025-10-24",
+              "oran_yuzde": 39.5
+            },
+            {
+              "tarih": "2025-12-12",
+              "oran_yuzde": 38.0
+            },
+            {
+              "tarih": "2026-01-23",
+              "oran_yuzde": 37.0
+            }
+          ]
+        },
+        "tufe": {
+          "son_aciklanan_ay": "2026-08",
+          "yillik_enflasyon_yuzde": 31.51,
+          "aylik_enflasyon_yuzde": 1.84,
+          "yayin_tarihi": "2026-09-03",
+          "donem_basinda_bilinen_yillik_yuzde": 61.98,
+          "yayin_tarihi_notu": "Yayin tarihi 'izleyen ayin 3'u (hafta sonuysa sonraki is gunu)' kuraliyla turetilmistir (yaklasik)."
+        },
+        "fed_faiz_araligi": {
+          "donem_basi_aralik_yuzde": [
+            5.25,
+            5.5
+          ],
+          "donem_sonu_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "son_degisiklik_tarihi": "2025-12-11",
+          "donem_ici_degisiklik_sayisi": 6
+        },
+        "kaynaklar": {
+          "kur": "Yahoo Finance gunluk kapanis",
+          "politika_faizi": "TCMB",
+          "tufe": "TUIK",
+          "fed": "Federal Reserve (FRED)"
+        },
+        "zaman_kurali": "Yalnizca 2026-09-10 tarihine kadar yayimlanmis veriler kullanildi.",
+        "kur_hisse_iliskisi": {
+          "kur": "USDTRY",
+          "hisse": "MGROS",
+          "hafta_sayisi": 140,
+          "haftalik_korelasyon": -0.3,
+          "gunluk_korelasyon": -0.02,
+          "kurun_yukseldigi_haftalar": {
+            "hafta_sayisi": 122,
+            "hissenin_yukseldigi_hafta": 68,
+            "hissenin_dustugu_hafta": 54,
+            "hissenin_yukselme_orani_yuzde": 55.74,
+            "hisse_ortalama_getiri_yuzde": 0.39,
+            "hisse_medyan_getiri_yuzde": 0.57
+          },
+          "kurun_yukselmedigi_haftalar": {
+            "hafta_sayisi": 18,
+            "hissenin_yukseldigi_hafta": 12,
+            "hissenin_dustugu_hafta": 6,
+            "hissenin_yukselme_orani_yuzde": 66.67,
+            "hisse_ortalama_getiri_yuzde": 1.16,
+            "hisse_medyan_getiri_yuzde": 1.91
+          },
+          "kurun_en_cok_yukseldigi_haftalar_ust_ceyrek": {
+            "esik_haftalik_kur_degisimi_yuzde": 0.47,
+            "hafta_sayisi": 35,
+            "hissenin_yukseldigi_hafta": 17,
+            "hissenin_dustugu_hafta": 18,
+            "hissenin_yukselme_orani_yuzde": 48.57,
+            "hisse_ortalama_getiri_yuzde": -0.11,
+            "hisse_medyan_getiri_yuzde": -0.13
+          },
+          "yorum_siniri": "Korelasyon nedensellik degildir; gecmis iliski gelecegi garanti etmez."
+        },
+        "uyarilar": []
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: MGROS: 1 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Perakende (BIMAS, MGROS, MAVI, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %6.2."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Siralama (zayiftan gucluye): MAVI %-5.06 (fark -11.26 puan); MGROS %-1.81 (fark -8.01 puan); BIMAS %14.21 (fark 8.01 puan); SOKM %14.88 (fark 8.68 puan)."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "MGROS icin 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVOK marji %8.49, Net Borc/FAVOK -0.0, net kar marji %3.52, ROE %10.87."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVOK marji %7.15, Net Borc/FAVOK 0.14, net kar marji %0.89, ROE %8.18."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVOK marji %4.84, Net Borc/FAVOK 0.22, net kar marji %1.47, ROE %9.46."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVOK marji %4.3, Net Borc/FAVOK 0.19, net kar marji %-0.4, ROE %7.86."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53)."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62)."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84."
+      },
+      {
+        "id": "E15",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11."
+      },
+      {
+        "id": "E16",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USDTRY - MGROS tarihsel iliski (140 hafta): haftalik korelasyon -0.3, gunluk korelasyon -0.02."
+      },
+      {
+        "id": "E17",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukseldigi 122 haftada MGROS 68 kez yukseldi, 54 kez dustu (yukselme orani %55.74; ortalama haftalik getiri %0.39)."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukselmedigi 18 haftada MGROS yukselme orani %66.67, ortalama haftalik getiri %1.16."
+      },
+      {
+        "id": "E19",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) MGROS yukselme orani %48.57, ortalama haftalik getiri %-0.11."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Perakende (BIMAS, MGROS, MAVI, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %6.2."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "MGROS icin 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVOK marji %8.49, Net Borc/FAVOK -0.0, net kar marji %3.52, ROE %10.87."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVOK marji %7.15, Net Borc/FAVOK 0.14, net kar marji %0.89, ROE %8.18."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVOK marji %4.84, Net Borc/FAVOK 0.22, net kar marji %1.47, ROE %9.46."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVOK marji %4.3, Net Borc/FAVOK 0.19, net kar marji %-0.4, ROE %7.86."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53)."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84."
+      },
+      {
+        "id": "E15",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11."
+      },
+      {
+        "id": "E16",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USDTRY - MGROS tarihsel iliski (140 hafta): haftalik korelasyon -0.3, gunluk korelasyon -0.02."
+      },
+      {
+        "id": "E17",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukseldigi 122 haftada MGROS 68 kez yukseldi, 54 kez dustu (yukselme orani %55.74; ortalama haftalik getiri %0.39)."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukselmedigi 18 haftada MGROS yukselme orani %66.67, ortalama haftalik getiri %1.16."
+      },
+      {
+        "id": "E19",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) MGROS yukselme orani %48.57, ortalama haftalik getiri %-0.11."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS.",
+      "POTENTIAL_CATCH_UP_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 1
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-29T23:06:27.825+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 66
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "Perakende emsal grubunda (BIMAS, MGROS, MAVI, SOKM) 2026-08-13 - 2026-09-10 arasındaki son 20 işlem gününde sektor medyan getirisi %6.2 (E3). En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan. MGROS için 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi (E6). 2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVÖK marji %8.49, Net Borc/FAVÖK -0.0, net kar marji %3.52, ROE %10.87 (E7). 2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVÖK marji %7.15, Net Borc/FAVÖK 0.14, net kar marji %0.89, ROE %8.18 (E8). 2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVÖK marji %4.84, Net Borc/FAVÖK 0.22, net kar marji %1.47, ROE %9.46 (E9). 2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVÖK marji %4.3, Net Borc/FAVÖK 0.19, net kar marji %-0.4, ROE %7.86 (E10). USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (dönem değişimi %67.09; son 20 gün %1.53) (E11). TCMB politika faizi dönem başında %42.5, dönem sonunda %37.0; dönemde 11 değişiklik, sonuncusu 2026-01-23 (E13). TUFE (TUIK) son açıklanan ay 2026-08 (yayın 2026-09-03): yıllık %31.51, aylık %1.84 (E14). Fed faiz aralığı dönem sonu [3.5, 3.75] (yüzde); dönemde 6 değişiklik, sonuncusu 2025-12-11 (E15). USDTRY - MGROS tarihsel ilişkisi (140 hafta): haftalık korelasyon -0.3, günlük korelasyon -0.02 (E16). Kurun yükseldiği 122 haftada MGROS 68 kez yükseldi, 54 kez düştü (yükselme oranı %55.74; ortalama haftalık getiri %0.39) (E17). Kurun yükselmediği 18 haftada MGROS yükselme oranı %66.67, ortalama haftalık getiri %1.16 (E18). Kurun en çok yükseldiği 35 haftada (haftalık kur artışı en az %0.47) MGROS yükselme oranı %48.57, ortalama haftalık getiri %-0.11 (E19). FAVÖK marjı ilk açıklamada %8.49, son açıklamada %4.3; Net Borc/FAVÖK -0.0 seviyesinden 0.19 seviyesine geldi (E7) (E10). Makro bağlamda belirgin bir bozulma görülmediği için geride kalma yapısal nedenle açıklanabilir; ancak bu kesin değildir. Benzer geçmiş olayların 5/10/20 günde kapanıp kapanmadığı test edilmediği için geride kalmaya devam eden olaylar yanlış pozitif olarak raporlanabilir. Bu nedenle analitik durum INVESTIGATE olarak belirlendi.",
+    "kullanilan_kanitlar": [
+      "E3",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19"
+    ],
+    "uyarilar": [
+      "Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.",
+      "Geçmiş testi (run_backtest) yapılmadığı için POTENTIAL_CATCH_UP_CANDIDATE etiketi kullanılmaz.",
+      "Korelasyon nedensellik değildir."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nPerakende emsal grubunda (BIMAS, MGROS, MAVI, SOKM) 2026-08-13 - 2026-09-10 arasındaki son 20 işlem gününde sektor medyan getirisi %6.2 (E3). En geride kalan MAVI: getiri %-5.06, sektor medyanina fark -11.26 puan. Lider SOKM: getiri %14.88, fark 8.68 puan. MGROS için 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi (E6). 2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVÖK marji %8.49, Net Borc/FAVÖK -0.0, net kar marji %3.52, ROE %10.87 (E7). 2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVÖK marji %7.15, Net Borc/FAVÖK 0.14, net kar marji %0.89, ROE %8.18 (E8). 2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVÖK marji %4.84, Net Borc/FAVÖK 0.22, net kar marji %1.47, ROE %9.46 (E9). 2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVÖK marji %4.3, Net Borc/FAVÖK 0.19, net kar marji %-0.4, ROE %7.86 (E10). USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (dönem değişimi %67.09; son 20 gün %1.53) (E11). TCMB politika faizi dönem başında %42.5, dönem sonunda %37.0; dönemde 11 değişiklik, sonuncusu 2026-01-23 (E13). TUFE (TUIK) son açıklanan ay 2026-08 (yayın 2026-09-03): yıllık %31.51, aylık %1.84 (E14). Fed faiz aralığı dönem sonu [3.5, 3.75] (yüzde); dönemde 6 değişiklik, sonuncusu 2025-12-11 (E15). USDTRY - MGROS tarihsel ilişkisi (140 hafta): haftalık korelasyon -0.3, günlük korelasyon -0.02 (E16). Kurun yükseldiği 122 haftada MGROS 68 kez yükseldi, 54 kez düştü (yükselme oranı %55.74; ortalama haftalık getiri %0.39) (E17). Kurun yükselmediği 18 haftada MGROS yükselme oranı %66.67, ortalama haftalık getiri %1.16 (E18). Kurun en çok yükseldiği 35 haftada (haftalık kur artışı en az %0.47) MGROS yükselme oranı %48.57, ortalama haftalık getiri %-0.11 (E19). FAVÖK marjı ilk açıklamada %8.49, son açıklamada %4.3; Net Borc/FAVÖK -0.0 seviyesinden 0.19 seviyesine geldi (E7) (E10). Makro bağlamda belirgin bir bozulma görülmediği için geride kalma yapısal nedenle açıklanabilir; ancak bu kesin değildir. Benzer geçmiş olayların 5/10/20 günde kapanıp kapanmadığı test edilmediği için geride kalmaya devam eden olaylar yanlış pozitif olarak raporlanabilir. Bu nedenle analitik durum INVESTIGATE olarak belirlendi.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E3 [rank_sector_relative_strength]: Perakende (BIMAS, MGROS, MAVI, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %6.2.\n  E6 [get_fundamental_metrics]: MGROS icin 2025-09-30 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\n  E7 [get_fundamental_metrics]: 2025/Q3 (KAP aciklama 2025-11-06 20:04): FAVOK marji %8.49, Net Borc/FAVOK -0.0, net kar marji %3.52, ROE %10.87.\n  E8 [get_fundamental_metrics]: 2025/Q4 (KAP aciklama 2026-03-05 00:40): FAVOK marji %7.15, Net Borc/FAVOK 0.14, net kar marji %0.89, ROE %8.18.\n  E9 [get_fundamental_metrics]: 2026/Q1 (KAP aciklama 2026-05-05 21:57): FAVOK marji %4.84, Net Borc/FAVOK 0.22, net kar marji %1.47, ROE %9.46.\n  E10 [get_fundamental_metrics]: 2026/Q2 (KAP aciklama 2026-08-11 21:43): FAVOK marji %4.3, Net Borc/FAVOK 0.19, net kar marji %-0.4, ROE %7.86.\n  E11 [get_macro_context]: USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\n  E13 [get_macro_context]: TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\n  E14 [get_macro_context]: TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\n  E15 [get_macro_context]: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\n  E16 [get_macro_context]: USDTRY - MGROS tarihsel iliski (140 hafta): haftalik korelasyon -0.3, gunluk korelasyon -0.02.\n  E17 [get_macro_context]: Kurun yukseldigi 122 haftada MGROS 68 kez yukseldi, 54 kez dustu (yukselme orani %55.74; ortalama haftalik getiri %0.39).\n  E18 [get_macro_context]: Kurun yukselmedigi 18 haftada MGROS yukselme orani %66.67, ortalama haftalik getiri %1.16.\n  E19 [get_macro_context]: Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) MGROS yukselme orani %48.57, ortalama haftalik getiri %-0.11.\n\nUYARILAR:\n  - Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\n  - Geçmiş testi (run_backtest) yapılmadığı için POTENTIAL_CATCH_UP_CANDIDATE etiketi kullanılmaz.\n  - Korelasyon nedensellik değildir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-29T23:06:27.825+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-29T23:06:27.825+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "get_fundamental_metrics",
+      "get_macro_context",
+      "rank_sector_relative_strength"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B07",
+        "baslik": "Sektor geride kalma (lag score) ve yakalama",
+        "skor": 25.506,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 11; src/econllm/araclar/sektor.py, backtest.py"
+        }
+      },
+      {
+        "id": "B09",
+        "baslik": "FAVOK marji ve Net Borc/FAVOK",
+        "skor": 22.493,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "Is Yatirim mali tablo kalemleri; src/econllm/araclar/temel_hesap.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.526,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      }
+    ]
+  }
+}

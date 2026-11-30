@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T050948_62e95180.json",
+  "kaynak_sha256": "5e813fef9a847a128e20c5ab05d3f25476fda2f747d0ade10758c9cbff9ce0f2",
+  "zaman": "2026-11-30T17:02:50.049+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "The 'Thursday–Friday rise, followed by Monday decline' pattern was tested for FROTO (E3). In the in-sample period (2024-01-01 - 2025-12-31), the condition occurred in 56 of 95 full weeks; in 27 of those, the target was achieved, and in 29, it was not (hit rate %48.21) (E4). The average return after the condition was %0.35, median %0.14; for non-condition weeks (all weeks), the average return was %0.14, median %-0.22. After transaction costs, the average return was %-0.65 (E5). The t-statistic was 1.11, p-value 0.266; the test indicates that the pattern is not supported in this period (E6). In the out-of-sample period (2026-01-01 - 2026-09-10), the condition occurred in 15 of 31 full weeks; in 8 of those, the target was achieved, and in 7, it was not (hit rate %53.33) (E7). The average return after the condition was %0.24, median %-0.12; for non-condition weeks (all weeks), the average return was %-0.24, median %-0.43. After transaction costs, the average return was %-0.54 (E8). The t-statistic was 1.29, p-value 0.198; the test indicates that the pattern is not supported in this period (E9). The pattern is unstable: the pattern is not supported in either period (E10). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant by chance alone (E11).",
+    "uyarilar": [
+      "Multiple testing risk: finding a single pattern does not constitute proof.",
+      "Past pattern may not continue into the future."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:02:50.049+03:00",
+      "sure_sn": 19.81,
+      "ham_cikti": "{\"explanation\": \"The 'Thursday–Friday rise, followed by Monday decline' pattern was tested for FROTO (E3). In the in-sample period (2024-01-01 - 2025-12-31), the condition occurred in 56 of 95 full weeks; in 27 of those, the target was achieved, and in 29, it was not (hit rate %48.21) (E4). The average return after the condition was %0.35, median %0.14; for non-condition weeks (all weeks), the average return was %0.14, median %-0.22. After transaction costs, the average return was %-0.65 (E5). The t-statistic was 1.11, p-value 0.266; the test indicates that the pattern is not supported in this period (E6). In the out-of-sample period (2026-01-01 - 2026-09-10), the condition occurred in 15 of 31 full weeks; in 8 of those, the target was achieved, and in 7, it was not (hit rate %53.33) (E7). The average return after the condition was %0.24, median %-0.12; for non-condition weeks (all weeks), the average return was %-0.24, median %-0.43. After transaction costs, the average return was %-0.54 (E8). The t-statistic was 1.29, p-value 0.198; the test indicates that the pattern is not supported in this period (E9). The pattern is unstable: the pattern is not supported in either period (E10). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant by chance alone (E11).\", \"warnings\": [\"Multiple testing risk: finding a single pattern does not constitute proof.\", \"Past pattern may not continue into the future.\"]}",
+      "istem_token": 785,
+      "cikti_token": 454
+    }
+  ]
+}

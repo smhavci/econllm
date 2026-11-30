@@ -1,0 +1,45 @@
+{
+  "kayit": "degerlendirme/tam/20261128T053659_6de3162d.json",
+  "kaynak_sha256": "4ed1dffe15ef7ab61255b127af96cf0ed36e886931e8b5897247110d5697aaa4",
+  "zaman": "2026-11-30T16:55:08.064+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "For EREGL, 4 quarterly balance sheets were released between 2025-01-01 and 2025-12-31; each quarter was matched with the KAP announcement time, not the quarter-end date (E2). The EBITDA margin increased from 7.75% in the first announcement (2024/Q4, KAP 2025-02-12 18:19) to 8.94% in the last announcement (2025/Q3, KAP 2025-10-20 18:12); Net Debt/EBITDA decreased from 3.06 to 2.22 during the same period (E7) (E10). There were 0 improvements, 3 mixed, and 1 deterioration in the classification compared to the previous quarter. No announcements were made in the improvement category during this period. In the quarters classified as deteriorating (1 announcement), the average abnormal return after the announcement was: 1 day -1.72 points relative to XU100, 5 days -2.4 points relative to XU100, 20 days -0.15 points relative to XU100 (E13). All announcement periods have been fully covered up to the analysis date (E14). These results only indicate historical co-occurrence; we cannot conclude that balance sheet improvement increases price (E15). The number of announcements per class is below the threshold, so the results are based on a small sample (E16, E17, E18).",
+    "uyarilar": [
+      "Historical association does not imply causation; a good balance sheet does not mean price will rise.",
+      "Small sample: number of announcements per class is below 10."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "1",
+          "20",
+          "5"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 1, 20, 5"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:54:52.715+03:00",
+      "sure_sn": 18.52,
+      "ham_cikti": "{\"explanation\": \"For EREGL, 4 quarterly balance sheets were released between 2025-01-01 and 2025-12-31; each quarter was matched with the KAP announcement time, not the quarter-end date (E2). The EBITDA margin increased from 7.75% in the first announcement (2024/Q4, KAP 2025-02-12 18:19) to 8.94% in the last announcement (2025/Q3, KAP 2025-10-20 18:12); Net Debt/EBITDA decreased from 3.06 to 2.22 during the same period (E7) (E10). There were 0 improvements, 3 mixed, and 1 deterioration in the classification compared to the previous quarter. No announcements were made in the improvement category during this period. In the quarters classified as deteriorating (1 announcement), the average abnormal return after the announcement was: 1 day -1.72 points relative to XU100, 5 days -2.4 points relative to XU100, 20 days -0.15 points relative to XU100 (E13). All announcement periods have been fully covered up to the analysis date (E14). These results only indicate historical co-occurrence; we cannot conclude that balance sheet improvement increases price (E15). The number of announcements per class is below the threshold, so the results are based on a small sample (E16, E17, E18).\", \"warnings\": [\"Historical association does not imply causation; a good balance sheet does not mean price will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 737,
+      "cikti_token": 404
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:55:08.064+03:00",
+      "sure_sn": 15.35,
+      "ham_cikti": "{\"explanation\": \"For EREGL, 4 quarterly balance sheets were released between 2025-01-01 and 2025-12-31; each quarter was matched with the KAP announcement time, not the quarter-end date (E2). The EBITDA margin increased from 7.75% in the first announcement (2024/Q4, KAP 2025-02-12 18:19) to 8.94% in the last announcement (2025/Q3, KAP 2025-10-20 18:12); Net Debt/EBITDA decreased from 3.06 to 2.22 during the same period (E7) (E10). There were 0 improvements, 3 mixed, and 1 deterioration in the classification compared to the previous quarter. No announcements were made in the improvement category during this period. In the quarters classified as deteriorating (1 announcement), the average abnormal return after the announcement was: 1 day -1.72 points relative to XU100, 5 days -2.4 points relative to XU100, 20 days -0.15 points relative to XU100 (E13). All announcement periods have been fully covered up to the analysis date (E14). These results only indicate historical co-occurrence; we cannot conclude that balance sheet improvement increases price (E15). The number of announcements per class is below the threshold, so the results are based on a small sample (E16, E17, E18).\", \"warnings\": [\"Historical association does not imply causation; a good balance sheet does not mean price will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 1192,
+      "cikti_token": 404
+    }
+  ]
+}

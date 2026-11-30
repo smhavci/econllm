@@ -1,0 +1,4 @@
+FROM qwen3:4b-instruct
+ADAPTER ./adapter/econllm_lora.gguf
+PARAMETER temperature 0
+PARAMETER seed 42

@@ -1,0 +1,1747 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261130T163457_0e1e0a53",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 – 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?",
+  "zaman": {
+    "baslangic": "2026-11-30T16:34:57.534+03:00",
+    "bitis": "2026-11-30T16:36:26.718+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-30T16:34:57.535+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-30T16:34:59.744+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-30T16:34:59.744+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-30T16:34:59.744+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "32 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-30T16:35:30.949+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-30T16:35:30.949+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-30T16:35:30.949+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "FUNDAMENTAL_IMPROVEMENT_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-30T16:36:06.357+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-30T16:36:26.718+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-30T16:36:26.718+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-30T16:34:59.740+03:00",
+      "sure_sn": 2.2,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 – 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "TUPRS"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": true
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1438,
+      "cikti_token": 62
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T16:35:04.991+03:00",
+      "sure_sn": 5.25,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 – 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TUPRS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "get_fundamental_metrics",
+          "parametreler": {
+            "ticker": "TUPRS",
+            "start": "2024-01-01",
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "calculate_fundamental_change",
+          "parametreler": {
+            "ticker": "TUPRS",
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "horizons": [
+              1,
+              5,
+              20
+            ]
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3930,
+      "cikti_token": 125
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T16:35:30.394+03:00",
+      "sure_sn": 25.39,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 – 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TUPRS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "TUPRS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "calculate_fundamental_change",
+                "arguments": {
+                  "ticker": "TUPRS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "horizons": [
+                    1,
+                    5,
+                    20
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"TUPRS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\", \"2023/Q4 (KAP aciklama 2024-03-04 19:33): FAVOK marji %12.37, Net Borc/FAVOK -0.65, net kar marji %17.46, ROE %26.69.\", \"2024/Q1 (KAP aciklama 2024-05-22 18:29): FAVOK marji %5.72, Net Borc/FAVOK -0.4, net kar marji %0.25, ROE %32.85.\", \"2024/Q2 (KAP aciklama 2024-08-05 18:20): FAVOK marji %6.67, Net Borc/FAVOK -0.45, net kar marji %2.54, ROE %31.07.\", \"2024/Q3 (KAP aciklama 2024-11-05 18:21): FAVOK marji %7.47, Net Borc/FAVOK -0.63, net kar marji %3.69, ROE %29.81.\", \"2024/Q4 (KAP aciklama 2025-02-17 18:26): FAVOK marji %4.91, Net Borc/FAVOK -1.08, net kar marji %2.45, ROE %6.49.\", \"2025/Q1 (KAP aciklama 2025-04-29 18:21): FAVOK marji %6.15, Net Borc/FAVOK -0.39, net kar marji %0.08, ROE %8.39.\", \"2025/Q2 (KAP aciklama 2025-07-29 18:33): FAVOK marji %7.5, Net Borc/FAVOK -0.73, net kar marji %4.61, ROE %9.33.\", \"2025/Q3 (KAP aciklama 2025-10-31 18:19): FAVOK marji %8.8, Net Borc/FAVOK -1.03, net kar marji %5.31, ROE %9.97.\", \"2025/Q4 (KAP aciklama 2026-02-06 18:34): FAVOK marji %6.92, Net Borc/FAVOK -0.92, net kar marji %3.35, ROE %8.11.\", \"2026/Q1 (KAP aciklama 2026-05-06 18:18): FAVOK marji %6.12, Net Borc/FAVOK -0.93, net kar marji %1.48, ROE %11.39.\", \"2026/Q2 (KAP aciklama 2026-08-04 18:24): FAVOK marji %13.71, Net Borc/FAVOK -1.12, net kar marji %11.48, ROE %16.37.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_fundamental_change",
+          "content": "{\"arac\": \"calculate_fundamental_change\", \"bulgular\": [\"2023/Q4 (KAP 2024-03-04 19:33, sinif: karisik): FAVOK marji %12.37 (onceki ceyrege gore -3.77 puan), Net Borc/FAVOK -0.65 (degisim -0.33). Aciklama sonrasi - 1 gun: getiri %2.29, XU100'e gore 2.82 puan, sektore gore 3.39 puan; 5 gun: getiri %3.66, XU100'e gore 1.14 puan, sektore gore 1.71 puan; 20 gun: getiri %10.59, XU100'e gore 7.79 puan, sektore gore 19.51 puan.\", \"2024/Q1 (KAP 2024-05-22 18:29, sinif: kotulesen): FAVOK marji %5.72 (onceki ceyrege gore -6.65 puan), Net Borc/FAVOK -0.4 (degisim 0.25). Aciklama sonrasi - 1 gun: getiri %-1.33, XU100'e gore -0.35 puan, sektore gore -1.13 puan; 5 gun: getiri %-4.67, XU100'e gore -0.81 puan, sektore gore -0.28 puan; 20 gun: getiri %-11.95, XU100'e gore -10.75 puan, sektore gore -5.75 puan.\", \"2024/Q2 (KAP 2024-08-05 18:20, sinif: iyilesen): FAVOK marji %6.67 (onceki ceyrege gore 0.95 puan), Net Borc/FAVOK -0.45 (degisim -0.05). Aciklama sonrasi - 1 gun: getiri %2.8, XU100'e gore 2.92 puan, sektore gore 3.85 puan; 5 gun: getiri %5.27, XU100'e gore 5.93 puan, sektore gore 4.35 puan; 20 gun: getiri %8.72, XU100'e gore 7.42 puan, sektore gore 7.24 puan.\", \"2024/Q3 (KAP 2024-11-05 18:21, sinif: iyilesen): FAVOK marji %7.47 (onceki ceyrege gore 0.8 puan), Net Borc/FAVOK -0.63 (degisim -0.18). Aciklama sonrasi - 1 gun: getiri %2.34, XU100'e gore -0.49 puan, sektore gore 1.07 puan; 5 gun: getiri %2.06, XU100'e gore -5.0 puan, sektore gore -0.7 puan; 20 gun: getiri %5.39, XU100'e gore -8.64 puan, sektore gore -6.2 puan.\", \"2024/Q4 (KAP 2025-02-17 18:26, sinif: karisik): FAVOK marji %4.91 (onceki ceyrege gore -2.55 puan), Net Borc/FAVOK -1.08 (degisim -0.45). Aciklama sonrasi - 1 gun: getiri %-2.47, XU100'e gore -3.29 puan, sektore gore -2.21 puan; 5 gun: getiri %-5.55, XU100'e gore -2.89 puan, sektore gore -4.68 puan; 20 gun: getiri %9.52, XU100'e gore -0.91 puan, sektore gore -2.59 puan.\", \"2025/Q1 (KAP 2025-04-29 18:21, sinif: karisik): FAVOK marji %6.15 (onceki ceyrege gore 1.23 puan), Net Borc/FAVOK -0.39 (degisim 0.69). Aciklama sonrasi - 1 gun: getiri %-0.32, XU100'e gore 1.27 puan, sektore gore 1.24 puan; 5 gun: getiri %-6.0, XU100'e gore -4.37 puan, sektore gore -0.55 puan; 20 gun: getiri %0.72, XU100'e gore 1.31 puan, sektore gore 8.37 puan.\", \"2025/Q2 (KAP 2025-07-29 18:33, sinif: iyilesen): FAVOK marji %7.5 (onceki ceyrege gore 1.35 puan), Net Borc/FAVOK -0.73 (degisim -0.34). Aciklama sonrasi - 1 gun: getiri %1.48, XU100'e gore 0.22 puan, sektore gore 0.33 puan; 5 gun: getiri %1.91, XU100'e gore -1.55 puan, sektore gore -2.17 puan; 20 gun: getiri %5.54, XU100'e gore -4.41 puan, sektore gore -27.09 puan.\", \"2025/Q3 (KAP 2025-10-31 18:19, sinif: iyilesen): FAVOK marji %8.8 (onceki ceyrege gore 1.29 puan), Net Borc/FAVOK -1.03 (degisim -0.3). Aciklama sonrasi - 1 gun: getiri %0.56, XU100'e gore -0.25 puan, sektore gore -0.11 puan; 5 gun: getiri %0.2, XU100'e gore 0.63 puan, sektore gore 3.19 puan; 20 gun: getiri %-1.42, XU100'e gore -0.75 puan, sektore gore -0.02 puan.\", \"2025/Q4 (KAP 2026-02-06 18:34, sinif: kotulesen): FAVOK marji %6.92 (onceki ceyrege gore -1.88 puan), Net Borc/FAVOK -0.92 (degisim 0.11). Aciklama sonrasi - 1 gun: getiri %-1.43, XU100'e gore -3.77 puan, sektore gore -4.36 puan; 5 gun: getiri %-0.63, XU100'e gore -5.5 puan, sektore gore -7.67 puan; 20 gun: getiri %15.7, XU100'e gore 21.09 puan, sektore gore 20.34 puan.\", \"2026/Q1 (KAP 2026-05-06 18:18, sinif: karisik): FAVOK marji %6.12 (onceki ceyrege gore -0.8 puan), Net Borc/FAVOK -0.93 (degisim -0.01). Aciklama sonrasi - 1 gun: getiri %-4.34, XU100'e gore -5.16 puan, sektore gore -6.36 puan; 5 gun: getiri %-7.47, XU100'e gore -5.33 puan, sektore gore -9.35 puan; 20 gun: getiri %-15.31, XU100'e gore -7.43 puan, sektore gore 0.26 puan.\", \"2026/Q2 (KAP 2026-08-04 18:24, sinif: iyilesen): FAVOK marji %13.71 (onceki ceyrege gore 7.59 puan), Net Borc/FAVOK -1.12 (degisim -0.19). Aciklama sonrasi - 1 gun: getiri %4.65, XU100'e gore 4.54 puan, sektore gore 2.38 puan; 5 gun: getiri %15.93, XU100'e gore 15.81 puan, sektore gore 19.37 puan; 20 gun: getiri %38.76, XU100'e gore 34.81 puan, sektore gore 37.52 puan.\", \"'iyilesen' sinifi (5 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama 1.39 puan, sektore gore 1.5 puan (5 aciklama); 5 gun: XU100'e gore ortalama 3.16 puan, sektore gore 4.81 puan (5 aciklama); 20 gun: XU100'e gore ortalama 5.69 puan, sektore gore 2.29 puan (5 aciklama).\", \"'karisik' sinifi (4 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -1.09 puan, sektore gore -0.99 puan (4 aciklama); 5 gun: XU100'e gore ortalama -2.86 puan, sektore gore -3.22 puan (4 aciklama); 20 gun: XU100'e gore ortalama 0.19 puan, sektore gore 6.39 puan (4 aciklama).\", \"'kotulesen' sinifi (2 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -2.06 puan, sektore gore -2.75 puan (2 aciklama); 5 gun: XU100'e gore ortalama -3.16 puan, sektore gore -3.98 puan (2 aciklama); 20 gun: XU100'e gore ortalama 5.17 puan, sektore gore 7.29 puan (2 aciklama).\", \"Tum aciklamalarin getiri pencereleri kesim tarihine kadar tamamlandi; eksik pencere yok.\"], \"uyarilar\": [\"Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez.\", \"Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 7987,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-30T16:35:30.949+03:00",
+      "sure_sn": 0.55,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "For all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 – 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TUPRS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "TUPRS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "calculate_fundamental_change",
+                "arguments": {
+                  "ticker": "TUPRS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "horizons": [
+                    1,
+                    5,
+                    20
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"TUPRS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\", \"2023/Q4 (KAP aciklama 2024-03-04 19:33): FAVOK marji %12.37, Net Borc/FAVOK -0.65, net kar marji %17.46, ROE %26.69.\", \"2024/Q1 (KAP aciklama 2024-05-22 18:29): FAVOK marji %5.72, Net Borc/FAVOK -0.4, net kar marji %0.25, ROE %32.85.\", \"2024/Q2 (KAP aciklama 2024-08-05 18:20): FAVOK marji %6.67, Net Borc/FAVOK -0.45, net kar marji %2.54, ROE %31.07.\", \"2024/Q3 (KAP aciklama 2024-11-05 18:21): FAVOK marji %7.47, Net Borc/FAVOK -0.63, net kar marji %3.69, ROE %29.81.\", \"2024/Q4 (KAP aciklama 2025-02-17 18:26): FAVOK marji %4.91, Net Borc/FAVOK -1.08, net kar marji %2.45, ROE %6.49.\", \"2025/Q1 (KAP aciklama 2025-04-29 18:21): FAVOK marji %6.15, Net Borc/FAVOK -0.39, net kar marji %0.08, ROE %8.39.\", \"2025/Q2 (KAP aciklama 2025-07-29 18:33): FAVOK marji %7.5, Net Borc/FAVOK -0.73, net kar marji %4.61, ROE %9.33.\", \"2025/Q3 (KAP aciklama 2025-10-31 18:19): FAVOK marji %8.8, Net Borc/FAVOK -1.03, net kar marji %5.31, ROE %9.97.\", \"2025/Q4 (KAP aciklama 2026-02-06 18:34): FAVOK marji %6.92, Net Borc/FAVOK -0.92, net kar marji %3.35, ROE %8.11.\", \"2026/Q1 (KAP aciklama 2026-05-06 18:18): FAVOK marji %6.12, Net Borc/FAVOK -0.93, net kar marji %1.48, ROE %11.39.\", \"2026/Q2 (KAP aciklama 2026-08-04 18:24): FAVOK marji %13.71, Net Borc/FAVOK -1.12, net kar marji %11.48, ROE %16.37.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_fundamental_change",
+          "content": "{\"arac\": \"calculate_fundamental_change\", \"bulgular\": [\"2023/Q4 (KAP 2024-03-04 19:33, sinif: karisik): FAVOK marji %12.37 (onceki ceyrege gore -3.77 puan), Net Borc/FAVOK -0.65 (degisim -0.33). Aciklama sonrasi - 1 gun: getiri %2.29, XU100'e gore 2.82 puan, sektore gore 3.39 puan; 5 gun: getiri %3.66, XU100'e gore 1.14 puan, sektore gore 1.71 puan; 20 gun: getiri %10.59, XU100'e gore 7.79 puan, sektore gore 19.51 puan.\", \"2024/Q1 (KAP 2024-05-22 18:29, sinif: kotulesen): FAVOK marji %5.72 (onceki ceyrege gore -6.65 puan), Net Borc/FAVOK -0.4 (degisim 0.25). Aciklama sonrasi - 1 gun: getiri %-1.33, XU100'e gore -0.35 puan, sektore gore -1.13 puan; 5 gun: getiri %-4.67, XU100'e gore -0.81 puan, sektore gore -0.28 puan; 20 gun: getiri %-11.95, XU100'e gore -10.75 puan, sektore gore -5.75 puan.\", \"2024/Q2 (KAP 2024-08-05 18:20, sinif: iyilesen): FAVOK marji %6.67 (onceki ceyrege gore 0.95 puan), Net Borc/FAVOK -0.45 (degisim -0.05). Aciklama sonrasi - 1 gun: getiri %2.8, XU100'e gore 2.92 puan, sektore gore 3.85 puan; 5 gun: getiri %5.27, XU100'e gore 5.93 puan, sektore gore 4.35 puan; 20 gun: getiri %8.72, XU100'e gore 7.42 puan, sektore gore 7.24 puan.\", \"2024/Q3 (KAP 2024-11-05 18:21, sinif: iyilesen): FAVOK marji %7.47 (onceki ceyrege gore 0.8 puan), Net Borc/FAVOK -0.63 (degisim -0.18). Aciklama sonrasi - 1 gun: getiri %2.34, XU100'e gore -0.49 puan, sektore gore 1.07 puan; 5 gun: getiri %2.06, XU100'e gore -5.0 puan, sektore gore -0.7 puan; 20 gun: getiri %5.39, XU100'e gore -8.64 puan, sektore gore -6.2 puan.\", \"2024/Q4 (KAP 2025-02-17 18:26, sinif: karisik): FAVOK marji %4.91 (onceki ceyrege gore -2.55 puan), Net Borc/FAVOK -1.08 (degisim -0.45). Aciklama sonrasi - 1 gun: getiri %-2.47, XU100'e gore -3.29 puan, sektore gore -2.21 puan; 5 gun: getiri %-5.55, XU100'e gore -2.89 puan, sektore gore -4.68 puan; 20 gun: getiri %9.52, XU100'e gore -0.91 puan, sektore gore -2.59 puan.\", \"2025/Q1 (KAP 2025-04-29 18:21, sinif: karisik): FAVOK marji %6.15 (onceki ceyrege gore 1.23 puan), Net Borc/FAVOK -0.39 (degisim 0.69). Aciklama sonrasi - 1 gun: getiri %-0.32, XU100'e gore 1.27 puan, sektore gore 1.24 puan; 5 gun: getiri %-6.0, XU100'e gore -4.37 puan, sektore gore -0.55 puan; 20 gun: getiri %0.72, XU100'e gore 1.31 puan, sektore gore 8.37 puan.\", \"2025/Q2 (KAP 2025-07-29 18:33, sinif: iyilesen): FAVOK marji %7.5 (onceki ceyrege gore 1.35 puan), Net Borc/FAVOK -0.73 (degisim -0.34). Aciklama sonrasi - 1 gun: getiri %1.48, XU100'e gore 0.22 puan, sektore gore 0.33 puan; 5 gun: getiri %1.91, XU100'e gore -1.55 puan, sektore gore -2.17 puan; 20 gun: getiri %5.54, XU100'e gore -4.41 puan, sektore gore -27.09 puan.\", \"2025/Q3 (KAP 2025-10-31 18:19, sinif: iyilesen): FAVOK marji %8.8 (onceki ceyrege gore 1.29 puan), Net Borc/FAVOK -1.03 (degisim -0.3). Aciklama sonrasi - 1 gun: getiri %0.56, XU100'e gore -0.25 puan, sektore gore -0.11 puan; 5 gun: getiri %0.2, XU100'e gore 0.63 puan, sektore gore 3.19 puan; 20 gun: getiri %-1.42, XU100'e gore -0.75 puan, sektore gore -0.02 puan.\", \"2025/Q4 (KAP 2026-02-06 18:34, sinif: kotulesen): FAVOK marji %6.92 (onceki ceyrege gore -1.88 puan), Net Borc/FAVOK -0.92 (degisim 0.11). Aciklama sonrasi - 1 gun: getiri %-1.43, XU100'e gore -3.77 puan, sektore gore -4.36 puan; 5 gun: getiri %-0.63, XU100'e gore -5.5 puan, sektore gore -7.67 puan; 20 gun: getiri %15.7, XU100'e gore 21.09 puan, sektore gore 20.34 puan.\", \"2026/Q1 (KAP 2026-05-06 18:18, sinif: karisik): FAVOK marji %6.12 (onceki ceyrege gore -0.8 puan), Net Borc/FAVOK -0.93 (degisim -0.01). Aciklama sonrasi - 1 gun: getiri %-4.34, XU100'e gore -5.16 puan, sektore gore -6.36 puan; 5 gun: getiri %-7.47, XU100'e gore -5.33 puan, sektore gore -9.35 puan; 20 gun: getiri %-15.31, XU100'e gore -7.43 puan, sektore gore 0.26 puan.\", \"2026/Q2 (KAP 2026-08-04 18:24, sinif: iyilesen): FAVOK marji %13.71 (onceki ceyrege gore 7.59 puan), Net Borc/FAVOK -1.12 (degisim -0.19). Aciklama sonrasi - 1 gun: getiri %4.65, XU100'e gore 4.54 puan, sektore gore 2.38 puan; 5 gun: getiri %15.93, XU100'e gore 15.81 puan, sektore gore 19.37 puan; 20 gun: getiri %38.76, XU100'e gore 34.81 puan, sektore gore 37.52 puan.\", \"'iyilesen' sinifi (5 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama 1.39 puan, sektore gore 1.5 puan (5 aciklama); 5 gun: XU100'e gore ortalama 3.16 puan, sektore gore 4.81 puan (5 aciklama); 20 gun: XU100'e gore ortalama 5.69 puan, sektore gore 2.29 puan (5 aciklama).\", \"'karisik' sinifi (4 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -1.09 puan, sektore gore -0.99 puan (4 aciklama); 5 gun: XU100'e gore ortalama -2.86 puan, sektore gore -3.22 puan (4 aciklama); 20 gun: XU100'e gore ortalama 0.19 puan, sektore gore 6.39 puan (4 aciklama).\", \"'kotulesen' sinifi (2 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -2.06 puan, sektore gore -2.75 puan (2 aciklama); 5 gun: XU100'e gore ortalama -3.16 puan, sektore gore -3.98 puan (2 aciklama); 20 gun: XU100'e gore ortalama 5.17 puan, sektore gore 7.29 puan (2 aciklama).\", \"Tum aciklamalarin getiri pencereleri kesim tarihine kadar tamamlandi; eksik pencere yok.\"], \"uyarilar\": [\"Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez.\", \"Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 6008,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-30T16:36:06.353+03:00",
+      "sure_sn": 35.4,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nFor all TUPRS quarterly financial statements publicly disclosed over 01.01.2024 – 10.09.2026, how did EBITDA margin and Net Debt/EBITDA change? What were the 1-, 5- and 20-day returns after each disclosure date, relative to XU100 and the sector? Did improving quarters receive a better price reaction?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\nE2: TUPRS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\nE3: 2023/Q4 (KAP aciklama 2024-03-04 19:33): FAVOK marji %12.37, Net Borc/FAVOK -0.65, net kar marji %17.46, ROE %26.69.\nE4: 2024/Q1 (KAP aciklama 2024-05-22 18:29): FAVOK marji %5.72, Net Borc/FAVOK -0.4, net kar marji %0.25, ROE %32.85.\nE5: 2024/Q2 (KAP aciklama 2024-08-05 18:20): FAVOK marji %6.67, Net Borc/FAVOK -0.45, net kar marji %2.54, ROE %31.07.\nE6: 2024/Q3 (KAP aciklama 2024-11-05 18:21): FAVOK marji %7.47, Net Borc/FAVOK -0.63, net kar marji %3.69, ROE %29.81.\nE7: 2024/Q4 (KAP aciklama 2025-02-17 18:26): FAVOK marji %4.91, Net Borc/FAVOK -1.08, net kar marji %2.45, ROE %6.49.\nE8: 2025/Q1 (KAP aciklama 2025-04-29 18:21): FAVOK marji %6.15, Net Borc/FAVOK -0.39, net kar marji %0.08, ROE %8.39.\nE9: 2025/Q2 (KAP aciklama 2025-07-29 18:33): FAVOK marji %7.5, Net Borc/FAVOK -0.73, net kar marji %4.61, ROE %9.33.\nE10: 2025/Q3 (KAP aciklama 2025-10-31 18:19): FAVOK marji %8.8, Net Borc/FAVOK -1.03, net kar marji %5.31, ROE %9.97.\nE11: 2025/Q4 (KAP aciklama 2026-02-06 18:34): FAVOK marji %6.92, Net Borc/FAVOK -0.92, net kar marji %3.35, ROE %8.11.\nE12: 2026/Q1 (KAP aciklama 2026-05-06 18:18): FAVOK marji %6.12, Net Borc/FAVOK -0.93, net kar marji %1.48, ROE %11.39.\nE13: 2026/Q2 (KAP aciklama 2026-08-04 18:24): FAVOK marji %13.71, Net Borc/FAVOK -1.12, net kar marji %11.48, ROE %16.37.\nE14: 2023/Q4 (KAP 2024-03-04 19:33, sinif: karisik): FAVOK marji %12.37 (onceki ceyrege gore -3.77 puan), Net Borc/FAVOK -0.65 (degisim -0.33). Aciklama sonrasi - 1 gun: getiri %2.29, XU100'e gore 2.82 puan, sektore gore 3.39 puan; 5 gun: getiri %3.66, XU100'e gore 1.14 puan, sektore gore 1.71 puan; 20 gun: getiri %10.59, XU100'e gore 7.79 puan, sektore gore 19.51 puan.\nE15: 2024/Q1 (KAP 2024-05-22 18:29, sinif: kotulesen): FAVOK marji %5.72 (onceki ceyrege gore -6.65 puan), Net Borc/FAVOK -0.4 (degisim 0.25). Aciklama sonrasi - 1 gun: getiri %-1.33, XU100'e gore -0.35 puan, sektore gore -1.13 puan; 5 gun: getiri %-4.67, XU100'e gore -0.81 puan, sektore gore -0.28 puan; 20 gun: getiri %-11.95, XU100'e gore -10.75 puan, sektore gore -5.75 puan.\nE16: 2024/Q2 (KAP 2024-08-05 18:20, sinif: iyilesen): FAVOK marji %6.67 (onceki ceyrege gore 0.95 puan), Net Borc/FAVOK -0.45 (degisim -0.05). Aciklama sonrasi - 1 gun: getiri %2.8, XU100'e gore 2.92 puan, sektore gore 3.85 puan; 5 gun: getiri %5.27, XU100'e gore 5.93 puan, sektore gore 4.35 puan; 20 gun: getiri %8.72, XU100'e gore 7.42 puan, sektore gore 7.24 puan.\nE17: 2024/Q3 (KAP 2024-11-05 18:21, sinif: iyilesen): FAVOK marji %7.47 (onceki ceyrege gore 0.8 puan), Net Borc/FAVOK -0.63 (degisim -0.18). Aciklama sonrasi - 1 gun: getiri %2.34, XU100'e gore -0.49 puan, sektore gore 1.07 puan; 5 gun: getiri %2.06, XU100'e gore -5.0 puan, sektore gore -0.7 puan; 20 gun: getiri %5.39, XU100'e gore -8.64 puan, sektore gore -6.2 puan.\nE18: 2024/Q4 (KAP 2025-02-17 18:26, sinif: karisik): FAVOK marji %4.91 (onceki ceyrege gore -2.55 puan), Net Borc/FAVOK -1.08 (degisim -0.45). Aciklama sonrasi - 1 gun: getiri %-2.47, XU100'e gore -3.29 puan, sektore gore -2.21 puan; 5 gun: getiri %-5.55, XU100'e gore -2.89 puan, sektore gore -4.68 puan; 20 gun: getiri %9.52, XU100'e gore -0.91 puan, sektore gore -2.59 puan.\nE19: 2025/Q1 (KAP 2025-04-29 18:21, sinif: karisik): FAVOK marji %6.15 (onceki ceyrege gore 1.23 puan), Net Borc/FAVOK -0.39 (degisim 0.69). Aciklama sonrasi - 1 gun: getiri %-0.32, XU100'e gore 1.27 puan, sektore gore 1.24 puan; 5 gun: getiri %-6.0, XU100'e gore -4.37 puan, sektore gore -0.55 puan; 20 gun: getiri %0.72, XU100'e gore 1.31 puan, sektore gore 8.37 puan.\nE20: 2025/Q2 (KAP 2025-07-29 18:33, sinif: iyilesen): FAVOK marji %7.5 (onceki ceyrege gore 1.35 puan), Net Borc/FAVOK -0.73 (degisim -0.34). Aciklama sonrasi - 1 gun: getiri %1.48, XU100'e gore 0.22 puan, sektore gore 0.33 puan; 5 gun: getiri %1.91, XU100'e gore -1.55 puan, sektore gore -2.17 puan; 20 gun: getiri %5.54, XU100'e gore -4.41 puan, sektore gore -27.09 puan.\nE21: 2025/Q3 (KAP 2025-10-31 18:19, sinif: iyilesen): FAVOK marji %8.8 (onceki ceyrege gore 1.29 puan), Net Borc/FAVOK -1.03 (degisim -0.3). Aciklama sonrasi - 1 gun: getiri %0.56, XU100'e gore -0.25 puan, sektore gore -0.11 puan; 5 gun: getiri %0.2, XU100'e gore 0.63 puan, sektore gore 3.19 puan; 20 gun: getiri %-1.42, XU100'e gore -0.75 puan, sektore gore -0.02 puan.\nE22: 2025/Q4 (KAP 2026-02-06 18:34, sinif: kotulesen): FAVOK marji %6.92 (onceki ceyrege gore -1.88 puan), Net Borc/FAVOK -0.92 (degisim 0.11). Aciklama sonrasi - 1 gun: getiri %-1.43, XU100'e gore -3.77 puan, sektore gore -4.36 puan; 5 gun: getiri %-0.63, XU100'e gore -5.5 puan, sektore gore -7.67 puan; 20 gun: getiri %15.7, XU100'e gore 21.09 puan, sektore gore 20.34 puan.\nE23: 2026/Q1 (KAP 2026-05-06 18:18, sinif: karisik): FAVOK marji %6.12 (onceki ceyrege gore -0.8 puan), Net Borc/FAVOK -0.93 (degisim -0.01). Aciklama sonrasi - 1 gun: getiri %-4.34, XU100'e gore -5.16 puan, sektore gore -6.36 puan; 5 gun: getiri %-7.47, XU100'e gore -5.33 puan, sektore gore -9.35 puan; 20 gun: getiri %-15.31, XU100'e gore -7.43 puan, sektore gore 0.26 puan.\nE24: 2026/Q2 (KAP 2026-08-04 18:24, sinif: iyilesen): FAVOK marji %13.71 (onceki ceyrege gore 7.59 puan), Net Borc/FAVOK -1.12 (degisim -0.19). Aciklama sonrasi - 1 gun: getiri %4.65, XU100'e gore 4.54 puan, sektore gore 2.38 puan; 5 gun: getiri %15.93, XU100'e gore 15.81 puan, sektore gore 19.37 puan; 20 gun: getiri %38.76, XU100'e gore 34.81 puan, sektore gore 37.52 puan.\nE25: 'iyilesen' sinifi (5 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama 1.39 puan, sektore gore 1.5 puan (5 aciklama); 5 gun: XU100'e gore ortalama 3.16 puan, sektore gore 4.81 puan (5 aciklama); 20 gun: XU100'e gore ortalama 5.69 puan, sektore gore 2.29 puan (5 aciklama).\nE26: 'karisik' sinifi (4 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -1.09 puan, sektore gore -0.99 puan (4 aciklama); 5 gun: XU100'e gore ortalama -2.86 puan, sektore gore -3.22 puan (4 aciklama); 20 gun: XU100'e gore ortalama 0.19 puan, sektore gore 6.39 puan (4 aciklama).\nE27: 'kotulesen' sinifi (2 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -2.06 puan, sektore gore -2.75 puan (2 aciklama); 5 gun: XU100'e gore ortalama -3.16 puan, sektore gore -3.98 puan (2 aciklama); 20 gun: XU100'e gore ortalama 5.17 puan, sektore gore 7.29 puan (2 aciklama).\nE28: Tum aciklamalarin getiri pencereleri kesim tarihine kadar tamamlandi; eksik pencere yok.\nE29: Uyari: Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez.\nE30: Uyari: Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE31: Uyari: Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE32: Uyari: Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B09] FAVOK marji ve Net Borc/FAVOK: FAVOK (faiz, amortisman ve vergi oncesi kar) = brut kar - pazarlama, genel yonetim ve Ar-Ge giderleri + amortisman. FAVOK marji = FAVOK / hasilat. Net Borc/FAVOK = (kisa ve uzun vadeli finansal borc - nakit ve finansal yatirimlar) / son dort ceyrek FAVOK toplami; oran dustukce kaldirac azalir, negatif deger net nakit pozisyonunu gosterir. Banka ve sigorta sirketlerinde bu oranlar uygulanmaz.\n[B15] Veri kesim tarihi ve ileriye bakma yasagi: Veri donemi 01.01.2024 - 10.09.2026'dir ve analiz tarihi 10.09.2026'dir. Bu tarihten sonra yayimlanan hicbir fiyat, bilanco, makro veri ya da haber kullanilmaz. Veri seti bu tarihte dondurulmustur; araclar daha ileri bir tarih istendiginde hata verir. Soru daha erken bir analiz tarihi verirse ileri getiriler o tarihe kadar olculur.\n[B11] Anormal getiri: Anormal getiri, hissenin getirisinden ayni penceredeki karsilastirma getirisinin cikarilmasidir. Iki karsilastirma kullanilir: XU100 endeksi ve hissenin emsal grubundaki diger hisselerin esit agirlikli ortalamasi (sektor sepeti). Anormal getiri, piyasanin ya da sektorun genel hareketinden arindirilmis tepkiyi gosterir; nedensellik kanitlamaz.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- FUNDAMENTAL_IMPROVEMENT_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"INVESTIGATE\", \"aciklama\": \"TUPRS için 2024-01-01 - 2026-09-10 aralığında KAP'ta 11 çeyreklik bilanço açıklandı; her çeyrek, çeyrek sonu tarihiyle değil KAP açıklama zamanıyla eşlendi (E2). FAVÖK marjı ilk açıklamada (2023/Q4, KAP 2024-03-04 19:33) %12.37 iken son açıklamada (2026/Q2, KAP 2026-08-04 18:24) %13.71 oldu; Net Borç/FAVÖK aynı dönemde -0.65 seviyesinden -1.12 seviyesine geldi (E14) (E24). Önceki çeyreğe göre sınıflandırmada 5 iyileşen, 4 karışık, 2 kötüleşen açıklama var. Iyileşen çeyreklerde (5 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre 1.39 puan, sektöre göre 1.5 puan; 5 günde XU100'e göre 3.16 puan, sektöre göre 4.81 puan; 20 günde XU100'e göre 5.69 puan, sektöre göre 2.29 puan (E25). Kötüleşen çeyreklerde (2 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre -2.06 puan, sektöre göre -2.75 puan; 5 günde XU100'e göre -3.16 puan, sektöre göre -3.98 puan; 20 günde XU100'e göre 5.17 puan, sektöre göre 7.29 puan (E27). 5 günlük XU100'e göre anormal getiride iyileşen çeyrekler kötüleşenlerden daha iyi; ancak her sınıftaki açıklama sayısı çok az olduğu için bu fark istatistiksel olarak güvenilir değildir. Tüm açıklamaların 1, 5 ve 20 günlük getiri pencereleri analiz tarihine kadar tamamlandı (E28). Bu sonuçlar yalnızca tarihsel birlikteliktir; bilançodaki iyileşmenin fiyatı artırdığı söylenemez (E29). Sınıflardaki açıklama sayıları eşik değerin altında olduğundan sonuç küçük örnekleme dayanıyor (E30, E31, E32).\", \"kullanilan_kanitlar\": [\"E14\", \"E24\", \"E2\", \"E25\", \"E27\", \"E28\", \"E29\", \"E30\", \"E31\", \"E32\"], \"uyarilar\": [\"Tarihsel ilişki nedensellik değildir; iyi bilanço fiyatın artacağı anlamına gelmez.\", \"Küçük örneklem: sınıf başına açıklama sayısı 10'un altında.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 5476,
+      "cikti_token": 781
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:36:26.718+03:00",
+      "sure_sn": 20.36,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "You are a translator. Translate the Turkish financial analysis text and its warnings into English. Keep every number, date, percentage, ticker code, capital-letter label (for example INVESTIGATE) and evidence reference such as (E5) exactly as written. Keep dates and months in their numeric form (2026-08 stays 2026-08, never 'August 2026') and never spell a number out in words. Do not add, remove, round or reinterpret anything. Use these terms: FAVÖK = EBITDA, Net Borç/FAVÖK = Net Debt/EBITDA, isabet = hit rate, yanlış pozitif = false positive, geçmiş testi = backtest, örneklem içi/dışı = in-sample/out-of-sample, KAP stays KAP; 'MACD sinyal çizgisinin altında/üstünde' means 'MACD is below/above its signal line'. Return JSON with the fields 'explanation' (the translated text) and 'warnings' (the translated warnings, same order and count)."
+        },
+        {
+          "role": "user",
+          "content": "{\"explanation\": \"TUPRS için 2024-01-01 - 2026-09-10 aralığında KAP'ta 11 çeyreklik bilanço açıklandı; her çeyrek, çeyrek sonu tarihiyle değil KAP açıklama zamanıyla eşlendi (E2). FAVÖK marjı ilk açıklamada (2023/Q4, KAP 2024-03-04 19:33) %12.37 iken son açıklamada (2026/Q2, KAP 2026-08-04 18:24) %13.71 oldu; Net Borç/FAVÖK aynı dönemde -0.65 seviyesinden -1.12 seviyesine geldi (E14) (E24). Önceki çeyreğe göre sınıflandırmada 5 iyileşen, 4 karışık, 2 kötüleşen açıklama var. Iyileşen çeyreklerde (5 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre 1.39 puan, sektöre göre 1.5 puan; 5 günde XU100'e göre 3.16 puan, sektöre göre 4.81 puan; 20 günde XU100'e göre 5.69 puan, sektöre göre 2.29 puan (E25). Kötüleşen çeyreklerde (2 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre -2.06 puan, sektöre göre -2.75 puan; 5 günde XU100'e göre -3.16 puan, sektöre göre -3.98 puan; 20 günde XU100'e göre 5.17 puan, sektöre göre 7.29 puan (E27). 5 günlük XU100'e göre anormal getiride iyileşen çeyrekler kötüleşenlerden daha iyi; ancak her sınıftaki açıklama sayısı çok az olduğu için bu fark istatistiksel olarak güvenilir değildir. Tüm açıklamaların 1, 5 ve 20 günlük getiri pencereleri analiz tarihine kadar tamamlandı (E28). Bu sonuçlar yalnızca tarihsel birlikteliktir; bilançodaki iyileşmenin fiyatı artırdığı söylenemez (E29). Sınıflardaki açıklama sayıları eşik değerin altında olduğundan sonuç küçük örnekleme dayanıyor (E30, E31, E32).\", \"warnings\": [\"Tarihsel ilişki nedensellik değildir; iyi bilanço fiyatın artacağı anlamına gelmez.\", \"Küçük örneklem: sınıf başına açıklama sayısı 10'un altında.\"]}"
+        }
+      ],
+      "ham_cikti": "{\"explanation\": \"For TUPRS, 11 quarters of balance sheets were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 12.37% in the first announcement (2023/Q4, KAP 2024-03-04 19:33) to 13.71% in the last announcement (2026/Q2, KAP 2026-08-04 18:24); Net Debt/EBITDA decreased from -0.65 to -1.12 over the same period (E14) (E24). There are 5 improved, 4 mixed, and 2 deteriorated announcements compared to the previous quarter. In the improved quarters (5 announcements), the average abnormal return after announcement: 1 day XU100-based 1.39 points, sector-based 1.5 points; 5 days XU100-based 3.16 points, sector-based 4.81 points; 20 days XU100-based 5.69 points, sector-based 2.29 points (E25). In the deteriorated quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based -2.06 points, sector-based -2.75 points; 5 days XU100-based -3.16 points, sector-based -3.98 points; 20 days XU100-based 5.17 points, sector-based 7.29 points (E27). The abnormal returns over 5 days XU100-based are better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods for 1, 5, and 20 days have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results are based on a small sample (E30, E31, E32).\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 951,
+      "cikti_token": 563
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "TUPRS"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": true
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-30T16:34:59.744+03:00",
+      "sure_ms": 3.7,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [],
+        "hisse_ayrintilari": {
+          "TUPRS": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10",
+            "aciklanan_bilanco": 11,
+            "son_aciklama": "2026-08-04"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "LOAD_FUNDAMENTALS",
+      "arac": "get_fundamental_metrics",
+      "parametreler": {
+        "ticker": "TUPRS",
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-30T16:35:04.993+03:00",
+      "sure_ms": 2.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_fundamental_metrics",
+        "hisse": "TUPRS",
+        "sirket_turu": "sanayi_ticaret",
+        "aciklama_araligi": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "aciklanan_ceyrek_sayisi": 11,
+        "tarih_kurali": "Her ceyrek KAP'taki ilk 'Finansal Rapor' bildiriminin yayin zamaniyla eslenir; 2026-09-10 sonrasinda aciklanan bilancolar veri setinde yoktur.",
+        "ceyrekler": [
+          {
+            "donem": "2023/Q4",
+            "donem_sonu": "2023-12-31",
+            "kap_aciklama_zamani": "2024-03-04 19:33",
+            "net_kar_mn_tl": 54017.0,
+            "roe_yuzde": 26.69,
+            "roa_yuzde": 14.61,
+            "net_kar_yillik_degisim_yuzde": 42.42,
+            "hasilat_mn_tl": 309367.0,
+            "favok_mn_tl": 38275.0,
+            "favok_marji_yuzde": 12.37,
+            "net_kar_marji_yuzde": 17.46,
+            "net_borc_favok": -0.65,
+            "cari_oran": 1.3,
+            "borc_ozkaynak": 0.17,
+            "hasilat_yillik_degisim_yuzde": -43.85,
+            "isletme_nakit_akisi_mn_tl": 18094.0
+          },
+          {
+            "donem": "2024/Q1",
+            "donem_sonu": "2024-03-31",
+            "kap_aciklama_zamani": "2024-05-22 18:29",
+            "net_kar_mn_tl": 573.0,
+            "roe_yuzde": 32.85,
+            "roa_yuzde": 18.53,
+            "net_kar_yillik_degisim_yuzde": -81.61,
+            "hasilat_mn_tl": 228525.0,
+            "favok_mn_tl": 13067.0,
+            "favok_marji_yuzde": 5.72,
+            "net_kar_marji_yuzde": 0.25,
+            "net_borc_favok": -0.4,
+            "cari_oran": 1.28,
+            "borc_ozkaynak": 0.17,
+            "hasilat_yillik_degisim_yuzde": 31.55,
+            "isletme_nakit_akisi_mn_tl": -21489.0
+          },
+          {
+            "donem": "2024/Q2",
+            "donem_sonu": "2024-06-30",
+            "kap_aciklama_zamani": "2024-08-05 18:20",
+            "net_kar_mn_tl": 6883.0,
+            "roe_yuzde": 31.07,
+            "roa_yuzde": 17.26,
+            "net_kar_yillik_degisim_yuzde": -27.69,
+            "hasilat_mn_tl": 271287.0,
+            "favok_mn_tl": 18095.0,
+            "favok_marji_yuzde": 6.67,
+            "net_kar_marji_yuzde": 2.54,
+            "net_borc_favok": -0.45,
+            "cari_oran": 1.2,
+            "borc_ozkaynak": 0.14,
+            "hasilat_yillik_degisim_yuzde": 47.74,
+            "isletme_nakit_akisi_mn_tl": 28782.0
+          },
+          {
+            "donem": "2024/Q3",
+            "donem_sonu": "2024-09-30",
+            "kap_aciklama_zamani": "2024-11-05 18:21",
+            "net_kar_mn_tl": 11029.0,
+            "roe_yuzde": 29.81,
+            "roa_yuzde": 15.92,
+            "net_kar_yillik_degisim_yuzde": -0.88,
+            "hasilat_mn_tl": 299062.0,
+            "favok_mn_tl": 22337.0,
+            "favok_marji_yuzde": 7.47,
+            "net_kar_marji_yuzde": 3.69,
+            "net_borc_favok": -0.63,
+            "cari_oran": 1.21,
+            "borc_ozkaynak": 0.19,
+            "hasilat_yillik_degisim_yuzde": -7.84,
+            "isletme_nakit_akisi_mn_tl": 19488.0
+          },
+          {
+            "donem": "2024/Q4",
+            "donem_sonu": "2024-12-31",
+            "kap_aciklama_zamani": "2025-02-17 18:26",
+            "net_kar_mn_tl": 6428.0,
+            "roe_yuzde": 6.49,
+            "roa_yuzde": 4.03,
+            "net_kar_yillik_degisim_yuzde": -88.1,
+            "hasilat_mn_tl": 261859.0,
+            "favok_mn_tl": 12869.0,
+            "favok_marji_yuzde": 4.91,
+            "net_kar_marji_yuzde": 2.45,
+            "net_borc_favok": -1.08,
+            "cari_oran": 1.25,
+            "borc_ozkaynak": 0.07,
+            "hasilat_yillik_degisim_yuzde": -15.36,
+            "isletme_nakit_akisi_mn_tl": 19386.0
+          },
+          {
+            "donem": "2025/Q1",
+            "donem_sonu": "2025-03-31",
+            "kap_aciklama_zamani": "2025-04-29 18:21",
+            "net_kar_mn_tl": 157.0,
+            "roe_yuzde": 8.39,
+            "roa_yuzde": 4.97,
+            "net_kar_yillik_degisim_yuzde": -72.59,
+            "hasilat_mn_tl": 207582.0,
+            "favok_mn_tl": 12761.0,
+            "favok_marji_yuzde": 6.15,
+            "net_kar_marji_yuzde": 0.08,
+            "net_borc_favok": -0.39,
+            "cari_oran": 1.08,
+            "borc_ozkaynak": 0.07,
+            "hasilat_yillik_degisim_yuzde": -9.16,
+            "isletme_nakit_akisi_mn_tl": -26462.0
+          },
+          {
+            "donem": "2025/Q2",
+            "donem_sonu": "2025-06-30",
+            "kap_aciklama_zamani": "2025-07-29 18:33",
+            "net_kar_mn_tl": 11824.0,
+            "roe_yuzde": 9.33,
+            "roa_yuzde": 5.25,
+            "net_kar_yillik_degisim_yuzde": 71.79,
+            "hasilat_mn_tl": 256537.0,
+            "favok_mn_tl": 19244.0,
+            "favok_marji_yuzde": 7.5,
+            "net_kar_marji_yuzde": 4.61,
+            "net_borc_favok": -0.73,
+            "cari_oran": 1.22,
+            "borc_ozkaynak": 0.13,
+            "hasilat_yillik_degisim_yuzde": -5.44,
+            "isletme_nakit_akisi_mn_tl": 41475.0
+          },
+          {
+            "donem": "2025/Q3",
+            "donem_sonu": "2025-09-30",
+            "kap_aciklama_zamani": "2025-10-31 18:19",
+            "net_kar_mn_tl": 16568.0,
+            "roe_yuzde": 9.97,
+            "roa_yuzde": 5.6,
+            "net_kar_yillik_degisim_yuzde": 50.23,
+            "hasilat_mn_tl": 312124.0,
+            "favok_mn_tl": 27453.0,
+            "favok_marji_yuzde": 8.8,
+            "net_kar_marji_yuzde": 5.31,
+            "net_borc_favok": -1.03,
+            "cari_oran": 1.26,
+            "borc_ozkaynak": 0.12,
+            "hasilat_yillik_degisim_yuzde": 4.37,
+            "isletme_nakit_akisi_mn_tl": 48757.0
+          },
+          {
+            "donem": "2025/Q4",
+            "donem_sonu": "2025-12-31",
+            "kap_aciklama_zamani": "2026-02-06 18:34",
+            "net_kar_mn_tl": 8587.0,
+            "roe_yuzde": 8.11,
+            "roa_yuzde": 4.99,
+            "net_kar_yillik_degisim_yuzde": 33.58,
+            "hasilat_mn_tl": 256032.0,
+            "favok_mn_tl": 17709.0,
+            "favok_marji_yuzde": 6.92,
+            "net_kar_marji_yuzde": 3.35,
+            "net_borc_favok": -0.92,
+            "cari_oran": 1.4,
+            "borc_ozkaynak": 0.14,
+            "hasilat_yillik_degisim_yuzde": -2.23,
+            "isletme_nakit_akisi_mn_tl": -2276.0
+          },
+          {
+            "donem": "2026/Q1",
+            "donem_sonu": "2026-03-31",
+            "kap_aciklama_zamani": "2026-05-06 18:18",
+            "net_kar_mn_tl": 3815.0,
+            "roe_yuzde": 11.39,
+            "roa_yuzde": 5.72,
+            "net_kar_yillik_degisim_yuzde": 2326.85,
+            "hasilat_mn_tl": 258254.0,
+            "favok_mn_tl": 15796.0,
+            "favok_marji_yuzde": 6.12,
+            "net_kar_marji_yuzde": 1.48,
+            "net_borc_favok": -0.93,
+            "cari_oran": 1.1,
+            "borc_ozkaynak": 0.15,
+            "hasilat_yillik_degisim_yuzde": 24.41,
+            "isletme_nakit_akisi_mn_tl": 6288.0
+          },
+          {
+            "donem": "2026/Q2",
+            "donem_sonu": "2026-06-30",
+            "kap_aciklama_zamani": "2026-08-04 18:24",
+            "net_kar_mn_tl": 46457.0,
+            "roe_yuzde": 16.37,
+            "roa_yuzde": 8.68,
+            "net_kar_yillik_degisim_yuzde": 292.9,
+            "hasilat_mn_tl": 404534.0,
+            "favok_mn_tl": 55451.0,
+            "favok_marji_yuzde": 13.71,
+            "net_kar_marji_yuzde": 11.48,
+            "net_borc_favok": -1.12,
+            "cari_oran": 1.35,
+            "borc_ozkaynak": 0.15,
+            "hasilat_yillik_degisim_yuzde": 57.69,
+            "isletme_nakit_akisi_mn_tl": 126078.0
+          }
+        ],
+        "not": "Tutarlar Is Yatirim'in yayimladigi (TMS 29 enflasyon duzeltmeli olabilen) tablolardandir; ceyreklik tutar, birikimli tutarlarin farkidir. Son 12 ay toplamlari farkli donem satin alma gucleri icerebilir (yaklasik deger).",
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "LOAD_FUNDAMENTALS",
+      "arac": "calculate_fundamental_change",
+      "parametreler": {
+        "ticker": "TUPRS",
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "horizons": [
+          1,
+          5,
+          20
+        ]
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-30T16:35:04.999+03:00",
+      "sure_ms": 5.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "calculate_fundamental_change",
+        "hisse": "TUPRS",
+        "aciklama_araligi": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "aciklama_sayisi": 11,
+        "siniflandirma_kurali": "iyilesen = FAVOK marji onceki ceyrege gore artti VE Net Borc/FAVOK artmadi; kotulesen = ikisi de kotulesti; digerleri karisik.",
+        "getiri_tanimi": "Baz = bilginin fiyata yansiyabilecegi ilk seanstan onceki son kapanis (bildirim 18:00'den sonra ya da tatilde yayimlandiysa tepki izleyen islem gununde baslar). Anormal getiri = hisse getirisi - karsilastirma getirisi.",
+        "sektor_sepeti": [
+          "SASA",
+          "GUBRF",
+          "PETKM",
+          "SISE"
+        ],
+        "aciklamalar": [
+          {
+            "donem": "2023/Q4",
+            "kap_aciklama_zamani": "2024-03-04 19:33",
+            "favok_marji_yuzde": 12.37,
+            "favok_marji_ceyreklik_degisim_puan": -3.77,
+            "favok_marji_yillik_degisim_puan": 0.69,
+            "net_borc_favok": -0.65,
+            "net_borc_favok_ceyreklik_degisim": -0.33,
+            "net_borc_favok_yillik_degisim": -0.39,
+            "hasilat_yillik_degisim_yuzde": -43.85,
+            "sinif": "karisik",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2024-03-04",
+              "1_gun": {
+                "getiri_yuzde": 2.29,
+                "xu100_getiri_yuzde": -0.53,
+                "xu100e_gore_anormal_puan": 2.82,
+                "sektor_getiri_yuzde": -1.1,
+                "sektore_gore_anormal_puan": 3.39
+              },
+              "5_gun": {
+                "getiri_yuzde": 3.66,
+                "xu100_getiri_yuzde": 2.52,
+                "xu100e_gore_anormal_puan": 1.14,
+                "sektor_getiri_yuzde": 1.95,
+                "sektore_gore_anormal_puan": 1.71
+              },
+              "20_gun": {
+                "getiri_yuzde": 10.59,
+                "xu100_getiri_yuzde": 2.8,
+                "xu100e_gore_anormal_puan": 7.79,
+                "sektor_getiri_yuzde": -8.92,
+                "sektore_gore_anormal_puan": 19.51
+              }
+            }
+          },
+          {
+            "donem": "2024/Q1",
+            "kap_aciklama_zamani": "2024-05-22 18:29",
+            "favok_marji_yuzde": 5.72,
+            "favok_marji_ceyreklik_degisim_puan": -6.65,
+            "favok_marji_yillik_degisim_puan": -7.17,
+            "net_borc_favok": -0.4,
+            "net_borc_favok_ceyreklik_degisim": 0.25,
+            "net_borc_favok_yillik_degisim": -0.33,
+            "hasilat_yillik_degisim_yuzde": 31.55,
+            "sinif": "kotulesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2024-05-22",
+              "1_gun": {
+                "getiri_yuzde": -1.33,
+                "xu100_getiri_yuzde": -0.98,
+                "xu100e_gore_anormal_puan": -0.35,
+                "sektor_getiri_yuzde": -0.21,
+                "sektore_gore_anormal_puan": -1.13
+              },
+              "5_gun": {
+                "getiri_yuzde": -4.67,
+                "xu100_getiri_yuzde": -3.85,
+                "xu100e_gore_anormal_puan": -0.81,
+                "sektor_getiri_yuzde": -4.39,
+                "sektore_gore_anormal_puan": -0.28
+              },
+              "20_gun": {
+                "getiri_yuzde": -11.95,
+                "xu100_getiri_yuzde": -1.21,
+                "xu100e_gore_anormal_puan": -10.75,
+                "sektor_getiri_yuzde": -6.21,
+                "sektore_gore_anormal_puan": -5.75
+              }
+            }
+          },
+          {
+            "donem": "2024/Q2",
+            "kap_aciklama_zamani": "2024-08-05 18:20",
+            "favok_marji_yuzde": 6.67,
+            "favok_marji_ceyreklik_degisim_puan": 0.95,
+            "favok_marji_yillik_degisim_puan": -7.45,
+            "net_borc_favok": -0.45,
+            "net_borc_favok_ceyreklik_degisim": -0.05,
+            "net_borc_favok_yillik_degisim": -0.38,
+            "hasilat_yillik_degisim_yuzde": 47.74,
+            "sinif": "iyilesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2024-08-05",
+              "1_gun": {
+                "getiri_yuzde": 2.8,
+                "xu100_getiri_yuzde": -0.12,
+                "xu100e_gore_anormal_puan": 2.92,
+                "sektor_getiri_yuzde": -1.05,
+                "sektore_gore_anormal_puan": 3.85
+              },
+              "5_gun": {
+                "getiri_yuzde": 5.27,
+                "xu100_getiri_yuzde": -0.65,
+                "xu100e_gore_anormal_puan": 5.93,
+                "sektor_getiri_yuzde": 0.92,
+                "sektore_gore_anormal_puan": 4.35
+              },
+              "20_gun": {
+                "getiri_yuzde": 8.72,
+                "xu100_getiri_yuzde": 1.3,
+                "xu100e_gore_anormal_puan": 7.42,
+                "sektor_getiri_yuzde": 1.48,
+                "sektore_gore_anormal_puan": 7.24
+              }
+            }
+          },
+          {
+            "donem": "2024/Q3",
+            "kap_aciklama_zamani": "2024-11-05 18:21",
+            "favok_marji_yuzde": 7.47,
+            "favok_marji_ceyreklik_degisim_puan": 0.8,
+            "favok_marji_yillik_degisim_puan": -8.67,
+            "net_borc_favok": -0.63,
+            "net_borc_favok_ceyreklik_degisim": -0.18,
+            "net_borc_favok_yillik_degisim": -0.31,
+            "hasilat_yillik_degisim_yuzde": -7.84,
+            "sinif": "iyilesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2024-11-05",
+              "1_gun": {
+                "getiri_yuzde": 2.34,
+                "xu100_getiri_yuzde": 2.83,
+                "xu100e_gore_anormal_puan": -0.49,
+                "sektor_getiri_yuzde": 1.27,
+                "sektore_gore_anormal_puan": 1.07
+              },
+              "5_gun": {
+                "getiri_yuzde": 2.06,
+                "xu100_getiri_yuzde": 7.06,
+                "xu100e_gore_anormal_puan": -5.0,
+                "sektor_getiri_yuzde": 2.76,
+                "sektore_gore_anormal_puan": -0.7
+              },
+              "20_gun": {
+                "getiri_yuzde": 5.39,
+                "xu100_getiri_yuzde": 14.02,
+                "xu100e_gore_anormal_puan": -8.64,
+                "sektor_getiri_yuzde": 11.59,
+                "sektore_gore_anormal_puan": -6.2
+              }
+            }
+          },
+          {
+            "donem": "2024/Q4",
+            "kap_aciklama_zamani": "2025-02-17 18:26",
+            "favok_marji_yuzde": 4.91,
+            "favok_marji_ceyreklik_degisim_puan": -2.55,
+            "favok_marji_yillik_degisim_puan": -7.46,
+            "net_borc_favok": -1.08,
+            "net_borc_favok_ceyreklik_degisim": -0.45,
+            "net_borc_favok_yillik_degisim": -0.42,
+            "hasilat_yillik_degisim_yuzde": -15.36,
+            "sinif": "karisik",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2025-02-17",
+              "1_gun": {
+                "getiri_yuzde": -2.47,
+                "xu100_getiri_yuzde": 0.82,
+                "xu100e_gore_anormal_puan": -3.29,
+                "sektor_getiri_yuzde": -0.26,
+                "sektore_gore_anormal_puan": -2.21
+              },
+              "5_gun": {
+                "getiri_yuzde": -5.55,
+                "xu100_getiri_yuzde": -2.66,
+                "xu100e_gore_anormal_puan": -2.89,
+                "sektor_getiri_yuzde": -0.86,
+                "sektore_gore_anormal_puan": -4.68
+              },
+              "20_gun": {
+                "getiri_yuzde": 9.52,
+                "xu100_getiri_yuzde": 10.43,
+                "xu100e_gore_anormal_puan": -0.91,
+                "sektor_getiri_yuzde": 12.11,
+                "sektore_gore_anormal_puan": -2.59
+              }
+            }
+          },
+          {
+            "donem": "2025/Q1",
+            "kap_aciklama_zamani": "2025-04-29 18:21",
+            "favok_marji_yuzde": 6.15,
+            "favok_marji_ceyreklik_degisim_puan": 1.23,
+            "favok_marji_yillik_degisim_puan": 0.43,
+            "net_borc_favok": -0.39,
+            "net_borc_favok_ceyreklik_degisim": 0.69,
+            "net_borc_favok_yillik_degisim": 0.01,
+            "hasilat_yillik_degisim_yuzde": -9.16,
+            "sinif": "karisik",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2025-04-29",
+              "1_gun": {
+                "getiri_yuzde": -0.32,
+                "xu100_getiri_yuzde": -1.59,
+                "xu100e_gore_anormal_puan": 1.27,
+                "sektor_getiri_yuzde": -1.55,
+                "sektore_gore_anormal_puan": 1.24
+              },
+              "5_gun": {
+                "getiri_yuzde": -6.0,
+                "xu100_getiri_yuzde": -1.63,
+                "xu100e_gore_anormal_puan": -4.37,
+                "sektor_getiri_yuzde": -5.45,
+                "sektore_gore_anormal_puan": -0.55
+              },
+              "20_gun": {
+                "getiri_yuzde": 0.72,
+                "xu100_getiri_yuzde": -0.59,
+                "xu100e_gore_anormal_puan": 1.31,
+                "sektor_getiri_yuzde": -7.65,
+                "sektore_gore_anormal_puan": 8.37
+              }
+            }
+          },
+          {
+            "donem": "2025/Q2",
+            "kap_aciklama_zamani": "2025-07-29 18:33",
+            "favok_marji_yuzde": 7.5,
+            "favok_marji_ceyreklik_degisim_puan": 1.35,
+            "favok_marji_yillik_degisim_puan": 0.83,
+            "net_borc_favok": -0.73,
+            "net_borc_favok_ceyreklik_degisim": -0.34,
+            "net_borc_favok_yillik_degisim": -0.28,
+            "hasilat_yillik_degisim_yuzde": -5.44,
+            "sinif": "iyilesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2025-07-29",
+              "1_gun": {
+                "getiri_yuzde": 1.48,
+                "xu100_getiri_yuzde": 1.26,
+                "xu100e_gore_anormal_puan": 0.22,
+                "sektor_getiri_yuzde": 1.15,
+                "sektore_gore_anormal_puan": 0.33
+              },
+              "5_gun": {
+                "getiri_yuzde": 1.91,
+                "xu100_getiri_yuzde": 3.46,
+                "xu100e_gore_anormal_puan": -1.55,
+                "sektor_getiri_yuzde": 4.08,
+                "sektore_gore_anormal_puan": -2.17
+              },
+              "20_gun": {
+                "getiri_yuzde": 5.54,
+                "xu100_getiri_yuzde": 9.94,
+                "xu100e_gore_anormal_puan": -4.41,
+                "sektor_getiri_yuzde": 32.63,
+                "sektore_gore_anormal_puan": -27.09
+              }
+            }
+          },
+          {
+            "donem": "2025/Q3",
+            "kap_aciklama_zamani": "2025-10-31 18:19",
+            "favok_marji_yuzde": 8.8,
+            "favok_marji_ceyreklik_degisim_puan": 1.29,
+            "favok_marji_yillik_degisim_puan": 1.33,
+            "net_borc_favok": -1.03,
+            "net_borc_favok_ceyreklik_degisim": -0.3,
+            "net_borc_favok_yillik_degisim": -0.4,
+            "hasilat_yillik_degisim_yuzde": 4.37,
+            "sinif": "iyilesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2025-10-31",
+              "1_gun": {
+                "getiri_yuzde": 0.56,
+                "xu100_getiri_yuzde": 0.81,
+                "xu100e_gore_anormal_puan": -0.25,
+                "sektor_getiri_yuzde": 0.66,
+                "sektore_gore_anormal_puan": -0.11
+              },
+              "5_gun": {
+                "getiri_yuzde": 0.2,
+                "xu100_getiri_yuzde": -0.43,
+                "xu100e_gore_anormal_puan": 0.63,
+                "sektor_getiri_yuzde": -2.99,
+                "sektore_gore_anormal_puan": 3.19
+              },
+              "20_gun": {
+                "getiri_yuzde": -1.42,
+                "xu100_getiri_yuzde": -0.66,
+                "xu100e_gore_anormal_puan": -0.75,
+                "sektor_getiri_yuzde": -1.4,
+                "sektore_gore_anormal_puan": -0.02
+              }
+            }
+          },
+          {
+            "donem": "2025/Q4",
+            "kap_aciklama_zamani": "2026-02-06 18:34",
+            "favok_marji_yuzde": 6.92,
+            "favok_marji_ceyreklik_degisim_puan": -1.88,
+            "favok_marji_yillik_degisim_puan": 2.0,
+            "net_borc_favok": -0.92,
+            "net_borc_favok_ceyreklik_degisim": 0.11,
+            "net_borc_favok_yillik_degisim": 0.16,
+            "hasilat_yillik_degisim_yuzde": -2.23,
+            "sinif": "kotulesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2026-02-06",
+              "1_gun": {
+                "getiri_yuzde": -1.43,
+                "xu100_getiri_yuzde": 2.34,
+                "xu100e_gore_anormal_puan": -3.77,
+                "sektor_getiri_yuzde": 2.93,
+                "sektore_gore_anormal_puan": -4.36
+              },
+              "5_gun": {
+                "getiri_yuzde": -0.63,
+                "xu100_getiri_yuzde": 4.87,
+                "xu100e_gore_anormal_puan": -5.5,
+                "sektor_getiri_yuzde": 7.04,
+                "sektore_gore_anormal_puan": -7.67
+              },
+              "20_gun": {
+                "getiri_yuzde": 15.7,
+                "xu100_getiri_yuzde": -5.39,
+                "xu100e_gore_anormal_puan": 21.09,
+                "sektor_getiri_yuzde": -4.65,
+                "sektore_gore_anormal_puan": 20.34
+              }
+            }
+          },
+          {
+            "donem": "2026/Q1",
+            "kap_aciklama_zamani": "2026-05-06 18:18",
+            "favok_marji_yuzde": 6.12,
+            "favok_marji_ceyreklik_degisim_puan": -0.8,
+            "favok_marji_yillik_degisim_puan": -0.03,
+            "net_borc_favok": -0.93,
+            "net_borc_favok_ceyreklik_degisim": -0.01,
+            "net_borc_favok_yillik_degisim": -0.54,
+            "hasilat_yillik_degisim_yuzde": 24.41,
+            "sinif": "karisik",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2026-05-06",
+              "1_gun": {
+                "getiri_yuzde": -4.34,
+                "xu100_getiri_yuzde": 0.82,
+                "xu100e_gore_anormal_puan": -5.16,
+                "sektor_getiri_yuzde": 2.03,
+                "sektore_gore_anormal_puan": -6.36
+              },
+              "5_gun": {
+                "getiri_yuzde": -7.47,
+                "xu100_getiri_yuzde": -2.14,
+                "xu100e_gore_anormal_puan": -5.33,
+                "sektor_getiri_yuzde": 1.87,
+                "sektore_gore_anormal_puan": -9.35
+              },
+              "20_gun": {
+                "getiri_yuzde": -15.31,
+                "xu100_getiri_yuzde": -7.88,
+                "xu100e_gore_anormal_puan": -7.43,
+                "sektor_getiri_yuzde": -15.57,
+                "sektore_gore_anormal_puan": 0.26
+              }
+            }
+          },
+          {
+            "donem": "2026/Q2",
+            "kap_aciklama_zamani": "2026-08-04 18:24",
+            "favok_marji_yuzde": 13.71,
+            "favok_marji_ceyreklik_degisim_puan": 7.59,
+            "favok_marji_yillik_degisim_puan": 6.21,
+            "net_borc_favok": -1.12,
+            "net_borc_favok_ceyreklik_degisim": -0.19,
+            "net_borc_favok_yillik_degisim": -0.39,
+            "hasilat_yillik_degisim_yuzde": 57.69,
+            "sinif": "iyilesen",
+            "fiyat_tepkisi": {
+              "baz_kapanis_tarihi": "2026-08-04",
+              "1_gun": {
+                "getiri_yuzde": 4.65,
+                "xu100_getiri_yuzde": 0.11,
+                "xu100e_gore_anormal_puan": 4.54,
+                "sektor_getiri_yuzde": 2.27,
+                "sektore_gore_anormal_puan": 2.38
+              },
+              "5_gun": {
+                "getiri_yuzde": 15.93,
+                "xu100_getiri_yuzde": 0.12,
+                "xu100e_gore_anormal_puan": 15.81,
+                "sektor_getiri_yuzde": -3.44,
+                "sektore_gore_anormal_puan": 19.37
+              },
+              "20_gun": {
+                "getiri_yuzde": 38.76,
+                "xu100_getiri_yuzde": 3.95,
+                "xu100e_gore_anormal_puan": 34.81,
+                "sektor_getiri_yuzde": 1.24,
+                "sektore_gore_anormal_puan": 37.52
+              }
+            }
+          }
+        ],
+        "sinif_karsilastirmasi": {
+          "iyilesen": {
+            "aciklama_sayisi": 5,
+            "1_gun": {
+              "tamamlanan": 5,
+              "ortalama_xu100e_gore_anormal_puan": 1.39,
+              "ortalama_sektore_gore_anormal_puan": 1.5,
+              "pozitif_anormal_sayisi": 3
+            },
+            "5_gun": {
+              "tamamlanan": 5,
+              "ortalama_xu100e_gore_anormal_puan": 3.16,
+              "ortalama_sektore_gore_anormal_puan": 4.81,
+              "pozitif_anormal_sayisi": 3
+            },
+            "20_gun": {
+              "tamamlanan": 5,
+              "ortalama_xu100e_gore_anormal_puan": 5.69,
+              "ortalama_sektore_gore_anormal_puan": 2.29,
+              "pozitif_anormal_sayisi": 2
+            }
+          },
+          "karisik": {
+            "aciklama_sayisi": 4,
+            "1_gun": {
+              "tamamlanan": 4,
+              "ortalama_xu100e_gore_anormal_puan": -1.09,
+              "ortalama_sektore_gore_anormal_puan": -0.99,
+              "pozitif_anormal_sayisi": 2
+            },
+            "5_gun": {
+              "tamamlanan": 4,
+              "ortalama_xu100e_gore_anormal_puan": -2.86,
+              "ortalama_sektore_gore_anormal_puan": -3.22,
+              "pozitif_anormal_sayisi": 1
+            },
+            "20_gun": {
+              "tamamlanan": 4,
+              "ortalama_xu100e_gore_anormal_puan": 0.19,
+              "ortalama_sektore_gore_anormal_puan": 6.39,
+              "pozitif_anormal_sayisi": 2
+            }
+          },
+          "kotulesen": {
+            "aciklama_sayisi": 2,
+            "1_gun": {
+              "tamamlanan": 2,
+              "ortalama_xu100e_gore_anormal_puan": -2.06,
+              "ortalama_sektore_gore_anormal_puan": -2.75,
+              "pozitif_anormal_sayisi": 0
+            },
+            "5_gun": {
+              "tamamlanan": 2,
+              "ortalama_xu100e_gore_anormal_puan": -3.16,
+              "ortalama_sektore_gore_anormal_puan": -3.98,
+              "pozitif_anormal_sayisi": 0
+            },
+            "20_gun": {
+              "tamamlanan": 2,
+              "ortalama_xu100e_gore_anormal_puan": 5.17,
+              "ortalama_sektore_gore_anormal_puan": 7.29,
+              "pozitif_anormal_sayisi": 1
+            }
+          }
+        },
+        "eksik_veri": [],
+        "uyarilar": [
+          "Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez.",
+          "Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+        ]
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "TUPRS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2023/Q4 (KAP aciklama 2024-03-04 19:33): FAVOK marji %12.37, Net Borc/FAVOK -0.65, net kar marji %17.46, ROE %26.69."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2024/Q1 (KAP aciklama 2024-05-22 18:29): FAVOK marji %5.72, Net Borc/FAVOK -0.4, net kar marji %0.25, ROE %32.85."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2024/Q2 (KAP aciklama 2024-08-05 18:20): FAVOK marji %6.67, Net Borc/FAVOK -0.45, net kar marji %2.54, ROE %31.07."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2024/Q3 (KAP aciklama 2024-11-05 18:21): FAVOK marji %7.47, Net Borc/FAVOK -0.63, net kar marji %3.69, ROE %29.81."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2024/Q4 (KAP aciklama 2025-02-17 18:26): FAVOK marji %4.91, Net Borc/FAVOK -1.08, net kar marji %2.45, ROE %6.49."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2025/Q1 (KAP aciklama 2025-04-29 18:21): FAVOK marji %6.15, Net Borc/FAVOK -0.39, net kar marji %0.08, ROE %8.39."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2025/Q2 (KAP aciklama 2025-07-29 18:33): FAVOK marji %7.5, Net Borc/FAVOK -0.73, net kar marji %4.61, ROE %9.33."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2025/Q3 (KAP aciklama 2025-10-31 18:19): FAVOK marji %8.8, Net Borc/FAVOK -1.03, net kar marji %5.31, ROE %9.97."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2025/Q4 (KAP aciklama 2026-02-06 18:34): FAVOK marji %6.92, Net Borc/FAVOK -0.92, net kar marji %3.35, ROE %8.11."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2026/Q1 (KAP aciklama 2026-05-06 18:18): FAVOK marji %6.12, Net Borc/FAVOK -0.93, net kar marji %1.48, ROE %11.39."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-04 18:24): FAVOK marji %13.71, Net Borc/FAVOK -1.12, net kar marji %11.48, ROE %16.37."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2023/Q4 (KAP 2024-03-04 19:33, sinif: karisik): FAVOK marji %12.37 (onceki ceyrege gore -3.77 puan), Net Borc/FAVOK -0.65 (degisim -0.33). Aciklama sonrasi - 1 gun: getiri %2.29, XU100'e gore 2.82 puan, sektore gore 3.39 puan; 5 gun: getiri %3.66, XU100'e gore 1.14 puan, sektore gore 1.71 puan; 20 gun: getiri %10.59, XU100'e gore 7.79 puan, sektore gore 19.51 puan."
+      },
+      {
+        "id": "E15",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2024/Q1 (KAP 2024-05-22 18:29, sinif: kotulesen): FAVOK marji %5.72 (onceki ceyrege gore -6.65 puan), Net Borc/FAVOK -0.4 (degisim 0.25). Aciklama sonrasi - 1 gun: getiri %-1.33, XU100'e gore -0.35 puan, sektore gore -1.13 puan; 5 gun: getiri %-4.67, XU100'e gore -0.81 puan, sektore gore -0.28 puan; 20 gun: getiri %-11.95, XU100'e gore -10.75 puan, sektore gore -5.75 puan."
+      },
+      {
+        "id": "E16",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2024/Q2 (KAP 2024-08-05 18:20, sinif: iyilesen): FAVOK marji %6.67 (onceki ceyrege gore 0.95 puan), Net Borc/FAVOK -0.45 (degisim -0.05). Aciklama sonrasi - 1 gun: getiri %2.8, XU100'e gore 2.92 puan, sektore gore 3.85 puan; 5 gun: getiri %5.27, XU100'e gore 5.93 puan, sektore gore 4.35 puan; 20 gun: getiri %8.72, XU100'e gore 7.42 puan, sektore gore 7.24 puan."
+      },
+      {
+        "id": "E17",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2024/Q3 (KAP 2024-11-05 18:21, sinif: iyilesen): FAVOK marji %7.47 (onceki ceyrege gore 0.8 puan), Net Borc/FAVOK -0.63 (degisim -0.18). Aciklama sonrasi - 1 gun: getiri %2.34, XU100'e gore -0.49 puan, sektore gore 1.07 puan; 5 gun: getiri %2.06, XU100'e gore -5.0 puan, sektore gore -0.7 puan; 20 gun: getiri %5.39, XU100'e gore -8.64 puan, sektore gore -6.2 puan."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2024/Q4 (KAP 2025-02-17 18:26, sinif: karisik): FAVOK marji %4.91 (onceki ceyrege gore -2.55 puan), Net Borc/FAVOK -1.08 (degisim -0.45). Aciklama sonrasi - 1 gun: getiri %-2.47, XU100'e gore -3.29 puan, sektore gore -2.21 puan; 5 gun: getiri %-5.55, XU100'e gore -2.89 puan, sektore gore -4.68 puan; 20 gun: getiri %9.52, XU100'e gore -0.91 puan, sektore gore -2.59 puan."
+      },
+      {
+        "id": "E19",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2025/Q1 (KAP 2025-04-29 18:21, sinif: karisik): FAVOK marji %6.15 (onceki ceyrege gore 1.23 puan), Net Borc/FAVOK -0.39 (degisim 0.69). Aciklama sonrasi - 1 gun: getiri %-0.32, XU100'e gore 1.27 puan, sektore gore 1.24 puan; 5 gun: getiri %-6.0, XU100'e gore -4.37 puan, sektore gore -0.55 puan; 20 gun: getiri %0.72, XU100'e gore 1.31 puan, sektore gore 8.37 puan."
+      },
+      {
+        "id": "E20",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2025/Q2 (KAP 2025-07-29 18:33, sinif: iyilesen): FAVOK marji %7.5 (onceki ceyrege gore 1.35 puan), Net Borc/FAVOK -0.73 (degisim -0.34). Aciklama sonrasi - 1 gun: getiri %1.48, XU100'e gore 0.22 puan, sektore gore 0.33 puan; 5 gun: getiri %1.91, XU100'e gore -1.55 puan, sektore gore -2.17 puan; 20 gun: getiri %5.54, XU100'e gore -4.41 puan, sektore gore -27.09 puan."
+      },
+      {
+        "id": "E21",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2025/Q3 (KAP 2025-10-31 18:19, sinif: iyilesen): FAVOK marji %8.8 (onceki ceyrege gore 1.29 puan), Net Borc/FAVOK -1.03 (degisim -0.3). Aciklama sonrasi - 1 gun: getiri %0.56, XU100'e gore -0.25 puan, sektore gore -0.11 puan; 5 gun: getiri %0.2, XU100'e gore 0.63 puan, sektore gore 3.19 puan; 20 gun: getiri %-1.42, XU100'e gore -0.75 puan, sektore gore -0.02 puan."
+      },
+      {
+        "id": "E22",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2025/Q4 (KAP 2026-02-06 18:34, sinif: kotulesen): FAVOK marji %6.92 (onceki ceyrege gore -1.88 puan), Net Borc/FAVOK -0.92 (degisim 0.11). Aciklama sonrasi - 1 gun: getiri %-1.43, XU100'e gore -3.77 puan, sektore gore -4.36 puan; 5 gun: getiri %-0.63, XU100'e gore -5.5 puan, sektore gore -7.67 puan; 20 gun: getiri %15.7, XU100'e gore 21.09 puan, sektore gore 20.34 puan."
+      },
+      {
+        "id": "E23",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP 2026-05-06 18:18, sinif: karisik): FAVOK marji %6.12 (onceki ceyrege gore -0.8 puan), Net Borc/FAVOK -0.93 (degisim -0.01). Aciklama sonrasi - 1 gun: getiri %-4.34, XU100'e gore -5.16 puan, sektore gore -6.36 puan; 5 gun: getiri %-7.47, XU100'e gore -5.33 puan, sektore gore -9.35 puan; 20 gun: getiri %-15.31, XU100'e gore -7.43 puan, sektore gore 0.26 puan."
+      },
+      {
+        "id": "E24",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP 2026-08-04 18:24, sinif: iyilesen): FAVOK marji %13.71 (onceki ceyrege gore 7.59 puan), Net Borc/FAVOK -1.12 (degisim -0.19). Aciklama sonrasi - 1 gun: getiri %4.65, XU100'e gore 4.54 puan, sektore gore 2.38 puan; 5 gun: getiri %15.93, XU100'e gore 15.81 puan, sektore gore 19.37 puan; 20 gun: getiri %38.76, XU100'e gore 34.81 puan, sektore gore 37.52 puan."
+      },
+      {
+        "id": "E25",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "'iyilesen' sinifi (5 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama 1.39 puan, sektore gore 1.5 puan (5 aciklama); 5 gun: XU100'e gore ortalama 3.16 puan, sektore gore 4.81 puan (5 aciklama); 20 gun: XU100'e gore ortalama 5.69 puan, sektore gore 2.29 puan (5 aciklama)."
+      },
+      {
+        "id": "E26",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "'karisik' sinifi (4 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -1.09 puan, sektore gore -0.99 puan (4 aciklama); 5 gun: XU100'e gore ortalama -2.86 puan, sektore gore -3.22 puan (4 aciklama); 20 gun: XU100'e gore ortalama 0.19 puan, sektore gore 6.39 puan (4 aciklama)."
+      },
+      {
+        "id": "E27",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "'kotulesen' sinifi (2 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -2.06 puan, sektore gore -2.75 puan (2 aciklama); 5 gun: XU100'e gore ortalama -3.16 puan, sektore gore -3.98 puan (2 aciklama); 20 gun: XU100'e gore ortalama 5.17 puan, sektore gore 7.29 puan (2 aciklama)."
+      },
+      {
+        "id": "E28",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Tum aciklamalarin getiri pencereleri kesim tarihine kadar tamamlandi; eksik pencere yok."
+      },
+      {
+        "id": "E29",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez."
+      },
+      {
+        "id": "E30",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E31",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E32",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 2,
+        "ifade": "TUPRS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2023/Q4 (KAP 2024-03-04 19:33, sinif: karisik): FAVOK marji %12.37 (onceki ceyrege gore -3.77 puan), Net Borc/FAVOK -0.65 (degisim -0.33). Aciklama sonrasi - 1 gun: getiri %2.29, XU100'e gore 2.82 puan, sektore gore 3.39 puan; 5 gun: getiri %3.66, XU100'e gore 1.14 puan, sektore gore 1.71 puan; 20 gun: getiri %10.59, XU100'e gore 7.79 puan, sektore gore 19.51 puan."
+      },
+      {
+        "id": "E24",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP 2026-08-04 18:24, sinif: iyilesen): FAVOK marji %13.71 (onceki ceyrege gore 7.59 puan), Net Borc/FAVOK -1.12 (degisim -0.19). Aciklama sonrasi - 1 gun: getiri %4.65, XU100'e gore 4.54 puan, sektore gore 2.38 puan; 5 gun: getiri %15.93, XU100'e gore 15.81 puan, sektore gore 19.37 puan; 20 gun: getiri %38.76, XU100'e gore 34.81 puan, sektore gore 37.52 puan."
+      },
+      {
+        "id": "E25",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "'iyilesen' sinifi (5 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama 1.39 puan, sektore gore 1.5 puan (5 aciklama); 5 gun: XU100'e gore ortalama 3.16 puan, sektore gore 4.81 puan (5 aciklama); 20 gun: XU100'e gore ortalama 5.69 puan, sektore gore 2.29 puan (5 aciklama)."
+      },
+      {
+        "id": "E27",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "'kotulesen' sinifi (2 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -2.06 puan, sektore gore -2.75 puan (2 aciklama); 5 gun: XU100'e gore ortalama -3.16 puan, sektore gore -3.98 puan (2 aciklama); 20 gun: XU100'e gore ortalama 5.17 puan, sektore gore 7.29 puan (2 aciklama)."
+      },
+      {
+        "id": "E28",
+        "tur": "bulgu",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Tum aciklamalarin getiri pencereleri kesim tarihine kadar tamamlandi; eksik pencere yok."
+      },
+      {
+        "id": "E29",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez."
+      },
+      {
+        "id": "E30",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E31",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E32",
+        "tur": "uyari",
+        "arac": "calculate_fundamental_change",
+        "cagri_no": 3,
+        "ifade": "Uyari: Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      }
+    ],
+    "soruya_bagli_ekler": [],
+    "duzeltilen_retler_gizli": true
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "FUNDAMENTAL_IMPROVEMENT_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 4
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-30T16:36:06.357+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 37
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "TUPRS için 2024-01-01 - 2026-09-10 aralığında KAP'ta 11 çeyreklik bilanço açıklandı; her çeyrek, çeyrek sonu tarihiyle değil KAP açıklama zamanıyla eşlendi (E2). FAVÖK marjı ilk açıklamada (2023/Q4, KAP 2024-03-04 19:33) %12.37 iken son açıklamada (2026/Q2, KAP 2026-08-04 18:24) %13.71 oldu; Net Borç/FAVÖK aynı dönemde -0.65 seviyesinden -1.12 seviyesine geldi (E14) (E24). Önceki çeyreğe göre sınıflandırmada 5 iyileşen, 4 karışık, 2 kötüleşen açıklama var. Iyileşen çeyreklerde (5 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre 1.39 puan, sektöre göre 1.5 puan; 5 günde XU100'e göre 3.16 puan, sektöre göre 4.81 puan; 20 günde XU100'e göre 5.69 puan, sektöre göre 2.29 puan (E25). Kötüleşen çeyreklerde (2 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre -2.06 puan, sektöre göre -2.75 puan; 5 günde XU100'e göre -3.16 puan, sektöre göre -3.98 puan; 20 günde XU100'e göre 5.17 puan, sektöre göre 7.29 puan (E27). 5 günlük XU100'e göre anormal getiride iyileşen çeyrekler kötüleşenlerden daha iyi; ancak her sınıftaki açıklama sayısı çok az olduğu için bu fark istatistiksel olarak güvenilir değildir. Tüm açıklamaların 1, 5 ve 20 günlük getiri pencereleri analiz tarihine kadar tamamlandı (E28). Bu sonuçlar yalnızca tarihsel birlikteliktir; bilançodaki iyileşmenin fiyatı artırdığı söylenemez (E29). Sınıflardaki açıklama sayıları eşik değerin altında olduğundan sonuç küçük örnekleme dayanıyor (E30, E31, E32).",
+    "kullanilan_kanitlar": [
+      "E14",
+      "E24",
+      "E2",
+      "E25",
+      "E27",
+      "E28",
+      "E29",
+      "E30",
+      "E31",
+      "E32"
+    ],
+    "uyarilar": [
+      "Tarihsel ilişki nedensellik değildir; iyi bilanço fiyatın artacağı anlamına gelmez.",
+      "Küçük örneklem: sınıf başına açıklama sayısı 10'un altında."
+    ],
+    "kaynak": "model",
+    "ceviri": {
+      "dil": "en",
+      "gecti": true,
+      "deneme": 1,
+      "aciklama": "For TUPRS, 11 quarters of balance sheets were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 12.37% in the first announcement (2023/Q4, KAP 2024-03-04 19:33) to 13.71% in the last announcement (2026/Q2, KAP 2026-08-04 18:24); Net Debt/EBITDA decreased from -0.65 to -1.12 over the same period (E14) (E24). There are 5 improved, 4 mixed, and 2 deteriorated announcements compared to the previous quarter. In the improved quarters (5 announcements), the average abnormal return after announcement: 1 day XU100-based 1.39 points, sector-based 1.5 points; 5 days XU100-based 3.16 points, sector-based 4.81 points; 20 days XU100-based 5.69 points, sector-based 2.29 points (E25). In the deteriorated quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based -2.06 points, sector-based -2.75 points; 5 days XU100-based -3.16 points, sector-based -3.98 points; 20 days XU100-based 5.17 points, sector-based 7.29 points (E27). The abnormal returns over 5 days XU100-based are better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods for 1, 5, and 20 days have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results are based on a small sample (E30, E31, E32).",
+      "uyarilar": [
+        "Historical association does not imply causation; improved balance sheets do not mean prices will rise.",
+        "Small sample: number of announcements per class is below 10."
+      ],
+      "farklar": [],
+      "soru_dili": "en"
+    },
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nEXPLANATION (English translation by the same local model; numbers and evidence references match the Turkish text below):\nFor TUPRS, 11 quarters of balance sheets were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 12.37% in the first announcement (2023/Q4, KAP 2024-03-04 19:33) to 13.71% in the last announcement (2026/Q2, KAP 2026-08-04 18:24); Net Debt/EBITDA decreased from -0.65 to -1.12 over the same period (E14) (E24). There are 5 improved, 4 mixed, and 2 deteriorated announcements compared to the previous quarter. In the improved quarters (5 announcements), the average abnormal return after announcement: 1 day XU100-based 1.39 points, sector-based 1.5 points; 5 days XU100-based 3.16 points, sector-based 4.81 points; 20 days XU100-based 5.69 points, sector-based 2.29 points (E25). In the deteriorated quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based -2.06 points, sector-based -2.75 points; 5 days XU100-based -3.16 points, sector-based -3.98 points; 20 days XU100-based 5.17 points, sector-based 7.29 points (E27). The abnormal returns over 5 days XU100-based are better in improved quarters than in deteriorated quarters; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods for 1, 5, and 20 days have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be concluded that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results are based on a small sample (E30, E31, E32).\n\nAÇIKLAMA:\nTUPRS için 2024-01-01 - 2026-09-10 aralığında KAP'ta 11 çeyreklik bilanço açıklandı; her çeyrek, çeyrek sonu tarihiyle değil KAP açıklama zamanıyla eşlendi (E2). FAVÖK marjı ilk açıklamada (2023/Q4, KAP 2024-03-04 19:33) %12.37 iken son açıklamada (2026/Q2, KAP 2026-08-04 18:24) %13.71 oldu; Net Borç/FAVÖK aynı dönemde -0.65 seviyesinden -1.12 seviyesine geldi (E14) (E24). Önceki çeyreğe göre sınıflandırmada 5 iyileşen, 4 karışık, 2 kötüleşen açıklama var. Iyileşen çeyreklerde (5 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre 1.39 puan, sektöre göre 1.5 puan; 5 günde XU100'e göre 3.16 puan, sektöre göre 4.81 puan; 20 günde XU100'e göre 5.69 puan, sektöre göre 2.29 puan (E25). Kötüleşen çeyreklerde (2 açıklama) açıklama sonrası ortalama anormal getiri: 1 günde XU100'e göre -2.06 puan, sektöre göre -2.75 puan; 5 günde XU100'e göre -3.16 puan, sektöre göre -3.98 puan; 20 günde XU100'e göre 5.17 puan, sektöre göre 7.29 puan (E27). 5 günlük XU100'e göre anormal getiride iyileşen çeyrekler kötüleşenlerden daha iyi; ancak her sınıftaki açıklama sayısı çok az olduğu için bu fark istatistiksel olarak güvenilir değildir. Tüm açıklamaların 1, 5 ve 20 günlük getiri pencereleri analiz tarihine kadar tamamlandı (E28). Bu sonuçlar yalnızca tarihsel birlikteliktir; bilançodaki iyileşmenin fiyatı artırdığı söylenemez (E29). Sınıflardaki açıklama sayıları eşik değerin altında olduğundan sonuç küçük örnekleme dayanıyor (E30, E31, E32).\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [get_fundamental_metrics]: TUPRS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\n  E14 [calculate_fundamental_change]: 2023/Q4 (KAP 2024-03-04 19:33, sinif: karisik): FAVOK marji %12.37 (onceki ceyrege gore -3.77 puan), Net Borc/FAVOK -0.65 (degisim -0.33). Aciklama sonrasi - 1 gun: getiri %2.29, XU100'e gore 2.82 puan, sektore gore 3.39 puan; 5 gun: getiri %3.66, XU100'e gore 1.14 puan, sektore gore 1.71 puan; 20 gun: getiri %10.59, XU100'e gore 7.79 puan, sektore gore 19.51 puan.\n  E24 [calculate_fundamental_change]: 2026/Q2 (KAP 2026-08-04 18:24, sinif: iyilesen): FAVOK marji %13.71 (onceki ceyrege gore 7.59 puan), Net Borc/FAVOK -1.12 (degisim -0.19). Aciklama sonrasi - 1 gun: getiri %4.65, XU100'e gore 4.54 puan, sektore gore 2.38 puan; 5 gun: getiri %15.93, XU100'e gore 15.81 puan, sektore gore 19.37 puan; 20 gun: getiri %38.76, XU100'e gore 34.81 puan, sektore gore 37.52 puan.\n  E25 [calculate_fundamental_change]: 'iyilesen' sinifi (5 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama 1.39 puan, sektore gore 1.5 puan (5 aciklama); 5 gun: XU100'e gore ortalama 3.16 puan, sektore gore 4.81 puan (5 aciklama); 20 gun: XU100'e gore ortalama 5.69 puan, sektore gore 2.29 puan (5 aciklama).\n  E27 [calculate_fundamental_change]: 'kotulesen' sinifi (2 aciklama) ortalama anormal getiri - 1 gun: XU100'e gore ortalama -2.06 puan, sektore gore -2.75 puan (2 aciklama); 5 gun: XU100'e gore ortalama -3.16 puan, sektore gore -3.98 puan (2 aciklama); 20 gun: XU100'e gore ortalama 5.17 puan, sektore gore 7.29 puan (2 aciklama).\n  E28 [calculate_fundamental_change]: Tum aciklamalarin getiri pencereleri kesim tarihine kadar tamamlandi; eksik pencere yok.\n  E29 [calculate_fundamental_change]: Uyari: Nedensellik iddia edilemez: sonuclar yalnizca tarihsel birliktelik gosterir; 'iyi bilanco = fiyat artar' denemez.\n  E30 [calculate_fundamental_change]: Uyari: Kucuk orneklem: 'iyilesen' sinifindaki aciklama sayisi 5 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n  E31 [calculate_fundamental_change]: Uyari: Kucuk orneklem: 'karisik' sinifindaki aciklama sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n  E32 [calculate_fundamental_change]: Uyari: Kucuk orneklem: 'kotulesen' sinifindaki aciklama sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n\nUYARILAR:\n  - Tarihsel ilişki nedensellik değildir; iyi bilanço fiyatın artacağı anlamına gelmez.\n  - Küçük örneklem: sınıf başına açıklama sayısı 10'un altında.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-30T16:36:26.718+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-30T16:36:26.718+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "calculate_fundamental_change",
+      "check_data_quality",
+      "get_fundamental_metrics"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B09",
+        "baslik": "FAVOK marji ve Net Borc/FAVOK",
+        "skor": 20.545,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "Is Yatirim mali tablo kalemleri; src/econllm/araclar/temel_hesap.py"
+        }
+      },
+      {
+        "id": "B15",
+        "baslik": "Veri kesim tarihi ve ileriye bakma yasagi",
+        "skor": 18.752,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "Ornek senaryo sorulari duyurusu; src/econllm/veri/depo.py"
+        }
+      },
+      {
+        "id": "B11",
+        "baslik": "Anormal getiri",
+        "skor": 13.714,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 14; src/econllm/araclar/temel.py"
+        }
+      }
+    ]
+  },
+  "yargi_denetimi": {
+    "cikarilan_cumleler": []
+  }
+}

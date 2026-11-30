@@ -1,0 +1,27 @@
+{
+  "kayit": "degerlendirme/tam/20261128T050814_b8312d5f.json",
+  "kaynak_sha256": "822b77e20e8a2c7b1c9fa65e9531d532b38f3601d53e35058627b215a24917f7",
+  "zaman": "2026-11-30T17:03:18.298+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "In the retail sector (BIMAS, MGROS, SOKM), over the last 20 trading days (2026-04-24 - 2026-05-26), the sector median return was %-1.84 (E4). The stock with the largest negative deviation from the median was SOKM: return %-3.28, median difference -1.43 points. The leader MGROS delivered %3.91 return (E5). In the backtest (2024-01-01 - 2026-05-29), there were 33 similar events where SOKM fell at least 1.43 points below the median (E21). Within 5 days, 10 out of 33 events closed (hit rate %30.3); in 23 events, the stock declined (false positive %69.7), median relative return -2.05 points (E22). Within 10 days, 12 out of 33 events closed (hit rate %36.36); in 21 events, the stock declined (false positive %63.64), median relative return -2.5 points (E23). Within 20 days, 7 out of 32 events closed (hit rate %21.88); in 25 events, the stock declined (false positive %78.12), median relative return -5.73 points (E24). Including transaction costs, the average net return over 20 days was %-1.72, win rate %40.62, maximum decline %-79.51, and gap to XU100 -3.27 points (E27). For SOKM, in the most recent quarter (2026/Q1, KAP 2026-05-07 18:47), the EBITDA margin was %0.6 (previous quarter %5.24), and Net Debt/EBITDA 0.35 (previous 0.66) (E11) (E10). Macro environment: the USD/TRY changed %2.04 during the same period (E12), and the TCMB policy rate ended the period at %37.0 (E14); macro data alone does not explain the lag. No significant deterioration is observed in fundamental indicators, so the lag may be temporary; however, this is not certain. Historical hit rate and fundamental outlook are not strong enough to support the POTENTIAL_CATCH_UP_CANDIDATE label; stock monitoring (WATCH) status is maintained.",
+    "uyarilar": [
+      "Backtest results do not guarantee future returns.",
+      "This output is not investment advice.",
+      "Incomplete or interim fundamental data."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:03:18.297+03:00",
+      "sure_sn": 28.23,
+      "ham_cikti": "{\"explanation\": \"In the retail sector (BIMAS, MGROS, SOKM), over the last 20 trading days (2026-04-24 - 2026-05-26), the sector median return was %-1.84 (E4). The stock with the largest negative deviation from the median was SOKM: return %-3.28, median difference -1.43 points. The leader MGROS delivered %3.91 return (E5). In the backtest (2024-01-01 - 2026-05-29), there were 33 similar events where SOKM fell at least 1.43 points below the median (E21). Within 5 days, 10 out of 33 events closed (hit rate %30.3); in 23 events, the stock declined (false positive %69.7), median relative return -2.05 points (E22). Within 10 days, 12 out of 33 events closed (hit rate %36.36); in 21 events, the stock declined (false positive %63.64), median relative return -2.5 points (E23). Within 20 days, 7 out of 32 events closed (hit rate %21.88); in 25 events, the stock declined (false positive %78.12), median relative return -5.73 points (E24). Including transaction costs, the average net return over 20 days was %-1.72, win rate %40.62, maximum decline %-79.51, and gap to XU100 -3.27 points (E27). For SOKM, in the most recent quarter (2026/Q1, KAP 2026-05-07 18:47), the EBITDA margin was %0.6 (previous quarter %5.24), and Net Debt/EBITDA 0.35 (previous 0.66) (E11) (E10). Macro environment: the USD/TRY changed %2.04 during the same period (E12), and the TCMB policy rate ended the period at %37.0 (E14); macro data alone does not explain the lag. No significant deterioration is observed in fundamental indicators, so the lag may be temporary; however, this is not certain. Historical hit rate and fundamental outlook are not strong enough to support the POTENTIAL_CATCH_UP_CANDIDATE label; stock monitoring (WATCH) status is maintained.\", \"warnings\": [\"Backtest results do not guarantee future returns.\", \"This output is not investment advice.\", \"Incomplete or interim fundamental data.\"]}",
+      "istem_token": 995,
+      "cikti_token": 622
+    }
+  ]
+}

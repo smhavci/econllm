@@ -1,0 +1,874 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261130T125635_1203c4a8",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "TRALT 01.01.2025 – 31.12.2025 döneminde yüzde kaç getiri sağladı? Aynı dönemde XU100'ü geçti mi, günlük oynaklığı ne kadardı?",
+  "zaman": {
+    "baslangic": "2026-11-30T12:56:35.350+03:00",
+    "bitis": "2026-11-30T12:57:24.719+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-30T12:56:35.351+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-30T12:56:40.022+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-30T12:56:40.022+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-30T12:56:40.022+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "11 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-30T12:57:05.262+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-30T12:57:05.262+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-30T12:57:05.262+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-30T12:57:24.719+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-30T12:57:24.719+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-30T12:57:24.719+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-30T12:56:39.910+03:00",
+      "sure_sn": 4.55,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "TRALT 01.01.2025 – 31.12.2025 döneminde yüzde kaç getiri sağladı? Aynı dönemde XU100'ü geçti mi, günlük oynaklığı ne kadardı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "TRALT"
+            ],
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1404,
+      "cikti_token": 61
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T12:56:54.385+03:00",
+      "sure_sn": 14.36,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "TRALT 01.01.2025 – 31.12.2025 döneminde yüzde kaç getiri sağladı? Aynı dönemde XU100'ü geçti mi, günlük oynaklığı ne kadardı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TRALT"
+                  ],
+                  "start": "2025-01-01",
+                  "end": "2025-12-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2025-01-01 - 2025-12-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TRALT: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "get_macro_context",
+          "parametreler": {
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "ticker": "TRALT",
+            "fx": "USDTRY"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3910,
+      "cikti_token": 59
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T12:56:57.408+03:00",
+      "sure_sn": 2.98,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "TRALT 01.01.2025 – 31.12.2025 döneminde yüzde kaç getiri sağladı? Aynı dönemde XU100'ü geçti mi, günlük oynaklığı ne kadardı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TRALT"
+                  ],
+                  "start": "2025-01-01",
+                  "end": "2025-12-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2025-01-01 - 2025-12-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TRALT: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2025-01-01",
+                  "end": "2025-12-31",
+                  "ticker": "TRALT",
+                  "fx": "USDTRY"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2025-01-02 - 2025-12-31: 35.37 -> 42.95 (donem degisimi %21.42; son 20 gun %1.26).\", \"EUR/TRY 2025-01-02 - 2025-12-31: 36.6 -> 50.6 (donem degisimi %38.24; son 20 gun %2.68).\", \"TCMB politika faizi: donem basi %47.5, donem sonu %38.0; donemde 7 degisiklik, sonuncusu 2025-12-12.\", \"TUFE (TUIK) son aciklanan ay 2025-11 (yayin 2025-12-03): yillik %31.07, aylik %0.87.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 3 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - TRALT tarihsel iliski (52 hafta): haftalik korelasyon -0.36, gunluk korelasyon 0.02.\", \"Kurun yukseldigi 47 haftada TRALT 23 kez yukseldi, 24 kez dustu (yukselme orani %48.94; ortalama haftalik getiri %1.04).\", \"Kurun yukselmedigi 5 haftada TRALT yukselme orani %100.0, ortalama haftalik getiri %5.42.\", \"Kurun en cok yukseldigi 13 haftada (haftalik kur artisi en az %0.45) TRALT yukselme orani %46.15, ortalama haftalik getiri %-1.89.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4602,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-30T12:57:05.262+03:00",
+      "sure_sn": 7.85,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "TRALT 01.01.2025 – 31.12.2025 döneminde yüzde kaç getiri sağladı? Aynı dönemde XU100'ü geçti mi, günlük oynaklığı ne kadardı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TRALT"
+                  ],
+                  "start": "2025-01-01",
+                  "end": "2025-12-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2025-01-01 - 2025-12-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TRALT: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2025-01-01",
+                  "end": "2025-12-31",
+                  "ticker": "TRALT",
+                  "fx": "USDTRY"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2025-01-02 - 2025-12-31: 35.37 -> 42.95 (donem degisimi %21.42; son 20 gun %1.26).\", \"EUR/TRY 2025-01-02 - 2025-12-31: 36.6 -> 50.6 (donem degisimi %38.24; son 20 gun %2.68).\", \"TCMB politika faizi: donem basi %47.5, donem sonu %38.0; donemde 7 degisiklik, sonuncusu 2025-12-12.\", \"TUFE (TUIK) son aciklanan ay 2025-11 (yayin 2025-12-03): yillik %31.07, aylik %0.87.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 3 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - TRALT tarihsel iliski (52 hafta): haftalik korelasyon -0.36, gunluk korelasyon 0.02.\", \"Kurun yukseldigi 47 haftada TRALT 23 kez yukseldi, 24 kez dustu (yukselme orani %48.94; ortalama haftalik getiri %1.04).\", \"Kurun yukselmedigi 5 haftada TRALT yukselme orani %100.0, ortalama haftalik getiri %5.42.\", \"Kurun en cok yukseldigi 13 haftada (haftalik kur artisi en az %0.45) TRALT yukselme orani %46.15, ortalama haftalik getiri %-1.89.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2623,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-30T12:57:24.712+03:00",
+      "sure_sn": 19.45,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nTRALT 01.01.2025 – 31.12.2025 döneminde yüzde kaç getiri sağladı? Aynı dönemde XU100'ü geçti mi, günlük oynaklığı ne kadardı?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2025-01-01 - 2025-12-31); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: TRALT: 1 gunde hacim sifir.\nE3: USD/TRY 2025-01-02 - 2025-12-31: 35.37 -> 42.95 (donem degisimi %21.42; son 20 gun %1.26).\nE4: EUR/TRY 2025-01-02 - 2025-12-31: 36.6 -> 50.6 (donem degisimi %38.24; son 20 gun %2.68).\nE5: TCMB politika faizi: donem basi %47.5, donem sonu %38.0; donemde 7 degisiklik, sonuncusu 2025-12-12.\nE6: TUFE (TUIK) son aciklanan ay 2025-11 (yayin 2025-12-03): yillik %31.07, aylik %0.87.\nE7: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 3 degisiklik, sonuncusu 2025-12-11.\nE8: USDTRY - TRALT tarihsel iliski (52 hafta): haftalik korelasyon -0.36, gunluk korelasyon 0.02.\nE9: Kurun yukseldigi 47 haftada TRALT 23 kez yukseldi, 24 kez dustu (yukselme orani %48.94; ortalama haftalik getiri %1.04).\nE10: Kurun yukselmedigi 5 haftada TRALT yukselme orani %100.0, ortalama haftalik getiri %5.42.\nE11: Kurun en cok yukseldigi 13 haftada (haftalik kur artisi en az %0.45) TRALT yukselme orani %46.15, ortalama haftalik getiri %-1.89.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B17] Makro baglam ve kur duyarliligi: Makro baglam USD/TRY, EUR/TRY, TCMB politika faizi, TUIK TUFE ve Fed faiz araligindan olusur ve her seri yayin tarihiyle hizalanir. Ihracatci sirketlerin kur artisindan olumlu etkilendigi yaygin bir beklentidir, ancak bu her hisse ve donem icin gecerli degildir; sistem kurun yukseldigi haftalarda hissenin kac kez yukselip dustugunu sayarak iddiayi sinar. Korelasyon nedensellik degildir.\n[B11] Anormal getiri: Anormal getiri, hissenin getirisinden ayni penceredeki karsilastirma getirisinin cikarilmasidir. Iki karsilastirma kullanilir: XU100 endeksi ve hissenin emsal grubundaki diger hisselerin esit agirlikli ortalamasi (sektor sepeti). Anormal getiri, piyasanin ya da sektorun genel hareketinden arindirilmis tepkiyi gosterir; nedensellik kanitlamaz.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"INVESTIGATE\", \"aciklama\": \"TRALT için 2025-01-01 - 2025-12-31 döneminde getiri oranı XU100'ün üzerinde olup olmadığı test edilirken, bu testin yapı olduğu tek kaynak yoktur. Bu dönemde TRALT ile USD/TRY arasındaki haftalık korelasyon -0.36, günlük korelasyon 0.02 (E8). USD/TRY 2025-01-02 - 2025-12-31 arasında 35.37 seviyesinden 42.95 seviyesine geldi (dönem değişimi %21.42, son 20 gün %1.26) (E3). TCMB politika faizi dönem başında %47.5, dönem sonunda %38.0 (E5); son açıklanan yıllık TÜFE %31.07 (E6). Tarihsel veride kurun yükseldiği 47 haftanın 23 tanesinde TRALT yükseldi, 24 tanesinde düştü (yükselme oranı %48.94, ortalama haftalık getiri %1.04) (E9). Kur ile TRALT arasındaki ilişki nedensellik değildir; bu yüzden kurun yükselmesi TRALT getirisi için kesin bir neden değildir. Hisse kodunun ve tarih aralığının doğruluğu kontrol edildi (E1).\", \"kullanilan_kanitlar\": [\"E8\", \"E3\", \"E5\", \"E6\", \"E9\"], \"uyarilar\": [\"Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\", \"Korelasyon nedensellik değildir.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2040,
+      "cikti_token": 425
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "TRALT"
+        ],
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "zaman": "2026-11-30T12:56:40.022+03:00",
+      "sure_ms": 110.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2025-01-01",
+          "bitis": "2025-12-31"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "TRALT: 1 gunde hacim sifir."
+        ],
+        "hisse_ayrintilari": {
+          "TRALT": {
+            "islem_gunu": 251,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2025-12-31"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "LOAD_MACRO_CONTEXT",
+      "arac": "get_macro_context",
+      "parametreler": {
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "ticker": "TRALT",
+        "fx": "USDTRY"
+      },
+      "tarih_araligi": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "zaman": "2026-11-30T12:56:54.424+03:00",
+      "sure_ms": 39.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_macro_context",
+        "donem": {
+          "baslangic": "2025-01-01",
+          "bitis": "2025-12-31"
+        },
+        "usd_try": {
+          "donem_basi": 35.37,
+          "donem_basi_tarihi": "2025-01-02",
+          "donem_sonu": 42.95,
+          "donem_sonu_tarihi": "2025-12-31",
+          "donem_degisimi_yuzde": 21.42,
+          "son_20_gun_degisimi_yuzde": 1.26
+        },
+        "eur_try": {
+          "donem_basi": 36.6,
+          "donem_basi_tarihi": "2025-01-02",
+          "donem_sonu": 50.6,
+          "donem_sonu_tarihi": "2025-12-31",
+          "donem_degisimi_yuzde": 38.24,
+          "son_20_gun_degisimi_yuzde": 2.68
+        },
+        "tcmb_politika_faizi": {
+          "donem_basi_yuzde": 47.5,
+          "donem_sonu_yuzde": 38.0,
+          "son_degisiklik_tarihi": "2025-12-12",
+          "donem_ici_degisiklik_sayisi": 7,
+          "degisiklikler": [
+            {
+              "tarih": "2025-01-24",
+              "oran_yuzde": 45.0
+            },
+            {
+              "tarih": "2025-03-07",
+              "oran_yuzde": 42.5
+            },
+            {
+              "tarih": "2025-04-18",
+              "oran_yuzde": 46.0
+            },
+            {
+              "tarih": "2025-07-25",
+              "oran_yuzde": 43.0
+            },
+            {
+              "tarih": "2025-09-12",
+              "oran_yuzde": 40.5
+            },
+            {
+              "tarih": "2025-10-24",
+              "oran_yuzde": 39.5
+            },
+            {
+              "tarih": "2025-12-12",
+              "oran_yuzde": 38.0
+            }
+          ]
+        },
+        "tufe": {
+          "son_aciklanan_ay": "2025-11",
+          "yillik_enflasyon_yuzde": 31.07,
+          "aylik_enflasyon_yuzde": 0.87,
+          "yayin_tarihi": "2025-12-03",
+          "donem_basinda_bilinen_yillik_yuzde": 47.09,
+          "yayin_tarihi_notu": "Yayin tarihi 'izleyen ayin 3'u (hafta sonuysa sonraki is gunu)' kuraliyla turetilmistir (yaklasik)."
+        },
+        "fed_faiz_araligi": {
+          "donem_basi_aralik_yuzde": [
+            4.25,
+            4.5
+          ],
+          "donem_sonu_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "son_degisiklik_tarihi": "2025-12-11",
+          "donem_ici_degisiklik_sayisi": 3
+        },
+        "kaynaklar": {
+          "kur": "Yahoo Finance gunluk kapanis",
+          "politika_faizi": "TCMB",
+          "tufe": "TUIK",
+          "fed": "Federal Reserve (FRED)"
+        },
+        "zaman_kurali": "Yalnizca 2025-12-31 tarihine kadar yayimlanmis veriler kullanildi.",
+        "kur_hisse_iliskisi": {
+          "kur": "USDTRY",
+          "hisse": "TRALT",
+          "hafta_sayisi": 52,
+          "haftalik_korelasyon": -0.36,
+          "gunluk_korelasyon": 0.02,
+          "kurun_yukseldigi_haftalar": {
+            "hafta_sayisi": 47,
+            "hissenin_yukseldigi_hafta": 23,
+            "hissenin_dustugu_hafta": 24,
+            "hissenin_yukselme_orani_yuzde": 48.94,
+            "hisse_ortalama_getiri_yuzde": 1.04,
+            "hisse_medyan_getiri_yuzde": -0.08
+          },
+          "kurun_yukselmedigi_haftalar": {
+            "hafta_sayisi": 5,
+            "hissenin_yukseldigi_hafta": 5,
+            "hissenin_dustugu_hafta": 0,
+            "hissenin_yukselme_orani_yuzde": 100.0,
+            "hisse_ortalama_getiri_yuzde": 5.42,
+            "hisse_medyan_getiri_yuzde": 2.99
+          },
+          "kurun_en_cok_yukseldigi_haftalar_ust_ceyrek": {
+            "esik_haftalik_kur_degisimi_yuzde": 0.45,
+            "hafta_sayisi": 13,
+            "hissenin_yukseldigi_hafta": 6,
+            "hissenin_dustugu_hafta": 7,
+            "hissenin_yukselme_orani_yuzde": 46.15,
+            "hisse_ortalama_getiri_yuzde": -1.89,
+            "hisse_medyan_getiri_yuzde": -0.57
+          },
+          "yorum_siniri": "Korelasyon nedensellik degildir; gecmis iliski gelecegi garanti etmez."
+        },
+        "uyarilar": []
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2025-01-01 - 2025-12-31); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: TRALT: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "USD/TRY 2025-01-02 - 2025-12-31: 35.37 -> 42.95 (donem degisimi %21.42; son 20 gun %1.26)."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "EUR/TRY 2025-01-02 - 2025-12-31: 36.6 -> 50.6 (donem degisimi %38.24; son 20 gun %2.68)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "TCMB politika faizi: donem basi %47.5, donem sonu %38.0; donemde 7 degisiklik, sonuncusu 2025-12-12."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2025-11 (yayin 2025-12-03): yillik %31.07, aylik %0.87."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 3 degisiklik, sonuncusu 2025-12-11."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "USDTRY - TRALT tarihsel iliski (52 hafta): haftalik korelasyon -0.36, gunluk korelasyon 0.02."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "Kurun yukseldigi 47 haftada TRALT 23 kez yukseldi, 24 kez dustu (yukselme orani %48.94; ortalama haftalik getiri %1.04)."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "Kurun yukselmedigi 5 haftada TRALT yukselme orani %100.0, ortalama haftalik getiri %5.42."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "Kurun en cok yukseldigi 13 haftada (haftalik kur artisi en az %0.45) TRALT yukselme orani %46.15, ortalama haftalik getiri %-1.89."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "USD/TRY 2025-01-02 - 2025-12-31: 35.37 -> 42.95 (donem degisimi %21.42; son 20 gun %1.26)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "TCMB politika faizi: donem basi %47.5, donem sonu %38.0; donemde 7 degisiklik, sonuncusu 2025-12-12."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2025-11 (yayin 2025-12-03): yillik %31.07, aylik %0.87."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "USDTRY - TRALT tarihsel iliski (52 hafta): haftalik korelasyon -0.36, gunluk korelasyon 0.02."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 2,
+        "ifade": "Kurun yukseldigi 47 haftada TRALT 23 kez yukseldi, 24 kez dustu (yukselme orani %48.94; ortalama haftalik getiri %1.04)."
+      }
+    ],
+    "soruya_bagli_ekler": [],
+    "duzeltilen_retler_gizli": true
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 1
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-30T12:57:24.719+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 15
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "TRALT için 2025-01-01 - 2025-12-31 döneminde getiri oranı XU100'ün üzerinde olup olmadığı test edilirken, bu testin yapı olduğu tek kaynak yoktur. Bu dönemde TRALT ile USD/TRY arasındaki haftalık korelasyon -0.36, günlük korelasyon 0.02 (E8). USD/TRY 2025-01-02 - 2025-12-31 arasında 35.37 seviyesinden 42.95 seviyesine geldi (dönem değişimi %21.42, son 20 gün %1.26) (E3). TCMB politika faizi dönem başında %47.5, dönem sonunda %38.0 (E5); son açıklanan yıllık TÜFE %31.07 (E6). Tarihsel veride kurun yükseldiği 47 haftanın 23 tanesinde TRALT yükseldi, 24 tanesinde düştü (yükselme oranı %48.94, ortalama haftalık getiri %1.04) (E9). Kur ile TRALT arasındaki ilişki nedensellik değildir; bu yüzden kurun yükselmesi TRALT getirisi için kesin bir neden değildir. Hisse kodunun ve tarih aralığının doğruluğu kontrol edildi (E1).",
+    "kullanilan_kanitlar": [
+      "E8",
+      "E3",
+      "E5",
+      "E6",
+      "E9"
+    ],
+    "uyarilar": [
+      "Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.",
+      "Korelasyon nedensellik değildir."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nTRALT için 2025-01-01 - 2025-12-31 döneminde getiri oranı XU100'ün üzerinde olup olmadığı test edilirken, bu testin yapı olduğu tek kaynak yoktur. Bu dönemde TRALT ile USD/TRY arasındaki haftalık korelasyon -0.36, günlük korelasyon 0.02 (E8). USD/TRY 2025-01-02 - 2025-12-31 arasında 35.37 seviyesinden 42.95 seviyesine geldi (dönem değişimi %21.42, son 20 gün %1.26) (E3). TCMB politika faizi dönem başında %47.5, dönem sonunda %38.0 (E5); son açıklanan yıllık TÜFE %31.07 (E6). Tarihsel veride kurun yükseldiği 47 haftanın 23 tanesinde TRALT yükseldi, 24 tanesinde düştü (yükselme oranı %48.94, ortalama haftalık getiri %1.04) (E9). Kur ile TRALT arasındaki ilişki nedensellik değildir; bu yüzden kurun yükselmesi TRALT getirisi için kesin bir neden değildir. Hisse kodunun ve tarih aralığının doğruluğu kontrol edildi (E1).\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E3 [get_macro_context]: USD/TRY 2025-01-02 - 2025-12-31: 35.37 -> 42.95 (donem degisimi %21.42; son 20 gun %1.26).\n  E5 [get_macro_context]: TCMB politika faizi: donem basi %47.5, donem sonu %38.0; donemde 7 degisiklik, sonuncusu 2025-12-12.\n  E6 [get_macro_context]: TUFE (TUIK) son aciklanan ay 2025-11 (yayin 2025-12-03): yillik %31.07, aylik %0.87.\n  E8 [get_macro_context]: USDTRY - TRALT tarihsel iliski (52 hafta): haftalik korelasyon -0.36, gunluk korelasyon 0.02.\n  E9 [get_macro_context]: Kurun yukseldigi 47 haftada TRALT 23 kez yukseldi, 24 kez dustu (yukselme orani %48.94; ortalama haftalik getiri %1.04).\n\nUYARILAR:\n  - Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\n  - Korelasyon nedensellik değildir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-30T12:57:24.719+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-30T12:57:24.719+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "get_macro_context"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 15.24,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B17",
+        "baslik": "Makro baglam ve kur duyarliligi",
+        "skor": 14.505,
+        "kaynak": {
+          "tur": "veri kaynagi notu",
+          "ad": "TCMB, TUIK, Federal Reserve (FRED), Yahoo Finance; src/econllm/araclar/makro.py"
+        }
+      },
+      {
+        "id": "B11",
+        "baslik": "Anormal getiri",
+        "skor": 10.478,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 14; src/econllm/araclar/temel.py"
+        }
+      }
+    ]
+  },
+  "yargi_denetimi": {
+    "cikarilan_cumleler": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kayit": "degerlendirme/tam/20261128T051720_8efcf561.json",
+  "kaynak_sha256": "e3a04fde474e257565be0d4ef2122ceceaffee38c50aee7a7a5c990fa536e4d8",
+  "zaman": "2026-11-30T17:00:32.052+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 2,
+    "aciklama": "GARAN'te 2024-01-01 - 2026-09-10 döneminde 44 kez üst Bollinger bandına dokunuldu (koşulun sağlandığı toplam gün sayısı 119; art arda günler tek olay sayıldı) (E4). İleri getirisi tamamlanan 43 olayın 15 tanesinde fiyat 3 gün sonra düştü, 28 tanesinde düşmedi (başarı %34.88) (E5). Olay sonrası ortalama getiri: 1 günde %0.87, 3 günde %0.95, 5 günde %1.04, 10 günde %1.44 (E5). RSI dibi ve yüksek hacimle birlikte gerçekleşen olay yok (0 olay) (E6). Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşen 3 olayda 3 günlük başarı 1/3, ortalama getiri %1.87 (E7). Birleşik koşullardan en az birinde tamamlanmış olay olmadığı için sağlıklı bir karşılaştırma yapılamıyor. 1 olayın (2026-09-08) ileri getirisi 2026-09-10 itibarıyla tamamlanmadığı için bu olaylar ilgili ufukların istatistiğine katılmadı (E11). 2026-09-10 itibarıyla RSI 54.5, Supertrend yukselis yönünde, fiyat Ichimoku bulutun ustunde (E2). Olay sonrası beklenen yöndeki hareket olayların yarısından azında gerçekleştiği için sinyal reddedildi.",
+    "uyarilar": [
+      "Tarihsel olay istatistiği gelecek getiriyi garanti etmez.",
+      "Son günlerdeki olayların ileri getirisi tamamlanmadı; istatistik dışı bırakıldı."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:00:13.742+03:00",
+      "sure_sn": 16.66,
+      "ham_cikti": "{\"explanation\": \"GARAN experienced 44 touches of the upper Bollinger band between 2024-01-01 and 2026-09-10 (total days satisfying the condition: 119; consecutive days counted as one event) (E4). Of the 43 completed cases, the price dropped in 15 cases after 3 days and did not drop in 28 cases (success rate: 34.88%) (E5). Average return after the event: 1 day: 0.87%, 3 days: 0.95%, 5 days: 1.04%, 10 days: 1.44% (E5). No event occurred with both RSI bottom and high volume (0 events) (E6). In 3 events where the Supertrend was in a downtrend and the price was below the Ichimoku cloud, only 1 out of 3 had a 3-day success, and the average return was 1.87% (E7). A valid comparison cannot be made because no event fulfilled all combined conditions. The event on 2026-09-08 has not yet completed its follow-up as of 2026-09-10 and was therefore excluded from the relevant statistics (E11). As of 2026-09-10, RSI is 54.5, the Supertrend is in an uptrend, and the price is above the Ichimoku cloud (E2). The expected directional movement occurred in less than half of the events, so the signal was rejected.\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\", \"The follow-up of recent events is incomplete; these events were excluded from the statistics.\"]}",
+      "istem_token": 731,
+      "cikti_token": 396
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:00:32.052+03:00",
+      "sure_sn": 18.31,
+      "ham_cikti": "{\"explanation\": \"GARAN'te 2024-01-01 - 2026-09-10 döneminde 44 kez üst Bollinger bandına dokunuldu (koşulun sağlandığı toplam gün sayısı 119; art arda günler tek olay sayıldı) (E4). İleri getirisi tamamlanan 43 olayın 15 tanesinde fiyat 3 gün sonra düştü, 28 tanesinde düşmedi (başarı %34.88) (E5). Olay sonrası ortalama getiri: 1 günde %0.87, 3 günde %0.95, 5 günde %1.04, 10 günde %1.44 (E5). RSI dibi ve yüksek hacimle birlikte gerçekleşen olay yok (0 olay) (E6). Supertrend düşüş yönündeyken ve fiyat Ichimoku bulutunun altındayken gerçekleşen 3 olayda 3 günlük başarı 1/3, ortalama getiri %1.87 (E7). Birleşik koşullardan en az birinde tamamlanmış olay olmadığı için sağlıklı bir karşılaştırma yapılamıyor. 1 olayın (2026-09-08) ileri getirisi 2026-09-10 itibarıyla tamamlanmadığı için bu olaylar ilgili ufukların istatistiğine katılmadı (E11). 2026-09-10 itibarıyla RSI 54.5, Supertrend yukselis yönünde, fiyat Ichimoku bulutun ustunde (E2). Olay sonrası beklenen yöndeki hareket olayların yarısından azında gerçekleştiği için sinyal reddedildi.\", \"warnings\": [\"Tarihsel olay istatistiği gelecek getiriyi garanti etmez.\", \"Son günlerdeki olayların ileri getirisi tamamlanmadı; istatistik dışı bırakıldı.\"]}",
+      "istem_token": 1171,
+      "cikti_token": 489
+    }
+  ]
+}

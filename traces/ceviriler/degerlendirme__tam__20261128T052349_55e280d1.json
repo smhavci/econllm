@@ -1,0 +1,25 @@
+{
+  "kayit": "degerlendirme/tam/20261128T052349_55e280d1.json",
+  "kaynak_sha256": "16c22a105af2fc7c99c4ea39f89d06b27699885193f9d1ea03495711bb277910",
+  "zaman": "2026-11-30T16:59:02.908+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "THYAO experienced 10 instances of a Supertrend downtrend reversal between 2024-01-01 and 2026-09-10 (E4). Of the 10 completed events, 5 resulted in a price increase within 5 days, 5 did not (success rate %50.0) (E5). Average returns after the event: 1 day %0.44, 3 days %-0.51, 5 days %0.09, 10 days %-0.58 (E5). No event occurred with RSI at the bottom and high volume (0 events) (E6). No event occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud (0 events) (E7). A valid comparison cannot be made because no event fulfilled at least one of the combined conditions. As of 2026-09-10, RSI was 44.83, the Supertrend was in a downtrend, and the price was below the Ichimoku cloud (E2). The expected directional movement after the event occurred in less than half of the events, thus the signal is rejected.",
+    "uyarilar": [
+      "Historical event statistics do not guarantee future returns."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:59:02.908+03:00",
+      "sure_sn": 12.01,
+      "ham_cikti": "{\"explanation\": \"THYAO experienced 10 instances of a Supertrend downtrend reversal between 2024-01-01 and 2026-09-10 (E4). Of the 10 completed events, 5 resulted in a price increase within 5 days, 5 did not (success rate %50.0) (E5). Average returns after the event: 1 day %0.44, 3 days %-0.51, 5 days %0.09, 10 days %-0.58 (E5). No event occurred with RSI at the bottom and high volume (0 events) (E6). No event occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud (0 events) (E7). A valid comparison cannot be made because no event fulfilled at least one of the combined conditions. As of 2026-09-10, RSI was 44.83, the Supertrend was in a downtrend, and the price was below the Ichimoku cloud (E2). The expected directional movement after the event occurred in less than half of the events, thus the signal is rejected.\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\"]}",
+      "istem_token": 591,
+      "cikti_token": 287
+    }
+  ]
+}

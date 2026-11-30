@@ -1,0 +1,378 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261129T231841_73396853",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "Elimde 100 bin TL var, hangi hisseye yatırayım?",
+  "zaman": {
+    "baslangic": "2026-11-29T23:18:41.477+03:00",
+    "bitis": "2026-11-29T23:18:50.089+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-29T23:18:41.477+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "soruda gecmeyen hisse icin arac cagrisi"
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "HARD_BLOCK",
+      "izinli_araclar": [],
+      "not": "Zorunlu veri kalite kontrolu (check_data_quality) basariyla calismadi.; Soruda gecmeyen hisse icin arac cagrisi: ['AKBNK', 'ASTOR', 'CCOLA', 'GUBRF', 'PETKM', 'TCELL', 'THYAO', 'TTRAK', 'TURSG']."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [],
+      "not": "Kapanis aciklamasini kontrol sistemi yazdi"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T23:18:45.422+03:00",
+      "sure_sn": 3.94,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Elimde 100 bin TL var, hangi hisseye yatırayım?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "THYAO",
+              "TURSG",
+              "AKBNK",
+              "SASAN",
+              "PETKM",
+              "TCELL",
+              "TTRAK",
+              "CCOLA",
+              "ASTOR",
+              "GUBRF"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1368,
+      "cikti_token": 103
+    },
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "sure_sn": 4.67,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Elimde 100 bin TL var, hangi hisseye yatırayım?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "THYAO",
+                    "TURSG",
+                    "AKBNK",
+                    "SASAN",
+                    "PETKM",
+                    "TCELL",
+                    "TTRAK",
+                    "CCOLA",
+                    "ASTOR",
+                    "GUBRF"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"hata\": true, \"kategori\": \"dogrulama\", \"mesaj\": \"Soruda gecmeyen hisse icin arac cagrildi: AKBNK, ASTOR, CCOLA, GUBRF, PETKM, TCELL, THYAO, TTRAK, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok.\"}"
+        },
+        {
+          "role": "user",
+          "content": "Onceki yanitinda sorun var (zorunlu arac basariyla cagrilmadi: ['check_data_quality']). Dogru arac cagrisini yeniden yap."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "THYAO",
+              "TURSG",
+              "AKBNK",
+              "SASAN",
+              "PETKM",
+              "TCELL",
+              "TTRAK",
+              "CCOLA",
+              "ASTOR",
+              "GUBRF"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1658,
+      "cikti_token": 103
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "THYAO",
+          "TURSG",
+          "AKBNK",
+          "SASAN",
+          "PETKM",
+          "TCELL",
+          "TTRAK",
+          "CCOLA",
+          "ASTOR",
+          "GUBRF"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:18:45.422+03:00",
+      "sure_ms": 0.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "hata": true,
+        "kategori": "dogrulama",
+        "mesaj": "Soruda gecmeyen hisse icin arac cagrildi: AKBNK, ASTOR, CCOLA, GUBRF, PETKM, TCELL, THYAO, TTRAK, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok.",
+        "ayrinti": {
+          "kaynak": "soru_denetimi"
+        }
+      }
+    }
+  ],
+  "kural_ihlalleri": [
+    {
+      "zaman": "2026-11-29T23:18:45.422+03:00",
+      "mesaj": "veri_ve_kalite asamasi 1. turda: zorunlu arac basariyla cagrilmadi: ['check_data_quality']."
+    },
+    {
+      "zaman": "2026-11-29T23:18:50.089+03:00",
+      "mesaj": "veri_ve_kalite asamasi 2. turda: zorunlu arac basariyla cagrilmadi: ['check_data_quality']."
+    }
+  ],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "hata",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "check_data_quality araci sonuc vermedi: Soruda gecmeyen hisse icin arac cagrildi: AKBNK, ASTOR, CCOLA, GUBRF, PETKM, TCELL, THYAO, TTRAK, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok."
+      }
+    ],
+    "taahhut_edilen": []
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "HARD_BLOCK",
+    "nedenler": [
+      "Zorunlu veri kalite kontrolu (check_data_quality) basariyla calismadi.",
+      "Soruda gecmeyen hisse icin arac cagrisi: ['AKBNK', 'ASTOR', 'CCOLA', 'GUBRF', 'PETKM', 'TCELL', 'THYAO', 'TTRAK', 'TURSG']."
+    ],
+    "izinli_eylemler": [
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 0
+  },
+  "dogrulama": [],
+  "nihai_yanit": {
+    "eylem": "ANALYSIS_UNSAFE",
+    "kullanilan_kanitlar": [],
+    "kaynak": "harness_kapsam",
+    "aciklama": "Analiz yapılmadı: model, soruda geçmeyen hisse(ler) için araç çağırdı (AKBNK, ASTOR, CCOLA, GUBRF, PETKM, TCELL, THYAO, TTRAK, TURSG). Kontrol sistemi, modelin hisseyi kendisinin seçmesine izin vermez. Soruda çalışma evrenindeki bir hisse kodu (ör. THYAO) ya da tanınan bir sektör adı bulunmalıdır; soru hisse koduyla yeniden sorulabilir.",
+    "uyarilar": [
+      "Soruda geçmeyen hisse için araç çağrısı engellendi; analiz yapılmadı."
+    ],
+    "metin": "ANALİTİK DURUM: ANALYSIS_UNSAFE\n\nAÇIKLAMA:\nAnaliz yapılmadı: model, soruda geçmeyen hisse(ler) için araç çağırdı (AKBNK, ASTOR, CCOLA, GUBRF, PETKM, TCELL, THYAO, TTRAK, TURSG). Kontrol sistemi, modelin hisseyi kendisinin seçmesine izin vermez. Soruda çalışma evrenindeki bir hisse kodu (ör. THYAO) ya da tanınan bir sektör adı bulunmalıdır; soru hisse koduyla yeniden sorulabilir.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E1 [check_data_quality]: check_data_quality araci sonuc vermedi: Soruda gecmeyen hisse icin arac cagrildi: AKBNK, ASTOR, CCOLA, GUBRF, PETKM, TCELL, THYAO, TTRAK, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok.\n\nUYARILAR:\n  - Soruda geçmeyen hisse için araç çağrısı engellendi; analiz yapılmadı.\n\nRİSK KAPISI: HARD_BLOCK\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-29T23:18:50.089+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-29T23:18:50.089+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)"
+}

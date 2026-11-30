@@ -1,0 +1,1576 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261129T223742_40f8b348",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "Telekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?",
+  "zaman": {
+    "baslangic": "2026-11-29T22:37:42.540+03:00",
+    "bitis": "2026-11-29T22:38:56.394+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-29T22:37:42.540+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-29T22:37:45.999+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-29T22:37:45.999+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-29T22:37:45.999+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "20 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-29T22:38:13.036+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-29T22:38:13.036+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-29T22:38:13.036+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-29T22:38:56.394+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-29T22:38:56.394+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-29T22:38:56.394+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T22:37:45.988+03:00",
+      "sure_sn": 3.45,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Telekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "TCELL",
+              "TTKOM"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": true
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1389,
+      "cikti_token": 66
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:37:50.211+03:00",
+      "sure_sn": 4.21,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Telekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "rank_sector_relative_strength",
+          "parametreler": {
+            "sector": "telekom",
+            "tickers": [
+              "TCELL",
+              "TTKOM"
+            ],
+            "horizon": 60,
+            "end": "2026-09-10"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3926,
+      "cikti_token": 59
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:37:55.508+03:00",
+      "sure_sn": 5.29,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Telekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "telekom",
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "horizon": 60,
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37.\", \"En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan.\", \"Siralama (zayiftan gucluye): TTKOM %-11.37 (fark -1.0 puan); TCELL %-9.37 (fark 1.0 puan).\"], \"uyarilar\": [\"Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "get_fundamental_metrics",
+          "parametreler": {
+            "ticker": "TTKOM",
+            "start": "2025-09-10",
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "get_macro_context",
+          "parametreler": {
+            "start": "2026-06-17",
+            "end": "2026-09-10",
+            "ticker": "TTKOM"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4291,
+      "cikti_token": 108
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:38:00.786+03:00",
+      "sure_sn": 5.24,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Telekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "telekom",
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "horizon": 60,
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37.\", \"En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan.\", \"Siralama (zayiftan gucluye): TTKOM %-11.37 (fark -1.0 puan); TCELL %-9.37 (fark 1.0 puan).\"], \"uyarilar\": [\"Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "TTKOM",
+                  "start": "2025-09-10",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2026-06-17",
+                  "end": "2026-09-10",
+                  "ticker": "TTKOM"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"TTKOM icin 2025-09-10 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\", \"2025/Q3 (KAP aciklama 2025-11-04 19:35): FAVOK marji %44.39, Net Borc/FAVOK 0.51, net kar marji %16.63, ROE %12.9.\", \"2025/Q4 (KAP aciklama 2026-03-04 18:43): FAVOK marji %38.23, Net Borc/FAVOK 0.59, net kar marji %1.04, ROE %10.82.\", \"2026/Q1 (KAP aciklama 2026-05-06 18:20): FAVOK marji %42.09, Net Borc/FAVOK 0.88, net kar marji %16.12, ROE %13.26.\", \"2026/Q2 (KAP aciklama 2026-08-05 21:03): FAVOK marji %39.26, Net Borc/FAVOK 0.93, net kar marji %8.66, ROE %12.1.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2026-06-17 - 2026-09-10: 46.31 -> 48.49 (donem degisimi %4.71; son 20 gun %1.53).\", \"EUR/TRY 2026-06-17 - 2026-09-10: 53.92 -> 56.51 (donem degisimi %4.8; son 20 gun %2.62).\", \"TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - TTKOM tarihsel iliski (12 hafta): haftalik korelasyon -0.32, gunluk korelasyon 0.03.\", \"Kurun yukseldigi 11 haftada TTKOM 4 kez yukseldi, 7 kez dustu (yukselme orani %36.36; ortalama haftalik getiri %-0.87).\", \"Kurun yukselmedigi 1 haftada TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.46.\", \"Kurun en cok yukseldigi 3 haftada (haftalik kur artisi en az %0.46) TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.74.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 5406,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-29T22:38:13.016+03:00",
+      "sure_sn": 12.23,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Telekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "telekom",
+                  "tickers": [
+                    "TCELL",
+                    "TTKOM"
+                  ],
+                  "horizon": 60,
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37.\", \"En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan.\", \"Siralama (zayiftan gucluye): TTKOM %-11.37 (fark -1.0 puan); TCELL %-9.37 (fark 1.0 puan).\"], \"uyarilar\": [\"Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "TTKOM",
+                  "start": "2025-09-10",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2026-06-17",
+                  "end": "2026-09-10",
+                  "ticker": "TTKOM"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"TTKOM icin 2025-09-10 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\", \"2025/Q3 (KAP aciklama 2025-11-04 19:35): FAVOK marji %44.39, Net Borc/FAVOK 0.51, net kar marji %16.63, ROE %12.9.\", \"2025/Q4 (KAP aciklama 2026-03-04 18:43): FAVOK marji %38.23, Net Borc/FAVOK 0.59, net kar marji %1.04, ROE %10.82.\", \"2026/Q1 (KAP aciklama 2026-05-06 18:20): FAVOK marji %42.09, Net Borc/FAVOK 0.88, net kar marji %16.12, ROE %13.26.\", \"2026/Q2 (KAP aciklama 2026-08-05 21:03): FAVOK marji %39.26, Net Borc/FAVOK 0.93, net kar marji %8.66, ROE %12.1.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2026-06-17 - 2026-09-10: 46.31 -> 48.49 (donem degisimi %4.71; son 20 gun %1.53).\", \"EUR/TRY 2026-06-17 - 2026-09-10: 53.92 -> 56.51 (donem degisimi %4.8; son 20 gun %2.62).\", \"TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - TTKOM tarihsel iliski (12 hafta): haftalik korelasyon -0.32, gunluk korelasyon 0.03.\", \"Kurun yukseldigi 11 haftada TTKOM 4 kez yukseldi, 7 kez dustu (yukselme orani %36.36; ortalama haftalik getiri %-0.87).\", \"Kurun yukselmedigi 1 haftada TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.46.\", \"Kurun en cok yukseldigi 3 haftada (haftalik kur artisi en az %0.46) TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.74.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "run_backtest",
+          "parametreler": {
+            "strategy": "sector_laggard_catch_up",
+            "sector": "telekom",
+            "tickers": [
+              "TCELL",
+              "TTKOM"
+            ],
+            "ticker": "TTKOM",
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "horizons": [
+              5,
+              10,
+              20
+            ],
+            "lookback": 60
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3427,
+      "cikti_token": 108
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-29T22:38:56.393+03:00",
+      "sure_sn": 43.35,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nTelekom sektöründe TCELL mi TTKOM mu son 60 işlem gününde daha zayıf kaldı? Zayıf kalan için yakalama adayı denebilir mi?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi.\nE3: Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37.\nE4: En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan.\nE5: Siralama (zayiftan gucluye): TTKOM %-11.37 (fark -1.0 puan); TCELL %-9.37 (fark 1.0 puan).\nE6: Uyari: Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif.\nE7: TTKOM icin 2025-09-10 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi.\nE8: 2025/Q3 (KAP aciklama 2025-11-04 19:35): FAVOK marji %44.39, Net Borc/FAVOK 0.51, net kar marji %16.63, ROE %12.9.\nE9: 2025/Q4 (KAP aciklama 2026-03-04 18:43): FAVOK marji %38.23, Net Borc/FAVOK 0.59, net kar marji %1.04, ROE %10.82.\nE10: 2026/Q1 (KAP aciklama 2026-05-06 18:20): FAVOK marji %42.09, Net Borc/FAVOK 0.88, net kar marji %16.12, ROE %13.26.\nE11: 2026/Q2 (KAP aciklama 2026-08-05 21:03): FAVOK marji %39.26, Net Borc/FAVOK 0.93, net kar marji %8.66, ROE %12.1.\nE12: USD/TRY 2026-06-17 - 2026-09-10: 46.31 -> 48.49 (donem degisimi %4.71; son 20 gun %1.53).\nE13: EUR/TRY 2026-06-17 - 2026-09-10: 53.92 -> 56.51 (donem degisimi %4.8; son 20 gun %2.62).\nE14: TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\nE15: TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\nE16: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11.\nE17: USDTRY - TTKOM tarihsel iliski (12 hafta): haftalik korelasyon -0.32, gunluk korelasyon 0.03.\nE18: Kurun yukseldigi 11 haftada TTKOM 4 kez yukseldi, 7 kez dustu (yukselme orani %36.36; ortalama haftalik getiri %-0.87).\nE19: Kurun yukselmedigi 1 haftada TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.46.\nE20: Kurun en cok yukseldigi 3 haftada (haftalik kur artisi en az %0.46) TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.74.\nE21: Gecmis testi (2024-01-01 - 2026-09-10), emsaller TCELL, TTKOM: esik 1.0 puan ile 24 geride kalma olayi (odak hisse: TTKOM).\nE22: 5 gun icinde: 24 olayin 14 tanesinde fark kapandi (isabet %58.33); yanlis pozitif 10 (%41.67); medyan goreli getiri 0.1 puan.\nE23: 10 gun icinde: 24 olayin 13 tanesinde fark kapandi (isabet %54.17); yanlis pozitif 11 (%45.83); medyan goreli getiri 0.88 puan.\nE24: 20 gun icinde: 24 olayin 12 tanesinde fark kapandi (isabet %50.0); yanlis pozitif 12 (%50.0); medyan goreli getiri -0.15 puan.\nE25: Strateji performansi (maliyet dahil) - 5 gun elde tutma: 24 islem, ortalama net getiri %0.69, kazanma orani %45.83, bilesik net getiri %13.32, azami dusus %-13.18, Sharpe 0.82, XU100'e fark 0.83 puan.\nE26: Strateji performansi (maliyet dahil) - 10 gun elde tutma: 24 islem, ortalama net getiri %-0.53, kazanma orani %54.17, bilesik net getiri %-15.89, azami dusus %-30.17, Sharpe -0.43, XU100'e fark 0.52 puan.\nE27: Strateji performansi (maliyet dahil) - 20 gun elde tutma: 24 islem, ortalama net getiri %1.36, kazanma orani %58.33, bilesik net getiri %33.31, azami dusus %-12.53, Sharpe 0.84, XU100'e fark 0.81 puan.\nE28: Karsilastirma: ayni donemde XU100 al-tut %88.79; hisse al-tut {'TTKOM': 121.75} (yuzde).\nE29: Uyari: Emsal grubu kucuk (2 hisse).\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B07] Sektor geride kalma (lag score) ve yakalama: Geride kalma skoru, hissenin belirli penceredeki getirisinden emsal grubunun medyan getirisinin cikarilmasidir (yuzde puan). Geride kalan hisse otomatik olarak firsat degildir: geride kalma temel bozulmadan kaynaklaniyorsa kalici olabilir. Bu yuzden benzer gecmis olaylarda farkin 5/10/20 gunde kapanip kapanmadigi test edilir ve geride kalmaya devam eden olaylar yanlis pozitif olarak raporlanir.\n[B17] Makro baglam ve kur duyarliligi: Makro baglam USD/TRY, EUR/TRY, TCMB politika faizi, TUIK TUFE ve Fed faiz araligindan olusur ve her seri yayin tarihiyle hizalanir. Ihracatci sirketlerin kur artisindan olumlu etkilendigi yaygin bir beklentidir, ancak bu her hisse ve donem icin gecerli degildir; sistem kurun yukseldigi haftalarda hissenin kac kez yukselip dustugunu sayarak iddiayi sinar. Korelasyon nedensellik degildir.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE, POTENTIAL_CATCH_UP_CANDIDATE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"WATCH\", \"aciklama\": \"Telekomunikasyon emsal grubunda (TCELL, TTKOM) 2026-06-17 - 2026-09-10 arasındaki son 60 işlem gününde sektor medyan getirisi %-10.37 (E3). Bu pencerede en geride kalan hisse TTKOM: getirisi %-11.37, sektor medyanına farkı -1.0 puan. Lider TCELL %-9.37 getiri sağladı (E4). Emsal grubu küçük olduğu için medyan karşılaştırması zayıftır (E6). Geçmiş testinde (2024-01-01 - 2026-09-10) TTKOM için 1.0 puan eşik değerin 24 geride kalmalığı bulundu (E21). 5 gün içinde 24 olayın 14 tanesinde fark kapandı (isabet %58.33); 10 olayda hisse geride kalmaya devam etti (yanlış pozitif %41.67), medyan göreli getiri 0.1 puan (E22). 10 gün içinde 24 olayın 13 tanesinde fark kapandı (isabet %54.17); 11 olayda hisse geride kalmaya devam etti (yanlış pozitif %45.83), medyan göreli getiri 0.88 puan (E23). 20 gün içinde 24 olayın 12 tanesinde fark kapandı (isabet %50.0); 12 olayda hisse geride kalmaya devam etti (yanlış pozitif %50.0), medyan göreli getiri -0.15 puan (E24). İşlem maliyeti dahil 20 gün elde tutmada ortalama net getiri %1.36, kazanma oranı %58.33, azami düşüş %-12.53, XU100'e fark 0.81 puan (E27). TTKOM için son açıklanan çeyrekte (2026/Q2, KAP 2026-08-05 21:03) FAVÖK marjı %39.26 (önceki çeyrek %42.09), Net Borç/FAVÖK 0.93 (önceki 0.88) (E11) (E10). Makro bağlam: aynı pencerede USD/TRY %4.71 değişti (E12), TCMB politika faizi dönem sonunda %37.0 (E14); makro veriler geride kalmayı tek başına açıklamıyor. Temel göstergelerde belirgin bir bozulma görülmediği için geride kalma geçici olabilir; ancak bu kesin değildir. Tarihsel isabet oranı ve temel görünüm POTENTIAL_CATCH_UP_CANDIDATE etiketi için yeterince güçlü değil; hisse izleme (WATCH) durumunda.\", \"kullanilan_kanitlar\": [\"E3\", \"E4\", \"E6\", \"E21\", \"E22\", \"E23\", \"E24\", \"E27\", \"E11\", \"E10\", \"E12\", \"E14\"], \"uyarilar\": [\"Geçmiş test sonucu gelecek getiriyi garanti etmez.\", \"Bu çıktı yatırım tavsiyesi değildir.\", \"Emsal grubu küçük.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3306,
+      "cikti_token": 863
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "TCELL",
+          "TTKOM"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": true
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:37:45.999+03:00",
+      "sure_ms": 10.8,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi."
+        ],
+        "hisse_ayrintilari": {
+          "TCELL": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10",
+            "aciklanan_bilanco": 11,
+            "son_aciklama": "2026-08-13"
+          },
+          "TTKOM": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10",
+            "aciklanan_bilanco": 11,
+            "son_aciklama": "2026-08-05"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "arac": "rank_sector_relative_strength",
+      "parametreler": {
+        "sector": "telekom",
+        "tickers": [
+          "TCELL",
+          "TTKOM"
+        ],
+        "horizon": 60,
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:37:50.215+03:00",
+      "sure_ms": 3.4,
+      "gecerli": true,
+      "cikti": {
+        "arac": "rank_sector_relative_strength",
+        "sektor": "Telekomunikasyon",
+        "hisseler": [
+          "TCELL",
+          "TTKOM"
+        ],
+        "pencere_gun": 60,
+        "pencere_baslangic": "2026-06-17",
+        "pencere_bitis": "2026-09-10",
+        "sektor_medyan_getiri_yuzde": -10.37,
+        "siralama_en_zayiftan_en_gucluye": [
+          {
+            "sira": 1,
+            "hisse": "TTKOM",
+            "getiri_yuzde": -11.37,
+            "medyana_fark_puan": -1.0
+          },
+          {
+            "sira": 2,
+            "hisse": "TCELL",
+            "getiri_yuzde": -9.37,
+            "medyana_fark_puan": 1.0
+          }
+        ],
+        "en_geride_kalan": {
+          "sira": 1,
+          "hisse": "TTKOM",
+          "getiri_yuzde": -11.37,
+          "medyana_fark_puan": -1.0
+        },
+        "lider": {
+          "sira": 2,
+          "hisse": "TCELL",
+          "getiri_yuzde": -9.37,
+          "medyana_fark_puan": 1.0
+        },
+        "aciklama": "medyana_fark_puan = hisse getirisi - sektor medyan getirisi (yuzde puan). Negatif = geride.",
+        "uyarilar": [
+          "Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif."
+        ],
+        "emsal_sayisi": 2
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "LOAD_FUNDAMENTALS",
+      "arac": "get_fundamental_metrics",
+      "parametreler": {
+        "ticker": "TTKOM",
+        "start": "2025-09-10",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2025-09-10",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:37:55.533+03:00",
+      "sure_ms": 25.5,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_fundamental_metrics",
+        "hisse": "TTKOM",
+        "sirket_turu": "sanayi_ticaret",
+        "aciklama_araligi": {
+          "baslangic": "2025-09-10",
+          "bitis": "2026-09-10"
+        },
+        "aciklanan_ceyrek_sayisi": 4,
+        "tarih_kurali": "Her ceyrek KAP'taki ilk 'Finansal Rapor' bildiriminin yayin zamaniyla eslenir; 2026-09-10 sonrasinda aciklanan bilancolar veri setinde yoktur.",
+        "ceyrekler": [
+          {
+            "donem": "2025/Q3",
+            "donem_sonu": "2025-09-30",
+            "kap_aciklama_zamani": "2025-11-04 19:35",
+            "net_kar_mn_tl": 14047.0,
+            "roe_yuzde": 12.9,
+            "roa_yuzde": 7.54,
+            "net_kar_yillik_degisim_yuzde": 206.86,
+            "hasilat_mn_tl": 84484.0,
+            "favok_mn_tl": 37500.0,
+            "favok_marji_yuzde": 44.39,
+            "net_kar_marji_yuzde": 16.63,
+            "net_borc_favok": 0.51,
+            "cari_oran": 0.95,
+            "borc_ozkaynak": 0.35,
+            "hasilat_yillik_degisim_yuzde": 40.35,
+            "isletme_nakit_akisi_mn_tl": 35733.0
+          },
+          {
+            "donem": "2025/Q4",
+            "donem_sonu": "2025-12-31",
+            "kap_aciklama_zamani": "2026-03-04 18:43",
+            "net_kar_mn_tl": 894.0,
+            "roe_yuzde": 10.82,
+            "roa_yuzde": 5.39,
+            "net_kar_yillik_degisim_yuzde": 158.55,
+            "hasilat_mn_tl": 86173.0,
+            "favok_mn_tl": 32942.0,
+            "favok_marji_yuzde": 38.23,
+            "net_kar_marji_yuzde": 1.04,
+            "net_borc_favok": 0.59,
+            "cari_oran": 1.52,
+            "borc_ozkaynak": 0.59,
+            "hasilat_yillik_degisim_yuzde": 30.57,
+            "isletme_nakit_akisi_mn_tl": 38361.0
+          },
+          {
+            "donem": "2026/Q1",
+            "donem_sonu": "2026-03-31",
+            "kap_aciklama_zamani": "2026-05-06 18:20",
+            "net_kar_mn_tl": 10457.0,
+            "roe_yuzde": 13.26,
+            "roa_yuzde": 5.37,
+            "net_kar_yillik_degisim_yuzde": 55.63,
+            "hasilat_mn_tl": 64858.0,
+            "favok_mn_tl": 27298.0,
+            "favok_marji_yuzde": 42.09,
+            "net_kar_marji_yuzde": 16.12,
+            "net_borc_favok": 0.88,
+            "cari_oran": 1.01,
+            "borc_ozkaynak": 0.58,
+            "hasilat_yillik_degisim_yuzde": 8.69,
+            "isletme_nakit_akisi_mn_tl": -11699.0
+          },
+          {
+            "donem": "2026/Q2",
+            "donem_sonu": "2026-06-30",
+            "kap_aciklama_zamani": "2026-08-05 21:03",
+            "net_kar_mn_tl": 6695.0,
+            "roe_yuzde": 12.1,
+            "roa_yuzde": 5.01,
+            "net_kar_yillik_degisim_yuzde": -3.1,
+            "hasilat_mn_tl": 77354.0,
+            "favok_mn_tl": 30367.0,
+            "favok_marji_yuzde": 39.26,
+            "net_kar_marji_yuzde": 8.66,
+            "net_borc_favok": 0.93,
+            "cari_oran": 0.82,
+            "borc_ozkaynak": 0.55,
+            "hasilat_yillik_degisim_yuzde": 9.25,
+            "isletme_nakit_akisi_mn_tl": 25016.0
+          }
+        ],
+        "not": "Tutarlar Is Yatirim'in yayimladigi (TMS 29 enflasyon duzeltmeli olabilen) tablolardandir; ceyreklik tutar, birikimli tutarlarin farkidir. Son 12 ay toplamlari farkli donem satin alma gucleri icerebilir (yaklasik deger).",
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 4,
+      "asama": "analiz",
+      "durum": "LOAD_MACRO_CONTEXT",
+      "arac": "get_macro_context",
+      "parametreler": {
+        "start": "2026-06-17",
+        "end": "2026-09-10",
+        "ticker": "TTKOM"
+      },
+      "tarih_araligi": {
+        "start": "2026-06-17",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:37:55.542+03:00",
+      "sure_ms": 8.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_macro_context",
+        "donem": {
+          "baslangic": "2026-06-17",
+          "bitis": "2026-09-10"
+        },
+        "usd_try": {
+          "donem_basi": 46.31,
+          "donem_basi_tarihi": "2026-06-17",
+          "donem_sonu": 48.49,
+          "donem_sonu_tarihi": "2026-09-10",
+          "donem_degisimi_yuzde": 4.71,
+          "son_20_gun_degisimi_yuzde": 1.53
+        },
+        "eur_try": {
+          "donem_basi": 53.92,
+          "donem_basi_tarihi": "2026-06-17",
+          "donem_sonu": 56.51,
+          "donem_sonu_tarihi": "2026-09-10",
+          "donem_degisimi_yuzde": 4.8,
+          "son_20_gun_degisimi_yuzde": 2.62
+        },
+        "tcmb_politika_faizi": {
+          "donem_basi_yuzde": 37.0,
+          "donem_sonu_yuzde": 37.0,
+          "son_degisiklik_tarihi": "2026-01-23",
+          "donem_ici_degisiklik_sayisi": 0,
+          "degisiklikler": []
+        },
+        "tufe": {
+          "son_aciklanan_ay": "2026-08",
+          "yillik_enflasyon_yuzde": 31.51,
+          "aylik_enflasyon_yuzde": 1.84,
+          "yayin_tarihi": "2026-09-03",
+          "donem_basinda_bilinen_yillik_yuzde": 32.61,
+          "yayin_tarihi_notu": "Yayin tarihi 'izleyen ayin 3'u (hafta sonuysa sonraki is gunu)' kuraliyla turetilmistir (yaklasik)."
+        },
+        "fed_faiz_araligi": {
+          "donem_basi_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "donem_sonu_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "son_degisiklik_tarihi": "2025-12-11",
+          "donem_ici_degisiklik_sayisi": 0
+        },
+        "kaynaklar": {
+          "kur": "Yahoo Finance gunluk kapanis",
+          "politika_faizi": "TCMB",
+          "tufe": "TUIK",
+          "fed": "Federal Reserve (FRED)"
+        },
+        "zaman_kurali": "Yalnizca 2026-09-10 tarihine kadar yayimlanmis veriler kullanildi.",
+        "kur_hisse_iliskisi": {
+          "kur": "USDTRY",
+          "hisse": "TTKOM",
+          "hafta_sayisi": 12,
+          "haftalik_korelasyon": -0.32,
+          "gunluk_korelasyon": 0.03,
+          "kurun_yukseldigi_haftalar": {
+            "hafta_sayisi": 11,
+            "hissenin_yukseldigi_hafta": 4,
+            "hissenin_dustugu_hafta": 7,
+            "hissenin_yukselme_orani_yuzde": 36.36,
+            "hisse_ortalama_getiri_yuzde": -0.87,
+            "hisse_medyan_getiri_yuzde": -1.35
+          },
+          "kurun_yukselmedigi_haftalar": {
+            "hafta_sayisi": 1,
+            "hissenin_yukseldigi_hafta": 0,
+            "hissenin_dustugu_hafta": 1,
+            "hissenin_yukselme_orani_yuzde": 0.0,
+            "hisse_ortalama_getiri_yuzde": -2.46,
+            "hisse_medyan_getiri_yuzde": -2.46
+          },
+          "kurun_en_cok_yukseldigi_haftalar_ust_ceyrek": {
+            "esik_haftalik_kur_degisimi_yuzde": 0.46,
+            "hafta_sayisi": 3,
+            "hissenin_yukseldigi_hafta": 0,
+            "hissenin_dustugu_hafta": 3,
+            "hissenin_yukselme_orani_yuzde": 0.0,
+            "hisse_ortalama_getiri_yuzde": -2.74,
+            "hisse_medyan_getiri_yuzde": -2.99
+          },
+          "yorum_siniri": "Korelasyon nedensellik degildir; gecmis iliski gelecegi garanti etmez."
+        },
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 5,
+      "asama": "backtest",
+      "durum": "RUN_BACKTEST",
+      "arac": "run_backtest",
+      "parametreler": {
+        "strategy": "sector_laggard_catch_up",
+        "sector": "telekom",
+        "tickers": [
+          "TCELL",
+          "TTKOM"
+        ],
+        "ticker": "TTKOM",
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "lookback": 60
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:38:13.036+03:00",
+      "sure_ms": 19.5,
+      "gecerli": true,
+      "cikti": {
+        "arac": "run_backtest",
+        "strateji": "sector_laggard_catch_up",
+        "test_donemi": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "sektor": "Telekomunikasyon",
+        "emsaller": [
+          "TCELL",
+          "TTKOM"
+        ],
+        "odak_hisse": "TTKOM",
+        "kural": "Hissenin 60 gunluk getirisi sektor medyaninin en az 1.0 puan altina YENI dustugunde olay olusur; sonraki N gunde hisse emsallerinin medyanindan iyi getiri sagladiysa 'farki kapatti' sayilir.",
+        "geride_kalma_esigi_puan": 1.0,
+        "esik_kaynagi": "TTKOM hissesinin 2026-09-10 tarihindeki medyana farki (en az 1.0 puan)",
+        "olay_sayisi": 24,
+        "olay_tarihleri": [
+          "2025-08-28 TTKOM (-1.13 puan)",
+          "2025-11-18 TTKOM (-1.26 puan)",
+          "2026-01-29 TTKOM (-1.7 puan)",
+          "2026-02-02 TTKOM (-1.11 puan)",
+          "2026-03-05 TTKOM (-1.3 puan)",
+          "2026-03-12 TTKOM (-1.23 puan)",
+          "2026-03-16 TTKOM (-2.16 puan)",
+          "2026-04-28 TTKOM (-1.72 puan)",
+          "2026-05-14 TTKOM (-1.07 puan)",
+          "2026-05-21 TTKOM (-2.39 puan)",
+          "2026-07-13 TTKOM (-1.03 puan)",
+          "2026-07-21 TTKOM (-1.46 puan)"
+        ],
+        "yakalama_sonuclari": {
+          "5_gun": {
+            "tamamlanan_olay": 24,
+            "farki_kapatan_olay": 14,
+            "yanlis_pozitif_geride_kalmaya_devam": 10,
+            "isabet_orani_yuzde": 58.33,
+            "yanlis_pozitif_orani_yuzde": 41.67,
+            "medyan_goreli_getiri_puan": 0.1,
+            "ortalama_goreli_getiri_puan": 0.98
+          },
+          "10_gun": {
+            "tamamlanan_olay": 24,
+            "farki_kapatan_olay": 13,
+            "yanlis_pozitif_geride_kalmaya_devam": 11,
+            "isabet_orani_yuzde": 54.17,
+            "yanlis_pozitif_orani_yuzde": 45.83,
+            "medyan_goreli_getiri_puan": 0.88,
+            "ortalama_goreli_getiri_puan": 0.86
+          },
+          "20_gun": {
+            "tamamlanan_olay": 24,
+            "farki_kapatan_olay": 12,
+            "yanlis_pozitif_geride_kalmaya_devam": 12,
+            "isabet_orani_yuzde": 50.0,
+            "yanlis_pozitif_orani_yuzde": 50.0,
+            "medyan_goreli_getiri_puan": -0.15,
+            "ortalama_goreli_getiri_puan": 1.09
+          }
+        },
+        "strateji_performansi": {
+          "5_gun": {
+            "islem_sayisi": 24,
+            "ortalama_brut_getiri_yuzde": 0.99,
+            "ortalama_net_getiri_yuzde": 0.69,
+            "medyan_net_getiri_yuzde": -0.74,
+            "kazanma_orani_yuzde": 45.83,
+            "bilesik_net_getiri_yuzde": 13.32,
+            "azami_dusus_yuzde": -13.18,
+            "sharpe": 0.82,
+            "xu100_ayni_pencere_ortalama_yuzde": -0.14,
+            "xu100_farki_puan": 0.83,
+            "istatistik_disi_sinyal": 0
+          },
+          "10_gun": {
+            "islem_sayisi": 24,
+            "ortalama_brut_getiri_yuzde": -0.23,
+            "ortalama_net_getiri_yuzde": -0.53,
+            "medyan_net_getiri_yuzde": 1.12,
+            "kazanma_orani_yuzde": 54.17,
+            "bilesik_net_getiri_yuzde": -15.89,
+            "azami_dusus_yuzde": -30.17,
+            "sharpe": -0.43,
+            "xu100_ayni_pencere_ortalama_yuzde": -1.06,
+            "xu100_farki_puan": 0.52,
+            "istatistik_disi_sinyal": 0
+          },
+          "20_gun": {
+            "islem_sayisi": 24,
+            "ortalama_brut_getiri_yuzde": 1.66,
+            "ortalama_net_getiri_yuzde": 1.36,
+            "medyan_net_getiri_yuzde": 1.1,
+            "kazanma_orani_yuzde": 58.33,
+            "bilesik_net_getiri_yuzde": 33.31,
+            "azami_dusus_yuzde": -12.53,
+            "sharpe": 0.84,
+            "xu100_ayni_pencere_ortalama_yuzde": 0.55,
+            "xu100_farki_puan": 0.81,
+            "istatistik_disi_sinyal": 0
+          }
+        },
+        "karsilastirma": {
+          "xu100_al_tut_getiri_yuzde": 88.79,
+          "al_tut_getiri_yuzde": {
+            "TTKOM": 121.75
+          }
+        },
+        "uyarilar": [
+          "Emsal grubu kucuk (2 hisse)."
+        ],
+        "varsayimlar": {
+          "sinyal_kaydirma_gun": 1,
+          "giris_cikis": "Sinyal t gunu kapanisinda olusur; giris t+1 kapanisi, cikis ufuk kadar islem gunu sonra kapanis.",
+          "tek_yon_komisyon_yuzde": 0.1,
+          "tek_yon_kayma_yuzde": 0.05,
+          "gidis_donus_maliyet_yuzde": 0.3
+        },
+        "sinir": "Gecmis test sonucu gelecek getiriyi garanti etmez."
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: TTKOM: 2 donem icin birden fazla finansal rapor bildirimi var (duzeltme olabilir); ilk yayin esas alindi."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Siralama (zayiftan gucluye): TTKOM %-11.37 (fark -1.0 puan); TCELL %-9.37 (fark 1.0 puan)."
+      },
+      {
+        "id": "E6",
+        "tur": "uyari",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Uyari: Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "TTKOM icin 2025-09-10 - 2026-09-10 araliginda KAP'ta 4 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q3 (KAP aciklama 2025-11-04 19:35): FAVOK marji %44.39, Net Borc/FAVOK 0.51, net kar marji %16.63, ROE %12.9."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q4 (KAP aciklama 2026-03-04 18:43): FAVOK marji %38.23, Net Borc/FAVOK 0.59, net kar marji %1.04, ROE %10.82."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP aciklama 2026-05-06 18:20): FAVOK marji %42.09, Net Borc/FAVOK 0.88, net kar marji %16.12, ROE %13.26."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-05 21:03): FAVOK marji %39.26, Net Borc/FAVOK 0.93, net kar marji %8.66, ROE %12.1."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USD/TRY 2026-06-17 - 2026-09-10: 46.31 -> 48.49 (donem degisimi %4.71; son 20 gun %1.53)."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "EUR/TRY 2026-06-17 - 2026-09-10: 53.92 -> 56.51 (donem degisimi %4.8; son 20 gun %2.62)."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E15",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84."
+      },
+      {
+        "id": "E16",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11."
+      },
+      {
+        "id": "E17",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USDTRY - TTKOM tarihsel iliski (12 hafta): haftalik korelasyon -0.32, gunluk korelasyon 0.03."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukseldigi 11 haftada TTKOM 4 kez yukseldi, 7 kez dustu (yukselme orani %36.36; ortalama haftalik getiri %-0.87)."
+      },
+      {
+        "id": "E19",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukselmedigi 1 haftada TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.46."
+      },
+      {
+        "id": "E20",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun en cok yukseldigi 3 haftada (haftalik kur artisi en az %0.46) TTKOM yukselme orani %0.0, ortalama haftalik getiri %-2.74."
+      },
+      {
+        "id": "E21",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Gecmis testi (2024-01-01 - 2026-09-10), emsaller TCELL, TTKOM: esik 1.0 puan ile 24 geride kalma olayi (odak hisse: TTKOM)."
+      },
+      {
+        "id": "E22",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "5 gun icinde: 24 olayin 14 tanesinde fark kapandi (isabet %58.33); yanlis pozitif 10 (%41.67); medyan goreli getiri 0.1 puan."
+      },
+      {
+        "id": "E23",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "10 gun icinde: 24 olayin 13 tanesinde fark kapandi (isabet %54.17); yanlis pozitif 11 (%45.83); medyan goreli getiri 0.88 puan."
+      },
+      {
+        "id": "E24",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "20 gun icinde: 24 olayin 12 tanesinde fark kapandi (isabet %50.0); yanlis pozitif 12 (%50.0); medyan goreli getiri -0.15 puan."
+      },
+      {
+        "id": "E25",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 5 gun elde tutma: 24 islem, ortalama net getiri %0.69, kazanma orani %45.83, bilesik net getiri %13.32, azami dusus %-13.18, Sharpe 0.82, XU100'e fark 0.83 puan."
+      },
+      {
+        "id": "E26",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 10 gun elde tutma: 24 islem, ortalama net getiri %-0.53, kazanma orani %54.17, bilesik net getiri %-15.89, azami dusus %-30.17, Sharpe -0.43, XU100'e fark 0.52 puan."
+      },
+      {
+        "id": "E27",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 20 gun elde tutma: 24 islem, ortalama net getiri %1.36, kazanma orani %58.33, bilesik net getiri %33.31, azami dusus %-12.53, Sharpe 0.84, XU100'e fark 0.81 puan."
+      },
+      {
+        "id": "E28",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Karsilastirma: ayni donemde XU100 al-tut %88.79; hisse al-tut {'TTKOM': 121.75} (yuzde)."
+      },
+      {
+        "id": "E29",
+        "tur": "uyari",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Uyari: Emsal grubu kucuk (2 hisse)."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan."
+      },
+      {
+        "id": "E6",
+        "tur": "uyari",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Uyari: Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP aciklama 2026-05-06 18:20): FAVOK marji %42.09, Net Borc/FAVOK 0.88, net kar marji %16.12, ROE %13.26."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-05 21:03): FAVOK marji %39.26, Net Borc/FAVOK 0.93, net kar marji %8.66, ROE %12.1."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USD/TRY 2026-06-17 - 2026-09-10: 46.31 -> 48.49 (donem degisimi %4.71; son 20 gun %1.53)."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E21",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Gecmis testi (2024-01-01 - 2026-09-10), emsaller TCELL, TTKOM: esik 1.0 puan ile 24 geride kalma olayi (odak hisse: TTKOM)."
+      },
+      {
+        "id": "E22",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "5 gun icinde: 24 olayin 14 tanesinde fark kapandi (isabet %58.33); yanlis pozitif 10 (%41.67); medyan goreli getiri 0.1 puan."
+      },
+      {
+        "id": "E23",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "10 gun icinde: 24 olayin 13 tanesinde fark kapandi (isabet %54.17); yanlis pozitif 11 (%45.83); medyan goreli getiri 0.88 puan."
+      },
+      {
+        "id": "E24",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "20 gun icinde: 24 olayin 12 tanesinde fark kapandi (isabet %50.0); yanlis pozitif 12 (%50.0); medyan goreli getiri -0.15 puan."
+      },
+      {
+        "id": "E27",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 20 gun elde tutma: 24 islem, ortalama net getiri %1.36, kazanma orani %58.33, bilesik net getiri %33.31, azami dusus %-12.53, Sharpe 0.84, XU100'e fark 0.81 puan."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE",
+      "POTENTIAL_CATCH_UP_CANDIDATE"
+    ],
+    "arac_uyari_sayisi": 3
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-29T22:38:56.394+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 41
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "WATCH",
+    "aciklama": "Telekomunikasyon emsal grubunda (TCELL, TTKOM) 2026-06-17 - 2026-09-10 arasındaki son 60 işlem gününde sektor medyan getirisi %-10.37 (E3). Bu pencerede en geride kalan hisse TTKOM: getirisi %-11.37, sektor medyanına farkı -1.0 puan. Lider TCELL %-9.37 getiri sağladı (E4). Emsal grubu küçük olduğu için medyan karşılaştırması zayıftır (E6). Geçmiş testinde (2024-01-01 - 2026-09-10) TTKOM için 1.0 puan eşik değerin 24 geride kalmalığı bulundu (E21). 5 gün içinde 24 olayın 14 tanesinde fark kapandı (isabet %58.33); 10 olayda hisse geride kalmaya devam etti (yanlış pozitif %41.67), medyan göreli getiri 0.1 puan (E22). 10 gün içinde 24 olayın 13 tanesinde fark kapandı (isabet %54.17); 11 olayda hisse geride kalmaya devam etti (yanlış pozitif %45.83), medyan göreli getiri 0.88 puan (E23). 20 gün içinde 24 olayın 12 tanesinde fark kapandı (isabet %50.0); 12 olayda hisse geride kalmaya devam etti (yanlış pozitif %50.0), medyan göreli getiri -0.15 puan (E24). İşlem maliyeti dahil 20 gün elde tutmada ortalama net getiri %1.36, kazanma oranı %58.33, azami düşüş %-12.53, XU100'e fark 0.81 puan (E27). TTKOM için son açıklanan çeyrekte (2026/Q2, KAP 2026-08-05 21:03) FAVÖK marjı %39.26 (önceki çeyrek %42.09), Net Borç/FAVÖK 0.93 (önceki 0.88) (E11) (E10). Makro bağlam: aynı pencerede USD/TRY %4.71 değişti (E12), TCMB politika faizi dönem sonunda %37.0 (E14); makro veriler geride kalmayı tek başına açıklamıyor. Temel göstergelerde belirgin bir bozulma görülmediği için geride kalma geçici olabilir; ancak bu kesin değildir. Tarihsel isabet oranı ve temel görünüm POTENTIAL_CATCH_UP_CANDIDATE etiketi için yeterince güçlü değil; hisse izleme (WATCH) durumunda.",
+    "kullanilan_kanitlar": [
+      "E3",
+      "E4",
+      "E6",
+      "E21",
+      "E22",
+      "E23",
+      "E24",
+      "E27",
+      "E11",
+      "E10",
+      "E12",
+      "E14"
+    ],
+    "uyarilar": [
+      "Geçmiş test sonucu gelecek getiriyi garanti etmez.",
+      "Bu çıktı yatırım tavsiyesi değildir.",
+      "Emsal grubu küçük."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: WATCH\n\nAÇIKLAMA:\nTelekomunikasyon emsal grubunda (TCELL, TTKOM) 2026-06-17 - 2026-09-10 arasındaki son 60 işlem gününde sektor medyan getirisi %-10.37 (E3). Bu pencerede en geride kalan hisse TTKOM: getirisi %-11.37, sektor medyanına farkı -1.0 puan. Lider TCELL %-9.37 getiri sağladı (E4). Emsal grubu küçük olduğu için medyan karşılaştırması zayıftır (E6). Geçmiş testinde (2024-01-01 - 2026-09-10) TTKOM için 1.0 puan eşik değerin 24 geride kalmalığı bulundu (E21). 5 gün içinde 24 olayın 14 tanesinde fark kapandı (isabet %58.33); 10 olayda hisse geride kalmaya devam etti (yanlış pozitif %41.67), medyan göreli getiri 0.1 puan (E22). 10 gün içinde 24 olayın 13 tanesinde fark kapandı (isabet %54.17); 11 olayda hisse geride kalmaya devam etti (yanlış pozitif %45.83), medyan göreli getiri 0.88 puan (E23). 20 gün içinde 24 olayın 12 tanesinde fark kapandı (isabet %50.0); 12 olayda hisse geride kalmaya devam etti (yanlış pozitif %50.0), medyan göreli getiri -0.15 puan (E24). İşlem maliyeti dahil 20 gün elde tutmada ortalama net getiri %1.36, kazanma oranı %58.33, azami düşüş %-12.53, XU100'e fark 0.81 puan (E27). TTKOM için son açıklanan çeyrekte (2026/Q2, KAP 2026-08-05 21:03) FAVÖK marjı %39.26 (önceki çeyrek %42.09), Net Borç/FAVÖK 0.93 (önceki 0.88) (E11) (E10). Makro bağlam: aynı pencerede USD/TRY %4.71 değişti (E12), TCMB politika faizi dönem sonunda %37.0 (E14); makro veriler geride kalmayı tek başına açıklamıyor. Temel göstergelerde belirgin bir bozulma görülmediği için geride kalma geçici olabilir; ancak bu kesin değildir. Tarihsel isabet oranı ve temel görünüm POTENTIAL_CATCH_UP_CANDIDATE etiketi için yeterince güçlü değil; hisse izleme (WATCH) durumunda.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E3 [rank_sector_relative_strength]: Telekomunikasyon (TCELL, TTKOM) son 60 islem gunu (2026-06-17 - 2026-09-10): sektor medyan getirisi %-10.37.\n  E4 [rank_sector_relative_strength]: En geride kalan TTKOM: getiri %-11.37, sektor medyanina fark -1.0 puan. Lider TCELL: getiri %-9.37, fark 1.0 puan.\n  E6 [rank_sector_relative_strength]: Uyari: Emsal grubu kucuk (2 hisse); medyan karsilastirmasi zayif.\n  E10 [get_fundamental_metrics]: 2026/Q1 (KAP aciklama 2026-05-06 18:20): FAVOK marji %42.09, Net Borc/FAVOK 0.88, net kar marji %16.12, ROE %13.26.\n  E11 [get_fundamental_metrics]: 2026/Q2 (KAP aciklama 2026-08-05 21:03): FAVOK marji %39.26, Net Borc/FAVOK 0.93, net kar marji %8.66, ROE %12.1.\n  E12 [get_macro_context]: USD/TRY 2026-06-17 - 2026-09-10: 46.31 -> 48.49 (donem degisimi %4.71; son 20 gun %1.53).\n  E14 [get_macro_context]: TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\n  E21 [run_backtest]: Gecmis testi (2024-01-01 - 2026-09-10), emsaller TCELL, TTKOM: esik 1.0 puan ile 24 geride kalma olayi (odak hisse: TTKOM).\n  E22 [run_backtest]: 5 gun icinde: 24 olayin 14 tanesinde fark kapandi (isabet %58.33); yanlis pozitif 10 (%41.67); medyan goreli getiri 0.1 puan.\n  E23 [run_backtest]: 10 gun icinde: 24 olayin 13 tanesinde fark kapandi (isabet %54.17); yanlis pozitif 11 (%45.83); medyan goreli getiri 0.88 puan.\n  E24 [run_backtest]: 20 gun icinde: 24 olayin 12 tanesinde fark kapandi (isabet %50.0); yanlis pozitif 12 (%50.0); medyan goreli getiri -0.15 puan.\n  E27 [run_backtest]: Strateji performansi (maliyet dahil) - 20 gun elde tutma: 24 islem, ortalama net getiri %1.36, kazanma orani %58.33, bilesik net getiri %33.31, azami dusus %-12.53, Sharpe 0.84, XU100'e fark 0.81 puan.\n\nUYARILAR:\n  - Geçmiş test sonucu gelecek getiriyi garanti etmez.\n  - Bu çıktı yatırım tavsiyesi değildir.\n  - Emsal grubu küçük.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-29T22:38:56.394+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-29T22:38:56.394+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "get_fundamental_metrics",
+      "get_macro_context",
+      "rank_sector_relative_strength",
+      "run_backtest"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B07",
+        "baslik": "Sektor geride kalma (lag score) ve yakalama",
+        "skor": 26.936,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 11; src/econllm/araclar/sektor.py, backtest.py"
+        }
+      },
+      {
+        "id": "B17",
+        "baslik": "Makro baglam ve kur duyarliligi",
+        "skor": 13.517,
+        "kaynak": {
+          "tur": "veri kaynagi notu",
+          "ad": "TCMB, TUIK, Federal Reserve (FRED), Yahoo Finance; src/econllm/araclar/makro.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      }
+    ]
+  }
+}

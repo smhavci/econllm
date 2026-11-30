@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T051237_79bf73e6.json",
+  "kaynak_sha256": "25de78371f4b8b1b64fb488a0cb1cdff0066e03fd626bcf2859f0d3e36c4ce3e",
+  "zaman": "2026-11-30T17:01:56.593+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "The 'Monday decline, followed by Friday rise' pattern was tested for TUPRS (E2). In the in-sample period (2024-01-01 - 2024-12-31), the condition was met in 29 of 47 full weeks; in 17 of these, the target was achieved, and in 12, it was not (hit rate %58.62) (E3). The average target return after the condition was %0.22, median %0.07; for non-condition weeks (all weeks), the average return was %0.13, median %0.06. After transaction costs, the average return was %-0.08 (E4). The t-statistic is 0.45, p-value is 0.651; the test indicates that the pattern is not supported in this period (E5). In the out-of-sample period (2025-01-01 - 2025-12-31), the condition was met in 24 of 47 full weeks; in 12 of these, the target was achieved, and in 12, it was not (hit rate %50.0) (E6). The average target return after the condition was %0.04, median %0.04; for non-condition weeks (all weeks), the average return was %-0.02, median %0.1. After transaction costs, the average return was %-0.26 (E7). The t-statistic is 0.24, p-value is 0.812; the test indicates that the pattern is not supported in this period (E8). The pattern is unstable: the pattern is not supported in either period (E9). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant by chance alone (E10).",
+    "uyarilar": [
+      "Multiple testing risk: finding a single pattern does not constitute proof.",
+      "Past pattern may not continue into the future."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:01:56.593+03:00",
+      "sure_sn": 19.44,
+      "ham_cikti": "{\"explanation\": \"The 'Monday decline, followed by Friday rise' pattern was tested for TUPRS (E2). In the in-sample period (2024-01-01 - 2024-12-31), the condition was met in 29 of 47 full weeks; in 17 of these, the target was achieved, and in 12, it was not (hit rate %58.62) (E3). The average target return after the condition was %0.22, median %0.07; for non-condition weeks (all weeks), the average return was %0.13, median %0.06. After transaction costs, the average return was %-0.08 (E4). The t-statistic is 0.45, p-value is 0.651; the test indicates that the pattern is not supported in this period (E5). In the out-of-sample period (2025-01-01 - 2025-12-31), the condition was met in 24 of 47 full weeks; in 12 of these, the target was achieved, and in 12, it was not (hit rate %50.0) (E6). The average target return after the condition was %0.04, median %0.04; for non-condition weeks (all weeks), the average return was %-0.02, median %0.1. After transaction costs, the average return was %-0.26 (E7). The t-statistic is 0.24, p-value is 0.812; the test indicates that the pattern is not supported in this period (E8). The pattern is unstable: the pattern is not supported in either period (E9). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant by chance alone (E10).\", \"warnings\": [\"Multiple testing risk: finding a single pattern does not constitute proof.\", \"Past pattern may not continue into the future.\"]}",
+      "istem_token": 781,
+      "cikti_token": 458
+    }
+  ]
+}

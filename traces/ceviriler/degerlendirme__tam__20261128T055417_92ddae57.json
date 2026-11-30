@@ -1,0 +1,25 @@
+{
+  "kayit": "degerlendirme/tam/20261128T055417_92ddae57.json",
+  "kaynak_sha256": "3c662f1be3527fcfb984f18d2f60a15dc682bdf5666bd35acadee787deee2e95",
+  "zaman": "2026-11-30T16:49:08.125+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "This analysis cannot be performed safely: data quality control issued a HARD_BLOCK (E1, E2). Reason: ASELSAN: not present in the working universe (could be a wrong stock code). Therefore, no calculation tools were executed and no numerical results or evaluations are provided. The correctness of the stock code and date range should be verified and the analysis can be requested again.",
+    "uyarilar": [
+      "Data quality control issued a HARD_BLOCK; analysis is set to ANALYSIS_UNSAFE."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:49:08.125+03:00",
+      "sure_sn": 3.82,
+      "ham_cikti": "{\"explanation\": \"This analysis cannot be performed safely: data quality control issued a HARD_BLOCK (E1, E2). Reason: ASELSAN: not present in the working universe (could be a wrong stock code). Therefore, no calculation tools were executed and no numerical results or evaluations are provided. The correctness of the stock code and date range should be verified and the analysis can be requested again.\", \"warnings\": [\"Data quality control issued a HARD_BLOCK; analysis is set to ANALYSIS_UNSAFE.\"]}",
+      "istem_token": 392,
+      "cikti_token": 105
+    }
+  ]
+}

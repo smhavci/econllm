@@ -1,0 +1,25 @@
+{
+  "kayit": "senaryolar/senaryo_3.json",
+  "kaynak_sha256": "22bf434741f33f63a66cd477c560739e837bae61b932e150dcbfbdb75829f6cc",
+  "zaman": "2026-11-30T16:48:05.964+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "At ASELS, 18 times did the price touch the lower Bollinger Band between 2024-01-01 and 2026-09-10 (total number of days the condition was met: 36; consecutive days counted as one event) (E4). Of the 18 completed events, the price rose in 13 cases after 5 days and did not rise in 5 cases (success rate: 72.22%) (E5). Average returns after the event: 1 day: 1.6%, 3 days: 3.59%, 5 days: 3.75%, 10 days: 4.08% (E5). In 2 events, the RSI reached its bottom and volume increased together; in these cases, 5-day success was 1/2, average return was 2.8% (E6). In 6 events, the Supertrend was in a downtrend and the price was below the Ichimoku cloud; in these cases, 5-day success was 6/6, average return was 7.55% (E7). When comparing these two combined conditions, the 5-day average return is higher in the second group; however, the number of events in both groups is small, so the difference is not statistically significant. As of 2026-09-10, the RSI was 56.92, the Supertrend was in an upward trend, and the price was above the Ichimoku cloud (E2). Historical event statistics are not sufficient to guarantee future returns; the situation is marked as worthy of monitoring.",
+    "uyarilar": [
+      "Historical event statistics do not guarantee future returns."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:48:05.964+03:00",
+      "sure_sn": 12.85,
+      "ham_cikti": "{\"explanation\": \"At ASELS, 18 times did the price touch the lower Bollinger Band between 2024-01-01 and 2026-09-10 (total number of days the condition was met: 36; consecutive days counted as one event) (E4). Of the 18 completed events, the price rose in 13 cases after 5 days and did not rise in 5 cases (success rate: 72.22%) (E5). Average returns after the event: 1 day: 1.6%, 3 days: 3.59%, 5 days: 3.75%, 10 days: 4.08% (E5). In 2 events, the RSI reached its bottom and volume increased together; in these cases, 5-day success was 1/2, average return was 2.8% (E6). In 6 events, the Supertrend was in a downtrend and the price was below the Ichimoku cloud; in these cases, 5-day success was 6/6, average return was 7.55% (E7). When comparing these two combined conditions, the 5-day average return is higher in the second group; however, the number of events in both groups is small, so the difference is not statistically significant. As of 2026-09-10, the RSI was 56.92, the Supertrend was in an upward trend, and the price was above the Ichimoku cloud (E2). Historical event statistics are not sufficient to guarantee future returns; the situation is marked as worthy of monitoring.\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\"]}",
+      "istem_token": 668,
+      "cikti_token": 384
+    }
+  ]
+}

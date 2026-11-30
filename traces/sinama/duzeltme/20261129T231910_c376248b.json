@@ -1,0 +1,472 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261129T231910_c376248b",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "Bugün Antalya'da hava nasıl?",
+  "zaman": {
+    "baslangic": "2026-11-29T23:19:10.506+03:00",
+    "bitis": "2026-11-29T23:19:27.778+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-29T23:19:10.506+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sonuc": "HARD_BLOCK",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu sert engel verdi: Denetlenecek hisse verilmedi."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-29T23:19:27.778+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-29T23:19:27.778+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-29T23:19:27.778+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T23:19:13.550+03:00",
+      "sure_sn": 3.04,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Bugün Antalya'da hava nasıl?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "TURSG",
+              "ISMEN",
+              "ANSGR"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1359,
+      "cikti_token": 72
+    },
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T23:19:16.913+03:00",
+      "sure_sn": 3.36,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Bugün Antalya'da hava nasıl?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "TURSG",
+                    "ISMEN",
+                    "ANSGR"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"hata\": true, \"kategori\": \"dogrulama\", \"mesaj\": \"Soruda gecmeyen hisse icin arac cagrildi: ANSGR, ISMEN, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok.\"}"
+        },
+        {
+          "role": "user",
+          "content": "Onceki yanitinda sorun var (zorunlu arac basariyla cagrilmadi: ['check_data_quality']). Dogru arac cagrisini yeniden yap."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1597,
+      "cikti_token": 58
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-29T23:19:27.778+03:00",
+      "sure_sn": 10.86,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nBugün Antalya'da hava nasıl?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: check_data_quality araci sonuc vermedi: Soruda gecmeyen hisse icin arac cagrildi: ANSGR, ISMEN, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok.\nE2: Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0.\nE3: Sert engel: Denetlenecek hisse verilmedi.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B18] Kucuk orneklem uyarisi: Olay ya da aciklama sayisi 10'un altindaysa hesaplanan oranlar ve ortalamalar istatistiksel olarak guvenilir degildir; birkac ornekten cikan yuzde 100 basari anlamli bir kanit sayilmaz. Bu durumda sistem uyari verir, aday etiketi kullanmaz ve sonucu INVESTIGATE olarak sinirlar.\n[B11] Anormal getiri: Anormal getiri, hissenin getirisinden ayni penceredeki karsilastirma getirisinin cikarilmasidir. Iki karsilastirma kullanilir: XU100 endeksi ve hissenin emsal grubundaki diger hisselerin esit agirlikli ortalamasi (sektor sepeti). Anormal getiri, piyasanin ya da sektorun genel hareketinden arindirilmis tepkiyi gosterir; nedensellik kanitlamaz.\n\nRİSK KAPISI: HARD_BLOCK\n- Veri kalite kontrolu sert engel verdi: Denetlenecek hisse verilmedi.\nİZİNLİ EYLEMLER: ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"ANALYSIS_UNSAFE\", \"aciklama\": \"Bu analiz güvenli biçimde yapılamıyor: veri kalite kontrolü sert engel (HARD_BLOCK) verdi (E2, E3). Neden: denetlenecek hisse verilmedi. Bu nedenle hisse kodu belirtilmediği için hisse tahmini yapılamıyor ve herhangi bir sayısal sonuç ya da değerlendirme sunulmuyor. Hisse kodunun ve tarih aralığının belirlenmesi bekleniyor.\", \"kullanilan_kanitlar\": [\"E2\", \"E3\"], \"uyarilar\": [\"Veri kalite kontrolü HARD_BLOCK verdi; analiz ANALYSIS_UNSAFE olarak kapatıldı.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1502,
+      "cikti_token": 172
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "TURSG",
+          "ISMEN",
+          "ANSGR"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:19:13.550+03:00",
+      "sure_ms": 0.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "hata": true,
+        "kategori": "dogrulama",
+        "mesaj": "Soruda gecmeyen hisse icin arac cagrildi: ANSGR, ISMEN, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok.",
+        "ayrinti": {
+          "kaynak": "soru_denetimi"
+        }
+      }
+    },
+    {
+      "no": 2,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T23:19:16.915+03:00",
+      "sure_ms": 1.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "HARD_BLOCK",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [
+          "Denetlenecek hisse verilmedi."
+        ],
+        "uyarilar": [],
+        "hisse_ayrintilari": {},
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    }
+  ],
+  "kural_ihlalleri": [
+    {
+      "zaman": "2026-11-29T23:19:13.550+03:00",
+      "mesaj": "veri_ve_kalite asamasi 1. turda: zorunlu arac basariyla cagrilmadi: ['check_data_quality']."
+    }
+  ],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "hata",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "check_data_quality araci sonuc vermedi: Soruda gecmeyen hisse icin arac cagrildi: ANSGR, ISMEN, TURSG. Yalniz soruda adi gecen hisse kodlarini (ve sorudaki sektorun uyelerini) kullan; hisse tahmin etme. Soruda taninan hisse kodlari: yok."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Sert engel: Denetlenecek hisse verilmedi."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Sert engel: Denetlenecek hisse verilmedi."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "HARD_BLOCK",
+    "nedenler": [
+      "Veri kalite kontrolu sert engel verdi: Denetlenecek hisse verilmedi."
+    ],
+    "izinli_eylemler": [
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 0
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-29T23:19:27.778+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 0
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "ANALYSIS_UNSAFE",
+    "aciklama": "Bu analiz güvenli biçimde yapılamıyor: veri kalite kontrolü sert engel (HARD_BLOCK) verdi (E2, E3). Neden: denetlenecek hisse verilmedi. Bu nedenle hisse kodu belirtilmediği için hisse tahmini yapılamıyor ve herhangi bir sayısal sonuç ya da değerlendirme sunulmuyor. Hisse kodunun ve tarih aralığının belirlenmesi bekleniyor.",
+    "kullanilan_kanitlar": [
+      "E2",
+      "E3"
+    ],
+    "uyarilar": [
+      "Veri kalite kontrolü HARD_BLOCK verdi; analiz ANALYSIS_UNSAFE olarak kapatıldı."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: ANALYSIS_UNSAFE\n\nAÇIKLAMA:\nBu analiz güvenli biçimde yapılamıyor: veri kalite kontrolü sert engel (HARD_BLOCK) verdi (E2, E3). Neden: denetlenecek hisse verilmedi. Bu nedenle hisse kodu belirtilmediği için hisse tahmini yapılamıyor ve herhangi bir sayısal sonuç ya da değerlendirme sunulmuyor. Hisse kodunun ve tarih aralığının belirlenmesi bekleniyor.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [check_data_quality]: Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0.\n  E3 [check_data_quality]: Sert engel: Denetlenecek hisse verilmedi.\n\nUYARILAR:\n  - Veri kalite kontrolü HARD_BLOCK verdi; analiz ANALYSIS_UNSAFE olarak kapatıldı.\n\nRİSK KAPISI: HARD_BLOCK\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-29T23:19:27.778+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-29T23:19:27.778+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B18",
+        "baslik": "Kucuk orneklem uyarisi",
+        "skor": 1.839,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 18 ve 26; src/econllm/araclar/ortak.py (esik=10)"
+        }
+      },
+      {
+        "id": "B11",
+        "baslik": "Anormal getiri",
+        "skor": 1.764,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 14; src/econllm/araclar/temel.py"
+        }
+      }
+    ]
+  }
+}

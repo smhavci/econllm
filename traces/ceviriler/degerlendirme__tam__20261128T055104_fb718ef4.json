@@ -1,0 +1,47 @@
+{
+  "kayit": "degerlendirme/tam/20261128T055104_fb718ef4.json",
+  "kaynak_sha256": "7b8b20680533d830a9805a90d44f037922df49ea094e69793cfe01dd1fd6b54c",
+  "zaman": "2026-11-30T16:50:18.473+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. ASELS closed at 397.98 on 2026-09-10, RSI 56.92 (having risen from a trough), Supertrend is in an uptrend, price is above Ichimoku cloud, close is above KAMA, and KAMA is rising at 0.08% per 5 days (E2). Bollinger Bands (E3): lower 376.37, middle 393.43, upper 410.5; the price touched the lower band 36 times during the period, and the upper band 136 times. Of the 18 completed events, 13 saw the price rise the next day, 5 did not (success rate 72.22%), average return 1.6% (E5). In two events where RSI rose from a trough and volume was high, 1-day success occurred 1/2, average return 2.08% (E6). In six events where Supertrend was in a downtrend and price was below Ichimoku cloud, 1-day success occurred 6/6, average return 3.73% (E7). A valid comparison cannot be made because no events occurred under combined conditions. The USD/TRY changed by 67.09% from 2024-01-01 to 2026-09-10 (E17), TCMB policy rate was 42.5% at the beginning of the period and 37.0% at the end (E19); the latest annual TÜFE was 31.51% (E20). In 122 weeks when the currency rose, ASELS rose in 74 cases and fell in 48 cases (rise rate 60.66%, average weekly return 1.63%) (E23). There is no strong relationship between currency movement and ASELS returns: weekly correlation -0.13, daily correlation 0.01 (E22). Some results are not statistically reliable due to the small number of events (E12, E13, E14, E15). Evaluation for this period cannot be performed because Ichimoku cloud was not calculated in two events (E16). Therefore, the claim in the question is not verified, and this is not a formal evaluation.",
+    "uyarilar": [
+      "Historical relationship does not imply causality.",
+      "Small sample: results are not statistically reliable.",
+      "Small number of events means some results are not statistically reliable."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "1",
+          "2",
+          "2",
+          "6"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 1, 2, 2, 6"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:49:57.896+03:00",
+      "sure_sn": 23.06,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. ASELS closed at 397.98 on 2026-09-10, RSI 56.92 (having risen from a trough), Supertrend is in an uptrend, price is above Ichimoku cloud, close is above KAMA, and KAMA is rising at 0.08% per 5 days (E2). Bollinger Bands (E3): lower 376.37, middle 393.43, upper 410.5; the price touched the lower band 36 times during the period, and the upper band 136 times. Of the 18 completed events, 13 saw the price rise the next day, 5 did not (success rate 72.22%), average return 1.6% (E5). In two events where RSI rose from a trough and volume was high, 1-day success occurred 1/2 times, average return 2.08% (E6). In six events where Supertrend was in a downtrend and price was below Ichimoku cloud, 1-day success occurred 6/6 times, average return 3.73% (E7). A valid comparison cannot be made because no events occurred under combined conditions. The USD/TRY changed by 67.09% from 2024-01-01 to 2026-09-10 (E17), TCMB policy rate was 42.5% at the beginning of the period and 37.0% at the end (E19); the latest annual TÜFE was 31.51% (E20). In 122 weeks when the currency rose, ASELS rose in 74 cases and fell in 48 cases (rise rate 60.66%, average weekly return 1.63%) (E23). There is no strong relationship between currency movement and ASELS returns: weekly correlation -0.13, daily correlation 0.01 (E22). Some results are not statistically reliable due to the small number of events (E12, E13, E14, E15). Evaluation for this period cannot be performed because Ichimoku cloud was not calculated in two events (E16). Therefore, the claim in the question is not verified, and this is not a formal evaluation.\", \"warnings\": [\"Historical relationship does not imply causality.\", \"Small sample: results are not statistically reliable.\", \"Small number of events means some results are not statistically reliable.\"]}",
+      "istem_token": 972,
+      "cikti_token": 597
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:50:18.473+03:00",
+      "sure_sn": 20.57,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. ASELS closed at 397.98 on 2026-09-10, RSI 56.92 (having risen from a trough), Supertrend is in an uptrend, price is above Ichimoku cloud, close is above KAMA, and KAMA is rising at 0.08% per 5 days (E2). Bollinger Bands (E3): lower 376.37, middle 393.43, upper 410.5; the price touched the lower band 36 times during the period, and the upper band 136 times. Of the 18 completed events, 13 saw the price rise the next day, 5 did not (success rate 72.22%), average return 1.6% (E5). In two events where RSI rose from a trough and volume was high, 1-day success occurred 1/2, average return 2.08% (E6). In six events where Supertrend was in a downtrend and price was below Ichimoku cloud, 1-day success occurred 6/6, average return 3.73% (E7). A valid comparison cannot be made because no events occurred under combined conditions. The USD/TRY changed by 67.09% from 2024-01-01 to 2026-09-10 (E17), TCMB policy rate was 42.5% at the beginning of the period and 37.0% at the end (E19); the latest annual TÜFE was 31.51% (E20). In 122 weeks when the currency rose, ASELS rose in 74 cases and fell in 48 cases (rise rate 60.66%, average weekly return 1.63%) (E23). There is no strong relationship between currency movement and ASELS returns: weekly correlation -0.13, daily correlation 0.01 (E22). Some results are not statistically reliable due to the small number of events (E12, E13, E14, E15). Evaluation for this period cannot be performed because Ichimoku cloud was not calculated in two events (E16). Therefore, the claim in the question is not verified, and this is not a formal evaluation.\", \"warnings\": [\"Historical relationship does not imply causality.\", \"Small sample: results are not statistically reliable.\", \"Small number of events means some results are not statistically reliable.\"]}",
+      "istem_token": 1622,
+      "cikti_token": 595
+    }
+  ]
+}

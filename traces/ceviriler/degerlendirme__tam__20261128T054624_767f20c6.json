@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T054624_767f20c6.json",
+  "kaynak_sha256": "dad3743823122a22a2f9ac41c1aa5f17cdd661b085422bc8ffbe17f5baeb2951",
+  "zaman": "2026-11-30T16:52:16.021+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E2). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recent annual TÜFE is %31.51 (E5). In the historical record, GARAN rose in 61 of the 122 weeks when the exchange rate increased, and fell in 61 weeks (rise rate %50.0, average weekly return %0.35) (E8). The weekly correlation between the exchange rate and GARAN is -0.32, the daily correlation is -0.12 (E7). In the 35 weeks when the exchange rate rose the most, GARAN rose in %54.29 of them, with an average weekly return of %0.28 (E10). The relationship between inflation and GARAN returns was not tested in this analysis; therefore, the claim in the question cannot be verified and no evidence exists. Training purpose analysis: INVESTIGATE. A past relationship does not guarantee future returns.",
+    "uyarilar": [
+      "This output is not investment advice; target prices are not provided.",
+      "Correlation does not imply causation."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:52:16.021+03:00",
+      "sure_sn": 14.44,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E2). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recent annual TÜFE is %31.51 (E5). In the historical record, GARAN rose in 61 of the 122 weeks when the exchange rate increased, and fell in 61 weeks (rise rate %50.0, average weekly return %0.35) (E8). The weekly correlation between the exchange rate and GARAN is -0.32, the daily correlation is -0.12 (E7). In the 35 weeks when the exchange rate rose the most, GARAN rose in %54.29 of them, with an average weekly return of %0.28 (E10). The relationship between inflation and GARAN returns was not tested in this analysis; therefore, the claim in the question cannot be verified and no evidence exists. Training purpose analysis: INVESTIGATE. A past relationship does not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target prices are not provided.\", \"Correlation does not imply causation.\"]}",
+      "istem_token": 662,
+      "cikti_token": 349
+    }
+  ]
+}

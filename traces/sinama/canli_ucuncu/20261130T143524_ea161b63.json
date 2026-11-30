@@ -1,0 +1,1100 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261130T143524_ea161b63",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "SASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?",
+  "zaman": {
+    "baslangic": "2026-11-30T14:35:24.225+03:00",
+    "bitis": "2026-11-30T14:36:00.769+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-30T14:35:24.226+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-30T14:35:29.414+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-30T14:35:29.414+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-30T14:35:29.414+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-30T14:35:37.906+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "9 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-30T14:35:42.878+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-30T14:35:42.878+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-30T14:35:42.878+03:00",
+      "sonuc": "INVESTIGATE",
+      "izinli_araclar": [],
+      "not": "Arac hatasi: get_news_events - Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.; analiz asamasi 1. turda: hicbir analiz araci basariyla cagrilmadi.; Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-30T14:36:00.768+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-30T14:36:00.769+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-30T14:36:00.769+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-30T14:35:29.325+03:00",
+      "sure_sn": 5.09,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "SASA"
+            ],
+            "start": "2026-06-01",
+            "end": "2026-08-31",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1390,
+      "cikti_token": 61
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T14:35:33.446+03:00",
+      "sure_sn": 4.03,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "SASA"
+                  ],
+                  "start": "2026-06-01",
+                  "end": "2026-08-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"SASA: 46 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "get_news_events",
+          "parametreler": {
+            "ticker": "SASA",
+            "topic": "bilanco",
+            "start": "2026-06-01",
+            "end": "2026-08-31"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3897,
+      "cikti_token": 59
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T14:35:36.015+03:00",
+      "sure_sn": 2.57,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "SASA"
+                  ],
+                  "start": "2026-06-01",
+                  "end": "2026-08-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"SASA: 46 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_news_events",
+                "arguments": {
+                  "ticker": "SASA",
+                  "topic": "bilanco",
+                  "start": "2026-06-01",
+                  "end": "2026-08-31"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_news_events",
+          "content": "{\"arac\": \"get_news_events\", \"hata\": true, \"kategori\": \"dogrulama\", \"mesaj\": \"Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.\"}"
+        },
+        {
+          "role": "user",
+          "content": "Onceki yanitinda sorun var (hicbir analiz araci basariyla cagrilmadi). Dogru arac cagrisini yeniden yap."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "get_news_events",
+          "parametreler": {
+            "ticker": "SASA",
+            "start": "2026-06-01",
+            "end": "2026-08-31"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4106,
+      "cikti_token": 52
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T14:35:37.905+03:00",
+      "sure_sn": 1.86,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "SASA"
+                  ],
+                  "start": "2026-06-01",
+                  "end": "2026-08-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"SASA: 46 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_news_events",
+                "arguments": {
+                  "ticker": "SASA",
+                  "topic": "bilanco",
+                  "start": "2026-06-01",
+                  "end": "2026-08-31"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_news_events",
+          "content": "{\"arac\": \"get_news_events\", \"hata\": true, \"kategori\": \"dogrulama\", \"mesaj\": \"Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.\"}"
+        },
+        {
+          "role": "user",
+          "content": "Onceki yanitinda sorun var (hicbir analiz araci basariyla cagrilmadi). Dogru arac cagrisini yeniden yap."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_news_events",
+                "arguments": {
+                  "ticker": "SASA",
+                  "start": "2026-06-01",
+                  "end": "2026-08-31"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_news_events",
+          "content": "{\"arac\": \"get_news_events\", \"bulgular\": [\"Haber/bildirim olaylari (2026-06-01 - 2026-08-31): 29 olay bulundu.\", \"2026-08-12 18:44 [KAP] Pay Alım Satım Bildirimi\", \"2026-08-17 18:21 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim\", \"2026-08-20 18:31 [KAP] Kredi Derecelendirmesi\", \"2026-08-21 18:11 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim\", \"2026-08-27 19:14 [KAP] Özel Durum Açıklaması (Genel)\"], \"uyarilar\": [\"Toplam 29 olaydan en yeni 15 tanesi gosterildi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4515,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-30T14:35:42.878+03:00",
+      "sure_sn": 4.97,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "SASA"
+                  ],
+                  "start": "2026-06-01",
+                  "end": "2026-08-31",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"SASA: 46 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_news_events",
+                "arguments": {
+                  "ticker": "SASA",
+                  "topic": "bilanco",
+                  "start": "2026-06-01",
+                  "end": "2026-08-31"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_news_events",
+          "content": "{\"arac\": \"get_news_events\", \"hata\": true, \"kategori\": \"dogrulama\", \"mesaj\": \"Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.\"}"
+        },
+        {
+          "role": "user",
+          "content": "Onceki yanitinda sorun var (hicbir analiz araci basariyla cagrilmadi). Dogru arac cagrisini yeniden yap."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_news_events",
+                "arguments": {
+                  "ticker": "SASA",
+                  "start": "2026-06-01",
+                  "end": "2026-08-31"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_news_events",
+          "content": "{\"arac\": \"get_news_events\", \"bulgular\": [\"Haber/bildirim olaylari (2026-06-01 - 2026-08-31): 29 olay bulundu.\", \"2026-08-12 18:44 [KAP] Pay Alım Satım Bildirimi\", \"2026-08-17 18:21 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim\", \"2026-08-20 18:31 [KAP] Kredi Derecelendirmesi\", \"2026-08-21 18:11 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim\", \"2026-08-27 19:14 [KAP] Özel Durum Açıklaması (Genel)\"], \"uyarilar\": [\"Toplam 29 olaydan en yeni 15 tanesi gosterildi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2536,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-30T14:36:00.760+03:00",
+      "sure_sn": 17.88,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nSASA hakkında 01.06.2026 – 31.08.2026 arasında hangi KAP bildirimleri ya da haberler yayımlandı?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: SASA: 46 gunde hacim sifir.\nE3: Haber/bildirim olaylari (2026-06-01 - 2026-08-31): 29 olay bulundu.\nE4: 2026-08-12 18:44 [KAP] Pay Alım Satım Bildirimi\nE5: 2026-08-17 18:21 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim\nE6: 2026-08-20 18:31 [KAP] Kredi Derecelendirmesi\nE7: 2026-08-21 18:11 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim\nE8: 2026-08-27 19:14 [KAP] Özel Durum Açıklaması (Genel)\nE9: Uyari: Toplam 29 olaydan en yeni 15 tanesi gosterildi.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B15] Veri kesim tarihi ve ileriye bakma yasagi: Veri donemi 01.01.2024 - 10.09.2026'dir ve analiz tarihi 10.09.2026'dir. Bu tarihten sonra yayimlanan hicbir fiyat, bilanco, makro veri ya da haber kullanilmaz. Veri seti bu tarihte dondurulmustur; araclar daha ileri bir tarih istendiginde hata verir. Soru daha erken bir analiz tarihi verirse ileri getiriler o tarihe kadar olculur.\n[B06] Olay calismasi ve ileri getiri: Teknik olay, zaman damgali bir arastirma olayidir: olay gunu kapanisindan N islem gunu sonraki kapanisa getiri olculur. Analiz tarihinde N gunu dolmamis olaylarin ileri getirisi bilinmez; bu olaylar istatistige katilmaz ve ayrica bildirilir. Aksi halde sonuc, henuz gerceklesmemis ya da analiz tarihinden sonraki fiyatlara dayanmis olur.\n\nRİSK KAPISI: INVESTIGATE\n- Arac hatasi: get_news_events - Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.\n- analiz asamasi 1. turda: hicbir analiz araci basariyla cagrilmadi.\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"INVESTIGATE\", \"aciklama\": \"SASA hakkında 2026-06-01 - 2026-08-31 aralığında 29 olay bulundu (E3). Bu olayların en yeni 15 tanesi gösterildi (E9). Olay tarihiyle kapanış zaman damgası arasındaki ilişki teknik analiz için kullanılır; ancak bu dönemde hiçbir olayın 2026-08-31 tarihindeki kapanışına kadar olan getirisi bilinmediği için istatistik dışı bırakıldı (B06). Veri kalite kontrolü PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayısı 0, uyarı sayısı 1 (E1). Uyarı: SASA: 46 günde hacim sıfır (E2). Bu nedenle analiz INVESTIGATE olarak belirlendi; daha fazla bilgi ya da açıklama için araçlar yeniden çalıştırılabilir.\", \"kullanilan_kanitlar\": [\"E1\", \"E2\", \"E3\", \"E9\"], \"uyarilar\": [\"Olayların bazıları analiz tarihinden sonradır; getirisi bilinmez.\", \"Veri kalite kontrolü uyari verdi.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1867,
+      "cikti_token": 315
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "SASA"
+        ],
+        "start": "2026-06-01",
+        "end": "2026-08-31",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2026-06-01",
+        "end": "2026-08-31"
+      },
+      "zaman": "2026-11-30T14:35:29.414+03:00",
+      "sure_ms": 89.1,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2026-06-01",
+          "bitis": "2026-08-31"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "SASA: 46 gunde hacim sifir."
+        ],
+        "hisse_ayrintilari": {
+          "SASA": {
+            "islem_gunu": 65,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-08-31"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "arac": "get_news_events",
+      "parametreler": {
+        "ticker": "SASA",
+        "topic": "bilanco",
+        "start": "2026-06-01",
+        "end": "2026-08-31"
+      },
+      "tarih_araligi": {
+        "start": "2026-06-01",
+        "end": "2026-08-31"
+      },
+      "zaman": "2026-11-30T14:35:33.446+03:00",
+      "sure_ms": 0.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_news_events",
+        "hata": true,
+        "kategori": "dogrulama",
+        "mesaj": "Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.",
+        "ayrinti": {
+          "kaynak": "soru_denetimi"
+        }
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "arac": "get_news_events",
+      "parametreler": {
+        "ticker": "SASA",
+        "start": "2026-06-01",
+        "end": "2026-08-31"
+      },
+      "tarih_araligi": {
+        "start": "2026-06-01",
+        "end": "2026-08-31"
+      },
+      "zaman": "2026-11-30T14:35:36.041+03:00",
+      "sure_ms": 25.4,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_news_events",
+        "hisse": "SASA",
+        "konu": null,
+        "donem": {
+          "baslangic": "2026-06-01",
+          "bitis": "2026-08-31"
+        },
+        "olay_sayisi": 29,
+        "olaylar": [
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-02 09:50",
+            "baslik": "Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim",
+            "ozet": "Şarta Bağlı Sermaye Artırımı SPK Onayı",
+            "etiketler": [
+              "sermaye"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1622784"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-03 13:35",
+            "baslik": "Özel Durum Açıklaması (Genel)",
+            "ozet": "Şarta Bağlı Sermaye Artırımına İlişkin İhraç Belgesi",
+            "etiketler": [
+              "sermaye",
+              "borclanma"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1623633"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-08 15:34",
+            "baslik": "Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim",
+            "ozet": "Esas Sözleşme Değişikliği SPK Başvurusu",
+            "etiketler": [
+              "sermaye",
+              "sozlesme",
+              "kurumsal"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1628718"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-08 15:35",
+            "baslik": "Esas Sözleşme Tadili",
+            "ozet": "Esas Sözleşme Değişikliği SPK Başvurusu",
+            "etiketler": [
+              "sozlesme",
+              "kurumsal"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1628720"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-09 10:55",
+            "baslik": "Özel Durum Açıklaması (Genel)",
+            "ozet": "PDT Kapsamında Ödünç Verilen Payların Geri Alınması Hakkında",
+            "etiketler": [
+              "diger"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1630446"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-29 18:16",
+            "baslik": "Kredi Derecelendirmesi",
+            "ozet": "KREDİ DERECELENDİRME BİLDİRİMİ",
+            "etiketler": [
+              "borclanma",
+              "derecelendirme"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1638804"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-07-29 18:31",
+            "baslik": "Kredi Derecelendirmesi",
+            "ozet": "Kredi Derecelendirme Notu",
+            "etiketler": [
+              "borclanma",
+              "derecelendirme"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1638923"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-03 14:50",
+            "baslik": "Özel Durum Açıklaması (Genel)",
+            "ozet": "Şirketin Satış Performansına İlişkin Bilgilendirme",
+            "etiketler": [
+              "diger"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1642044"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-05 21:53",
+            "baslik": "Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim",
+            "ozet": "Şarta bağlı sermaye artırımı tescili",
+            "etiketler": [
+              "sermaye"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1643990"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-10 19:06",
+            "baslik": "Özel Durum Açıklaması (Genel)",
+            "ozet": "Yatırımcı Sunumu Güncellemesi Hakkında",
+            "etiketler": [
+              "yatirim"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1647164"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-12 18:44",
+            "baslik": "Pay Alım Satım Bildirimi",
+            "ozet": "Erdemoğlu Holding A.Ş. Pay Alım İşlemleri",
+            "etiketler": [
+              "diger"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1648817"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-17 18:21",
+            "baslik": "Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim",
+            "ozet": "Nakdi ve Tahsisli Sermaye Artırımı Yönetim Kurulu Kararı",
+            "etiketler": [
+              "sermaye",
+              "kurumsal"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1651300"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-20 18:31",
+            "baslik": "Kredi Derecelendirmesi",
+            "ozet": "Kredi Derecelendirme Notu",
+            "etiketler": [
+              "borclanma",
+              "derecelendirme"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1653659"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-21 18:11",
+            "baslik": "Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim",
+            "ozet": "Nakdi ve Tahsisli Sermaye Artırımı SPK Başvurusu",
+            "etiketler": [
+              "sermaye"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1654175"
+          },
+          {
+            "hisse": "SASA",
+            "yayin_zamani": "2026-08-27 19:14",
+            "baslik": "Özel Durum Açıklaması (Genel)",
+            "ozet": "Süresi İçinde Kaydileştirilmeyen Paylara İlişkin Yatırımcı Tazmin Merkezi Başvuruları hk",
+            "etiketler": [
+              "yatirim"
+            ],
+            "kaynak": "KAP",
+            "url": "https://www.kap.org.tr/tr/Bildirim/1655501"
+          }
+        ],
+        "not": "Basliklar kaynagin kendi ifadesidir; dogrulanmis sayisal veri degildir.",
+        "uyarilar": [
+          "Toplam 29 olaydan en yeni 15 tanesi gosterildi."
+        ]
+      }
+    }
+  ],
+  "kural_ihlalleri": [
+    {
+      "zaman": "2026-11-30T14:35:33.446+03:00",
+      "mesaj": "analiz asamasi 1. turda: hicbir analiz araci basariyla cagrilmadi."
+    }
+  ],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: SASA: 46 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "Haber/bildirim olaylari (2026-06-01 - 2026-08-31): 29 olay bulundu."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "2026-08-12 18:44 [KAP] Pay Alım Satım Bildirimi"
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "2026-08-17 18:21 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim"
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "2026-08-20 18:31 [KAP] Kredi Derecelendirmesi"
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "2026-08-21 18:11 [KAP] Sermaye Artırımı - Azaltımı İşlemlerine İlişkin Bildirim"
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "2026-08-27 19:14 [KAP] Özel Durum Açıklaması (Genel)"
+      },
+      {
+        "id": "E9",
+        "tur": "uyari",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: Toplam 29 olaydan en yeni 15 tanesi gosterildi."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: SASA: 46 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "Haber/bildirim olaylari (2026-06-01 - 2026-08-31): 29 olay bulundu."
+      },
+      {
+        "id": "E9",
+        "tur": "uyari",
+        "arac": "get_news_events",
+        "cagri_no": 3,
+        "ifade": "Uyari: Toplam 29 olaydan en yeni 15 tanesi gosterildi."
+      }
+    ],
+    "soruya_bagli_ekler": [],
+    "duzeltilen_retler_gizli": true
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "INVESTIGATE",
+    "nedenler": [
+      "Arac hatasi: get_news_events - Cagridaki konu filtresi soruyla uyusmuyor: soruda 'bilanco' konusu gecmiyor. Soru genel olarak bildirim/haber istiyor; 'topic' parametresini verme, boylece donemdeki butun olaylar listelenir.",
+      "analiz asamasi 1. turda: hicbir analiz araci basariyla cagrilmadi.",
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 2
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-30T14:36:00.768+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 5
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "SASA hakkında 2026-06-01 - 2026-08-31 aralığında 29 olay bulundu (E3). Bu olayların en yeni 15 tanesi gösterildi (E9). Olay tarihiyle kapanış zaman damgası arasındaki ilişki teknik analiz için kullanılır; ancak bu dönemde hiçbir olayın 2026-08-31 tarihindeki kapanışına kadar olan getirisi bilinmediği için istatistik dışı bırakıldı (B06). Veri kalite kontrolü PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayısı 0, uyarı sayısı 1 (E1). Uyarı: SASA: 46 günde hacim sıfır (E2). Bu nedenle analiz INVESTIGATE olarak belirlendi; daha fazla bilgi ya da açıklama için araçlar yeniden çalıştırılabilir.",
+    "kullanilan_kanitlar": [
+      "E1",
+      "E2",
+      "E3",
+      "E9"
+    ],
+    "uyarilar": [
+      "Olayların bazıları analiz tarihinden sonradır; getirisi bilinmez.",
+      "Veri kalite kontrolü uyari verdi."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nSASA hakkında 2026-06-01 - 2026-08-31 aralığında 29 olay bulundu (E3). Bu olayların en yeni 15 tanesi gösterildi (E9). Olay tarihiyle kapanış zaman damgası arasındaki ilişki teknik analiz için kullanılır; ancak bu dönemde hiçbir olayın 2026-08-31 tarihindeki kapanışına kadar olan getirisi bilinmediği için istatistik dışı bırakıldı (B06). Veri kalite kontrolü PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayısı 0, uyarı sayısı 1 (E1). Uyarı: SASA: 46 günde hacim sıfır (E2). Bu nedenle analiz INVESTIGATE olarak belirlendi; daha fazla bilgi ya da açıklama için araçlar yeniden çalıştırılabilir.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E1 [check_data_quality]: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2026-06-01 - 2026-08-31); sert engel sayisi 0, uyari sayisi 1.\n  E2 [check_data_quality]: Uyari: SASA: 46 gunde hacim sifir.\n  E3 [get_news_events]: Haber/bildirim olaylari (2026-06-01 - 2026-08-31): 29 olay bulundu.\n  E9 [get_news_events]: Uyari: Toplam 29 olaydan en yeni 15 tanesi gosterildi.\n\nUYARILAR:\n  - Olayların bazıları analiz tarihinden sonradır; getirisi bilinmez.\n  - Veri kalite kontrolü uyari verdi.\n\nRİSK KAPISI: INVESTIGATE\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-30T14:36:00.769+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-30T14:36:00.769+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "get_news_events"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B15",
+        "baslik": "Veri kesim tarihi ve ileriye bakma yasagi",
+        "skor": 12.001,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "Ornek senaryo sorulari duyurusu; src/econllm/veri/depo.py"
+        }
+      },
+      {
+        "id": "B06",
+        "baslik": "Olay calismasi ve ileri getiri",
+        "skor": 6.936,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 8 ve 13; src/econllm/araclar/teknik.py"
+        }
+      }
+    ]
+  },
+  "yargi_denetimi": {
+    "cikarilan_cumleler": []
+  }
+}

@@ -1,0 +1,743 @@
+{
+  "veri_baslangic": "2024-01-01",
+  "kesim_tarihi": "2026-09-10",
+  "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00",
+  "dosyalar": [
+    {
+      "dosya": "fiyat/XU100.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 671,
+      "sha256": "a47ef6e90bd43e0f37fcc96b7626ea24746c31e213305511c4cf3ae888027993",
+      "indirme_zamani_utc": "2026-11-27T11:05:02+00:00"
+    },
+    {
+      "dosya": "fiyat/ASELS.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "b09db160f6f4242ca326892374205e6bf8c016d2d29f5e5ae17929d8350e0ce1",
+      "indirme_zamani_utc": "2026-11-27T11:05:02+00:00"
+    },
+    {
+      "dosya": "fiyat/TUPRS.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "09496d12ed0a74a3bbb4f4d53efd11c8fd812af4f650503cd3e27a67af6226c3",
+      "indirme_zamani_utc": "2026-11-27T11:05:03+00:00"
+    },
+    {
+      "dosya": "fiyat/BIMAS.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "a847653b3d3c8309829e5a56c36e088b11d6add2aa0b2abdd30b393855ace69d",
+      "indirme_zamani_utc": "2026-11-27T11:05:03+00:00"
+    },
+    {
+      "dosya": "fiyat/THYAO.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "9fa956784350671cecf398b30a0c037b947ca0d77b577c884943154143ac03c6",
+      "indirme_zamani_utc": "2026-11-27T11:05:04+00:00"
+    },
+    {
+      "dosya": "fiyat/AKBNK.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "2b7b9ee98999462bc7454f28cd2235d0db5090a353d747c655931d4e5e02efb5",
+      "indirme_zamani_utc": "2026-11-27T11:05:04+00:00"
+    },
+    {
+      "dosya": "fiyat/KCHOL.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "b009523c3df89cf6366f31d2dbac99e9c6c0c99f3c8c7c1ceed0836063b6243a",
+      "indirme_zamani_utc": "2026-11-27T11:05:04+00:00"
+    },
+    {
+      "dosya": "fiyat/EREGL.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "107d5821da11ed770732df648a49236992b1257885f16e33ffe7cf3f508b537f",
+      "indirme_zamani_utc": "2026-11-27T11:05:05+00:00"
+    },
+    {
+      "dosya": "fiyat/TCELL.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "3e71747d045388e76c3463a4f5f482055670d458dbf5cfed8f15631165a2dcf0",
+      "indirme_zamani_utc": "2026-11-27T11:05:05+00:00"
+    },
+    {
+      "dosya": "fiyat/CCOLA.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "26bb8b962278c9cc8215ef6137833e79f59047b3fc1d8028c3979a6e6eea4a9f",
+      "indirme_zamani_utc": "2026-11-27T11:05:06+00:00"
+    },
+    {
+      "dosya": "fiyat/MGROS.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "13d0b41a2265b43f5235fe37d5d44cbcd154169c3810ced0ba52569c16255c60",
+      "indirme_zamani_utc": "2026-11-27T11:05:06+00:00"
+    },
+    {
+      "dosya": "fiyat/SASA.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "93efcb170308408ef77760c2aeb1e32bad9893d3798df68176837aa32dfeedef",
+      "indirme_zamani_utc": "2026-11-27T11:05:06+00:00"
+    },
+    {
+      "dosya": "fiyat/TRALT.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "ca7cddc7af19ee6691ff9f2f1d30909a07432670934711c063b10de41c654024",
+      "indirme_zamani_utc": "2026-11-27T11:05:07+00:00"
+    },
+    {
+      "dosya": "fiyat/FROTO.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "492da3fdac28cf94cc12d24f04c56c31b2227a6fa9cf9262e6dc8ac98b7f4323",
+      "indirme_zamani_utc": "2026-11-27T11:05:07+00:00"
+    },
+    {
+      "dosya": "fiyat/ENKAI.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "fe06af50be93e92a0a9610236c426c38677c6dfa2591cacfc399ae4fc5fec483",
+      "indirme_zamani_utc": "2026-11-27T11:05:08+00:00"
+    },
+    {
+      "dosya": "fiyat/PGSUS.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "7e5544d429f16bf7c130cd689a9f644fccb8fbb4ded7b846bc2fbf1f86e0fe4f",
+      "indirme_zamani_utc": "2026-11-27T11:05:08+00:00"
+    },
+    {
+      "dosya": "fiyat/MPARK.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "036385b3543400e3f2857b143764f49160acb59c5d9c18bfa4717256e83911ca",
+      "indirme_zamani_utc": "2026-11-27T11:05:09+00:00"
+    },
+    {
+      "dosya": "fiyat/EKGYO.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "a8d971c2acad26985490a3b525e618759f4b1834793921993fcab4c22f5d6351",
+      "indirme_zamani_utc": "2026-11-27T11:05:09+00:00"
+    },
+    {
+      "dosya": "fiyat/GUBRF.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "fac9e57ec65ad23e7c54ac071e29662d5f004dc65214db5e712bbb2320415142",
+      "indirme_zamani_utc": "2026-11-27T11:05:10+00:00"
+    },
+    {
+      "dosya": "fiyat/TURSG.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "a0cac901a50b974a558c3d33545547f371ee2851c747a6e2cc7e90f82da5da82",
+      "indirme_zamani_utc": "2026-11-27T11:05:10+00:00"
+    },
+    {
+      "dosya": "fiyat/ENJSA.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "dddbb2c9880bc458f9c76e79f6b4f2efc166fbebbf201a2c0587837c5334ae07",
+      "indirme_zamani_utc": "2026-11-27T11:05:11+00:00"
+    },
+    {
+      "dosya": "fiyat/TTKOM.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "e59a0321e441279ad4c44d0aaf48786a10c03d98d0c0d85bbf86be3f973de2eb",
+      "indirme_zamani_utc": "2026-11-27T11:05:11+00:00"
+    },
+    {
+      "dosya": "fiyat/OYAKC.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "ffdde903cd846d493c843f16f4da372735525d2d5e1ab0839ca79804a685356d",
+      "indirme_zamani_utc": "2026-11-27T11:05:12+00:00"
+    },
+    {
+      "dosya": "fiyat/AKSEN.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "ccaf03699a3fee0bdc5252ca3c7cb5d710c1c681958d462504aaabbb04b36f41",
+      "indirme_zamani_utc": "2026-11-27T11:05:12+00:00"
+    },
+    {
+      "dosya": "fiyat/ISMEN.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "0e8646691bbe051b34dc071b710f409e7e77ae7fb078b3646f3b2724a2c74a36",
+      "indirme_zamani_utc": "2026-11-27T11:05:13+00:00"
+    },
+    {
+      "dosya": "fiyat/ARCLK.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "9dcf1f41ee24e002d87f7e10834cb5b2994158b6cf79dcb9e5f4360aee485c8b",
+      "indirme_zamani_utc": "2026-11-27T11:05:13+00:00"
+    },
+    {
+      "dosya": "fiyat/ECILC.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "05c3bc12dfee0967d09b1fde13d6d2b5aa429af9287b6ed5f1ad93619505b675",
+      "indirme_zamani_utc": "2026-11-27T11:05:14+00:00"
+    },
+    {
+      "dosya": "fiyat/MAVI.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "21a0de6f2b6c535f8582d2c0dc18d8c87843cfbdb6738332b2ef24d8cc73d751",
+      "indirme_zamani_utc": "2026-11-27T11:05:14+00:00"
+    },
+    {
+      "dosya": "fiyat/PETKM.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "64799101543a833419070feb595cd1f971e42e1fb82059d36d43142bb40869aa",
+      "indirme_zamani_utc": "2026-11-27T11:05:14+00:00"
+    },
+    {
+      "dosya": "fiyat/TOASO.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "89d4705551546c500f5f4bce7eb5d42763b3f484da45ba9b34e031f968b3dbea",
+      "indirme_zamani_utc": "2026-11-27T11:05:15+00:00"
+    },
+    {
+      "dosya": "fiyat/KRDMD.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "932f945e3928307f2dbb66cfb81e11b9f967947e1c2e005cda6893e14a048c48",
+      "indirme_zamani_utc": "2026-11-27T11:05:15+00:00"
+    },
+    {
+      "dosya": "fiyat/GARAN.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "eab4e8ffa329d19e46034415da14d51a23f4895222c233af500b16d82b2ba726",
+      "indirme_zamani_utc": "2026-11-27T11:05:16+00:00"
+    },
+    {
+      "dosya": "fiyat/ISCTR.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "417aaa1f092bf7512bd91846b5ea174ed05842058802eb5dab9ede4f64a8f4d9",
+      "indirme_zamani_utc": "2026-11-27T11:05:16+00:00"
+    },
+    {
+      "dosya": "fiyat/YKBNK.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "aa994fd11df8d6332cfbe9b9ab28b175bb35f62c6bd1efb03247f5d6e39f2aa5",
+      "indirme_zamani_utc": "2026-11-27T11:05:17+00:00"
+    },
+    {
+      "dosya": "fiyat/HALKB.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "148a8aca4d7c128cd74f7217d0ebcf8cff43c994209426cf7227e5b970147e9c",
+      "indirme_zamani_utc": "2026-11-27T11:05:17+00:00"
+    },
+    {
+      "dosya": "fiyat/VAKBN.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "3734307a778d0aa80679bf59cfe1de4a4d0ef664401561832d202d25f2ce0988",
+      "indirme_zamani_utc": "2026-11-27T11:05:18+00:00"
+    },
+    {
+      "dosya": "fiyat/SAHOL.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "a79669f224423d4d8cb3ee1036cbc879343d1cdf06621a083b497243a0d2b925",
+      "indirme_zamani_utc": "2026-11-27T11:05:18+00:00"
+    },
+    {
+      "dosya": "fiyat/ALARK.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "bdf2c29dd8780b995cbb9e91a07ca71dac65a4fdb9c9dfc9c7313a88e4d1cc38",
+      "indirme_zamani_utc": "2026-11-27T11:05:19+00:00"
+    },
+    {
+      "dosya": "fiyat/SOKM.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "ff58a6a0a108ce438a34373eabfd5dddbf13d0e9772bc9f464788377994a738c",
+      "indirme_zamani_utc": "2026-11-27T11:05:19+00:00"
+    },
+    {
+      "dosya": "fiyat/ULKER.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "693dbfb5f4500151516cf9d05b45f5ca165e8faa921f30d61cb7deca554ad7f1",
+      "indirme_zamani_utc": "2026-11-27T11:05:20+00:00"
+    },
+    {
+      "dosya": "fiyat/AEFES.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "b7e0235f63dbad7c45a93dfaf7abd8ab5832c9b410a32b3f6ede60a9c1c718e4",
+      "indirme_zamani_utc": "2026-11-27T11:05:20+00:00"
+    },
+    {
+      "dosya": "fiyat/TAVHL.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "c16af865b0de9f228fa963b82b40ba2ed902b646a4cef9e54de09d58f5a9f032",
+      "indirme_zamani_utc": "2026-11-27T11:05:21+00:00"
+    },
+    {
+      "dosya": "fiyat/DOAS.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "2826323711bc56a8bd3b98960d5c479300cfbce66fc42d4fc3e31f3c76ab94ea",
+      "indirme_zamani_utc": "2026-11-27T11:05:21+00:00"
+    },
+    {
+      "dosya": "fiyat/TTRAK.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "696084ad9e45ac38b8ce00de7f62805b204622d5fdda99a7446db3a2ac6bd0da",
+      "indirme_zamani_utc": "2026-11-27T11:05:22+00:00"
+    },
+    {
+      "dosya": "fiyat/VESTL.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "b66438b3571ec1c88bc14e3b1c1b29c757bcb03f461ee11ab1e710abdabdd73a",
+      "indirme_zamani_utc": "2026-11-27T11:05:22+00:00"
+    },
+    {
+      "dosya": "fiyat/SISE.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "78906130d5d9bbcdd2444449bed3ccb75edaa5e4e8245e1c175da18628331fd5",
+      "indirme_zamani_utc": "2026-11-27T11:05:23+00:00"
+    },
+    {
+      "dosya": "fiyat/CIMSA.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "16c056fcd9869d105c40a0f97f91daadf544e9ce82f0a83c5775182055e1d35b",
+      "indirme_zamani_utc": "2026-11-27T11:05:23+00:00"
+    },
+    {
+      "dosya": "fiyat/ASTOR.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "57c86a5cd51f6402969b2b67aea9967e9e8ba28346eb2862525c27539541d94f",
+      "indirme_zamani_utc": "2026-11-27T11:05:24+00:00"
+    },
+    {
+      "dosya": "fiyat/ZOREN.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 672,
+      "sha256": "6478b8edc3699c22cb1030926712f907f133009c3e3eaa9566cf73589f7caa59",
+      "indirme_zamani_utc": "2026-11-27T11:05:24+00:00"
+    },
+    {
+      "dosya": "fiyat/ANSGR.parquet",
+      "kaynak": "Yahoo Finance (yfinance)",
+      "satir": 673,
+      "sha256": "edfd251b27f3f214f7994f6ce26ec13432f8f66bf6e878e8e274bd76ca67f43f",
+      "indirme_zamani_utc": "2026-11-27T11:05:25+00:00"
+    },
+    {
+      "dosya": "bilanco/ASELS.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "da978d7c9144baada68e0f25f71e8d3746a40e068196c8b12bd089a971dadd62",
+      "indirme_zamani_utc": "2026-11-27T11:05:29+00:00"
+    },
+    {
+      "dosya": "bilanco/TUPRS.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "719a8252a07467f8da8c05a3b199669b836a781374e7b8a6a0227b26d4147c70",
+      "indirme_zamani_utc": "2026-11-27T11:05:33+00:00"
+    },
+    {
+      "dosya": "bilanco/BIMAS.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "4c4e79652adf8d195c952b66a0d8c444530037965cbc686846230beae89c43f7",
+      "indirme_zamani_utc": "2026-11-27T11:05:37+00:00"
+    },
+    {
+      "dosya": "bilanco/THYAO.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "fe5204424ccc1cf4e53a5661e576217e2028680e939eb15f78b412e5592ce5e5",
+      "indirme_zamani_utc": "2026-11-27T11:05:42+00:00"
+    },
+    {
+      "dosya": "bilanco/AKBNK.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 3456,
+      "sha256": "32667ce193edfd5f58da2f9a6a5b890706f6a2352298cf5c1973342a30d6e97d",
+      "indirme_zamani_utc": "2026-11-27T11:05:46+00:00"
+    },
+    {
+      "dosya": "bilanco/KCHOL.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "f17a55304c4cb253d3361cd127ec19f0d91e8779d5649409160d7de74421496b",
+      "indirme_zamani_utc": "2026-11-27T11:05:50+00:00"
+    },
+    {
+      "dosya": "bilanco/EREGL.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "306fa2717eee4c3cc11aa73e015cc35d68e444f387bbdaa4ba361e05fbae76a8",
+      "indirme_zamani_utc": "2026-11-27T11:05:54+00:00"
+    },
+    {
+      "dosya": "bilanco/TCELL.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "e5a90af3dcd9cda168290cac65740c01d03695ebeeb760234b07cf4a4ab1cad1",
+      "indirme_zamani_utc": "2026-11-27T11:05:58+00:00"
+    },
+    {
+      "dosya": "bilanco/CCOLA.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "3cd904a6255a1afa67060e7e0ac3f1d0683cfc656ea798cacb4ca6a049221b92",
+      "indirme_zamani_utc": "2026-11-27T11:06:02+00:00"
+    },
+    {
+      "dosya": "bilanco/MGROS.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "ec6aaefe1133f5ed20c4f77d50ceccbc1a29a6b48e00b53ac1d821cb3f5bd22a",
+      "indirme_zamani_utc": "2026-11-27T11:06:06+00:00"
+    },
+    {
+      "dosya": "bilanco/SASA.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "8d2fdd63ace9d3c366db3316177fea6ca8a4c8faa90f2855a6691331358f0869",
+      "indirme_zamani_utc": "2026-11-27T11:06:10+00:00"
+    },
+    {
+      "dosya": "bilanco/TRALT.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "af4367606e1a677e685e1dd3305b509fec3902c25ae82f96d15e00654b2fadcb",
+      "indirme_zamani_utc": "2026-11-27T11:06:15+00:00"
+    },
+    {
+      "dosya": "bilanco/FROTO.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "4c87800b789457e64163a69b00e7e1f0f0996ff6250502eae61c1fbbd0f0402a",
+      "indirme_zamani_utc": "2026-11-27T11:06:19+00:00"
+    },
+    {
+      "dosya": "bilanco/ENKAI.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "97cb6da7aaf5963a195158f361204a184eff46d55ca995f89cfc30461d6249bd",
+      "indirme_zamani_utc": "2026-11-27T11:06:23+00:00"
+    },
+    {
+      "dosya": "bilanco/PGSUS.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "b884261cef9011488fe572bfa3cf6da7f63d333d4e0ffad7a91084c94d4aa0f3",
+      "indirme_zamani_utc": "2026-11-27T11:06:27+00:00"
+    },
+    {
+      "dosya": "bilanco/MPARK.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "23ed5150401390b388638a0b4714ee7252386a88163161d0e0316dd3ac2e5363",
+      "indirme_zamani_utc": "2026-11-27T11:06:31+00:00"
+    },
+    {
+      "dosya": "bilanco/EKGYO.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "d912ad8b39503b61e1b1394e4235045899eba40ef9ac4193bf90d84f608944fc",
+      "indirme_zamani_utc": "2026-11-27T11:06:35+00:00"
+    },
+    {
+      "dosya": "bilanco/GUBRF.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2495,
+      "sha256": "c315d2f746c316dbe939040f005515c34cff63a2aa1f70cbca424676ee554fe3",
+      "indirme_zamani_utc": "2026-11-27T11:06:39+00:00"
+    },
+    {
+      "dosya": "bilanco/TURSG.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 7290,
+      "sha256": "c9a94de77143e382d56aa4e79cee073be0804adaaf191db8aa654c041e971f8f",
+      "indirme_zamani_utc": "2026-11-27T11:06:45+00:00"
+    },
+    {
+      "dosya": "bilanco/ENJSA.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "e17beb1c9735734e69270cc44a338d956693834e544835d0e38eff313a9d674e",
+      "indirme_zamani_utc": "2026-11-27T11:06:49+00:00"
+    },
+    {
+      "dosya": "bilanco/TTKOM.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "46763f9c1c0fbb906c8094d87b7c0b2fa08b57b39546081c0f4878f780eff7b4",
+      "indirme_zamani_utc": "2026-11-27T11:06:53+00:00"
+    },
+    {
+      "dosya": "bilanco/OYAKC.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "f0d7f16bfd5dad74f8f22ca486b3e9ec716220c9f3844b647a608ba06d56237a",
+      "indirme_zamani_utc": "2026-11-27T11:06:57+00:00"
+    },
+    {
+      "dosya": "bilanco/AKSEN.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "5d0b058a32c22c4223c07f1ea217b0ce227289f5ead54bb093f29fb2d5bda4f8",
+      "indirme_zamani_utc": "2026-11-27T11:07:01+00:00"
+    },
+    {
+      "dosya": "bilanco/ISMEN.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "c1c0f06464b2cb62c9980dc77a88d416550b97fe5f5a21cbf956c43147e3cc4c",
+      "indirme_zamani_utc": "2026-11-27T11:07:05+00:00"
+    },
+    {
+      "dosya": "makro/usdtry.parquet",
+      "kaynak": "Yahoo Finance USDTRY=X",
+      "satir": 699,
+      "sha256": "058c1b3d48da2fb64e32835335c153fad8a91727fc2d98b484b0670704fefeec",
+      "indirme_zamani_utc": "2026-11-27T11:07:11+00:00"
+    },
+    {
+      "dosya": "makro/eurtry.parquet",
+      "kaynak": "Yahoo Finance EURTRY=X",
+      "satir": 699,
+      "sha256": "805073174dad5037135d4675d5baf44407575d6347076df41e2294968b4710f9",
+      "indirme_zamani_utc": "2026-11-27T11:07:12+00:00"
+    },
+    {
+      "dosya": "makro/politika_faizi.parquet",
+      "kaynak": "TCMB (borsapy uzerinden tcmb.gov.tr)",
+      "satir": 12,
+      "sha256": "09ece56004a51202a645b34c28dcdb231e435a135b1540b54405f1c8b691b52c",
+      "indirme_zamani_utc": "2026-11-27T11:07:15+00:00"
+    },
+    {
+      "dosya": "makro/tufe.parquet",
+      "kaynak": "TUIK TUFE (borsapy uzerinden tcmb.gov.tr); yayin tarihi kuralla turetildi",
+      "satir": 34,
+      "sha256": "25b771bb3920a50d0cea5564f5bba3fd34133b3282fff0db271e70e3532587ef",
+      "indirme_zamani_utc": "2026-11-27T11:07:18+00:00"
+    },
+    {
+      "dosya": "makro/fed.parquet",
+      "kaynak": "Federal Reserve hedef araligi (FRED: DFEDTARU, DFEDTARL)",
+      "satir": 7,
+      "sha256": "d0869828a430683d44d94ae35423922ed74e87518fa1bf1c49df3cfe37963dd6",
+      "indirme_zamani_utc": "2026-11-27T11:07:18+00:00"
+    },
+    {
+      "dosya": "bilanco/ARCLK.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "73ae304650657618ba18f03c36c3d1d976ab78555dd512f78cdc08a7b96783b0",
+      "indirme_zamani_utc": "2026-11-27T11:15:08+00:00"
+    },
+    {
+      "dosya": "bilanco/ECILC.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "0376031a424416b2ef22bd28f6c2794cd429fe7ef7445500ff1d18d36c4324e7",
+      "indirme_zamani_utc": "2026-11-27T11:15:28+00:00"
+    },
+    {
+      "dosya": "bilanco/MAVI.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2495,
+      "sha256": "61b5218418708b5acb5106cdff856235e76e9bcd65c8d01bc0090faf6a860d2b",
+      "indirme_zamani_utc": "2026-11-27T11:15:46+00:00"
+    },
+    {
+      "dosya": "bilanco/PETKM.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "82e095f53393af1b2b5a939eb475e0f721b16e78014f1b2ec79febebe05b585b",
+      "indirme_zamani_utc": "2026-11-27T11:16:09+00:00"
+    },
+    {
+      "dosya": "bilanco/TOASO.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "1c33365d8c531d695b0b4ef63f736a24be0c18e96dd51874e1731d10630b6dcb",
+      "indirme_zamani_utc": "2026-11-27T11:16:31+00:00"
+    },
+    {
+      "dosya": "bilanco/KRDMD.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "b5661c538bea9ca265ee731393a05f5d0cfd6ccea6b3e3eec163eebebe1871dc",
+      "indirme_zamani_utc": "2026-11-27T11:16:50+00:00"
+    },
+    {
+      "dosya": "bilanco/GARAN.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 3456,
+      "sha256": "12a6d866c786ec1168f8fe30154748ad554527523d19856f65fa067ebab3af5d",
+      "indirme_zamani_utc": "2026-11-27T11:17:09+00:00"
+    },
+    {
+      "dosya": "bilanco/ISCTR.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 3456,
+      "sha256": "03f05f8754abc97ab28b6f97f460291fc035262fb7dcc5e2994be90e73e4e573",
+      "indirme_zamani_utc": "2026-11-27T11:17:29+00:00"
+    },
+    {
+      "dosya": "bilanco/YKBNK.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 3456,
+      "sha256": "98abc78deb282cde1a2c07480dc0e1d963ffc3abf5f6e807ba68240146bbb255",
+      "indirme_zamani_utc": "2026-11-27T11:17:56+00:00"
+    },
+    {
+      "dosya": "bilanco/HALKB.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 3456,
+      "sha256": "a6957bd29f0efdc92f3885c8b9df8b4c076a0346bde83977cee8c5a37dbf069e",
+      "indirme_zamani_utc": "2026-11-27T11:18:16+00:00"
+    },
+    {
+      "dosya": "bilanco/VAKBN.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 3456,
+      "sha256": "8ab43931d1d3695d8dfcb9f7fdb87cecb1369a295408808e2269a4e9ced62688",
+      "indirme_zamani_utc": "2026-11-27T11:18:37+00:00"
+    },
+    {
+      "dosya": "bilanco/SAHOL.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "1ffee3a1c7e08e48c1fec4a4b168b937d29c4c000dc920c0f39110a1e11e4e16",
+      "indirme_zamani_utc": "2026-11-27T11:18:55+00:00"
+    },
+    {
+      "dosya": "bilanco/ALARK.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "e4937dead19c203f3515ef833f1d5d92cc677371682a8fdb9700f368647bdf12",
+      "indirme_zamani_utc": "2026-11-27T11:19:12+00:00"
+    },
+    {
+      "dosya": "bilanco/SOKM.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "6e8a9c15420f523c41f7453058249a56a03a2ae76ba3d6bfce74e5e5077d11b2",
+      "indirme_zamani_utc": "2026-11-27T11:19:30+00:00"
+    },
+    {
+      "dosya": "bilanco/ULKER.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "2017d57e19d65c4a7088334555830b18626dd4e7c33f096fc19918f3699b7aca",
+      "indirme_zamani_utc": "2026-11-27T11:19:48+00:00"
+    },
+    {
+      "dosya": "bilanco/AEFES.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "e4093e9d5cd7879ecd1d1f7bbb2ec9f6a7b20bcc12ca378221c7120e0ef76a21",
+      "indirme_zamani_utc": "2026-11-27T11:20:05+00:00"
+    },
+    {
+      "dosya": "bilanco/TAVHL.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "e5359b8e3305ac8ccf0fe788a7e486e382efdc215d57d5116dbb1a319be7ebfe",
+      "indirme_zamani_utc": "2026-11-27T11:20:23+00:00"
+    },
+    {
+      "dosya": "bilanco/DOAS.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "bb0a3c1d9d3d9c5eb626928900a7cbd7c338c0eff74d5642bba909aea0ec97a3",
+      "indirme_zamani_utc": "2026-11-27T11:20:41+00:00"
+    },
+    {
+      "dosya": "bilanco/TTRAK.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "a7fa2e8051a200fe28d0e77cc1d96cd97526da0e3c132cbac548af1002bc4d5a",
+      "indirme_zamani_utc": "2026-11-27T11:22:29+00:00"
+    },
+    {
+      "dosya": "bilanco/VESTL.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "2b54c8ccdc6aedd18b386be3fd36c07898b74a0eb9aa5e007fabbe298be1e650",
+      "indirme_zamani_utc": "2026-11-27T11:22:46+00:00"
+    },
+    {
+      "dosya": "bilanco/SISE.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "5361b10d0a12fc1313f39360f2297990540d21091d8011de6f1320f4d8106fc4",
+      "indirme_zamani_utc": "2026-11-27T11:23:04+00:00"
+    },
+    {
+      "dosya": "bilanco/CIMSA.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "3f73d14cf7bb2e7722674de5f4cfbf0752b2e87199e4c3d0066d13b86e45c186",
+      "indirme_zamani_utc": "2026-11-27T11:23:22+00:00"
+    },
+    {
+      "dosya": "bilanco/ASTOR.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "f06369e9cec739c0fbccbea57ae0c341d0286f2a09c5852557fb66d0a57dc4d5",
+      "indirme_zamani_utc": "2026-11-27T11:23:39+00:00"
+    },
+    {
+      "dosya": "bilanco/ZOREN.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 2642,
+      "sha256": "22a81135cc6ad951f3d2be270b19d72372f9acee985299ca7445b90bfed9329c",
+      "indirme_zamani_utc": "2026-11-27T11:23:57+00:00"
+    },
+    {
+      "dosya": "bilanco/ANSGR.parquet",
+      "kaynak": "Is Yatirim mali tablolar (isyatirimhisse)",
+      "satir": 7290,
+      "sha256": "c4f0a0bd70bb4efe751c57b25674bbf190b823decc49e77fc5ee19f2d2a91ec5",
+      "indirme_zamani_utc": "2026-11-27T11:24:16+00:00"
+    },
+    {
+      "dosya": "kap/finansal_rapor_tarihleri.parquet",
+      "kaynak": "KAP bildirim sorgusu (kap.org.tr), bildirim sinifi FR",
+      "satir": 879,
+      "sha256": "eabd806d86c6cb1f2038cb83531b7f696763999d2990801b75a0f0ef20acfee0",
+      "indirme_zamani_utc": "2026-11-27T11:24:16+00:00"
+    }
+  ],
+  "indirme_hatalari": []
+}

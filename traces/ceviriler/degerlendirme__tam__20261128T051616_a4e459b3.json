@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T051616_a4e459b3.json",
+  "kaynak_sha256": "09cad6b5d26304d727447352348a49b59cfa852d95775538706bf50128a5af25",
+  "zaman": "2026-11-30T17:00:51.250+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "The pattern 'Monday–Tuesday rise, followed by Wednesday decline' was tested for MAVI (E2). In the in-sample period (2025-01-01 - 2025-12-31), the condition occurred in 23 of 45 full weeks; in 12 of those, the target was achieved, and in 11, it was not achieved (hit rate %52.17) (E3). The average return after the condition was %-0.27, median %-0.29; for non-condition weeks (all weeks), the average return was %-0.45, median %-0.36. After transaction costs, the average return was %-0.03 (E4). The t-statistic is 0.53, p-value is 0.598; the test indicates that the pattern is not supported in this period (E5). In the out-of-sample period (2026-01-01 - 2026-09-10), the condition occurred in 15 of 33 full weeks; in 7 of those, the target was achieved, and in 8, it was not achieved (hit rate %46.67) (E6). The average return after the condition was %-0.4, median %0.0; for non-condition weeks (all weeks), the average return was %-0.01, median %0.15. After transaction costs, the average return was %0.1 (E7). The t-statistic is -0.98, p-value is 0.328; the test indicates that the pattern is not supported in this period (E8). The pattern is unstable: the pattern is not supported in either period (E9). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant by chance alone (E10).",
+    "uyarilar": [
+      "Multiple testing risk: finding a single pattern does not constitute proof.",
+      "Past pattern may not continue into the future."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:00:51.250+03:00",
+      "sure_sn": 19.19,
+      "ham_cikti": "{\"explanation\": \"The pattern 'Monday–Tuesday rise, followed by Wednesday decline' was tested for MAVI (E2). In the in-sample period (2025-01-01 - 2025-12-31), the condition occurred in 23 of 45 full weeks; in 12 of those, the target was achieved, and in 11, it was not achieved (hit rate %52.17) (E3). The average return after the condition was %-0.27, median %-0.29; for non-condition weeks (all weeks), the average return was %-0.45, median %-0.36. After transaction costs, the average return was %-0.03 (E4). The t-statistic is 0.53, p-value is 0.598; the test indicates that the pattern is not supported in this period (E5). In the out-of-sample period (2026-01-01 - 2026-09-10), the condition occurred in 15 of 33 full weeks; in 7 of those, the target was achieved, and in 8, it was not achieved (hit rate %46.67) (E6). The average return after the condition was %-0.4, median %0.0; for non-condition weeks (all weeks), the average return was %-0.01, median %0.15. After transaction costs, the average return was %0.1 (E7). The t-statistic is -0.98, p-value is 0.328; the test indicates that the pattern is not supported in this period (E8). The pattern is unstable: the pattern is not supported in either period (E9). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant by chance alone (E10).\", \"warnings\": [\"Multiple testing risk: finding a single pattern does not constitute proof.\", \"Past pattern may not continue into the future.\"]}",
+      "istem_token": 782,
+      "cikti_token": 454
+    }
+  ]
+}

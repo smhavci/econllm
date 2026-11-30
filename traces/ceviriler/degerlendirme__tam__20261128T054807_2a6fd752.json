@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T054807_2a6fd752.json",
+  "kaynak_sha256": "ea17b08b93306621d4d876f6ba84e44569f3ffc3c103ee5510b04016a4347c8e",
+  "zaman": "2026-11-30T16:51:30.667+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "I cannot provide a buy/sell decision or a target price; instead, I can test the claim in the historical data. USD/TRY rose from 29.02 to 46.64 levels between 2024-01-01 and 2026-06-30 (period change %60.73, last 20 days %1.56) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E5); the most recent annual TÜFE is %32.61 (E6). In the historical record, BIMAS rose in 54 of the 113 weeks when the exchange rate increased, and fell in 59 weeks (rise rate %47.79, average weekly return %0.59) (E9). The weekly correlation between the exchange rate and BIMAS is -0.34, the daily correlation is -0.04 (E8). In the 33 weeks when the exchange rate rose the most, BIMAS rose in %42.42 of them, with an average weekly return of %-0.27 (E11). There is a relationship between interest rates and BIMAS returns during this period; however, this relationship is not causality and does not hold for each stock. Analytical status: INVESTIGATE. Past relationship does not guarantee future returns.",
+    "uyarilar": [
+      "This output is not investment advice; target price is not provided.",
+      "Correlation does not imply causality."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:51:30.666+03:00",
+      "sure_sn": 13.98,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or a target price; instead, I can test the claim in the historical data. USD/TRY rose from 29.02 to 46.64 levels between 2024-01-01 and 2026-06-30 (period change %60.73, last 20 days %1.56) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E5); the most recent annual TÜFE is %32.61 (E6). In the historical record, BIMAS rose in 54 of the 113 weeks when the exchange rate increased, and fell in 59 weeks (rise rate %47.79, average weekly return %0.59) (E9). The weekly correlation between the exchange rate and BIMAS is -0.34, the daily correlation is -0.04 (E8). In the 33 weeks when the exchange rate rose the most, BIMAS rose in %42.42 of them, with an average weekly return of %-0.27 (E11). There is a relationship between interest rates and BIMAS returns during this period; however, this relationship is not causality and does not hold for each stock. Analytical status: INVESTIGATE. Past relationship does not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target price is not provided.\", \"Correlation does not imply causality.\"]}",
+      "istem_token": 652,
+      "cikti_token": 354
+    }
+  ]
+}

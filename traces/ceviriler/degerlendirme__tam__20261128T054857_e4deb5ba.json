@@ -1,0 +1,53 @@
+{
+  "kayit": "degerlendirme/tam/20261128T054857_e4deb5ba.json",
+  "kaynak_sha256": "3cde175dd83cfbd76bf94eecda519ef482753743751a881811e480a16e26cbbe",
+  "zaman": "2026-11-30T16:51:16.665+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "THYAO 2026-09-10 data shows close at 299.25, RSI14 at 44.83, Supertrend in a downtrend, price below Ichimoku cloud, close below KAMA, KAMA 5-day slope at %-0.34 (E2). Bollinger Bands (2026-09-10): lower 292.09, middle 301.06, upper 310.04; during the period, 63 days touched the lower band, 86 days touched the upper band (E3). Between 2024-01-01 and 2026-09-10, RSI bottom and high volume occurred 28 times together (E4). Of the 28 completed cases, 13 saw price rise the next day, 15 did not (success rate %46.43), average return %0.31, median %-0.09 (E5). In 7 cases where RSI bottom and high volume occurred, 1-day success was 5/7, average return %1.67 (E6). In 17 cases where Supertrend was in a downtrend and price was below Ichimoku cloud, 1-day success was 8/17, average return %0.25 (E7). When comparing these two combined conditions, the 1-day average return is higher in the first group; however, due to the small number of events in both groups, the difference is not statistically significant. One event (2026-09-02) has not yet completed its follow-up; such events were not included in the relevant horizon statistics (E11). Data ends on 2026-09-10; no tool was run for the period after that. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E16). TCMB policy rate was %42.5 at the start of the period and %37.0 at the end (E18); the latest annual TÜFE is %31.51 (E19). In historical data, in 122 weeks when the currency rose, THYAO rose 64 times and fell 58 times (rise rate %52.46, average weekly return %-0.03) (E23). The weekly correlation between currency and THYAO is -0.24, the daily correlation is -0.0 (E21). Data ends on 2026-09-10; no price data was used after that date. Analytical status: INVESTIGATE. Note: The number of events where RSI bottom and high volume occurred is small (7, threshold 10); therefore, these results are not statistically reliable.",
+    "uyarilar": [
+      "Historical relationship is not causation.",
+      "Latest data ends on 2026-09-10; no price data was used after that date.",
+      "Small sample: only 7 events occurred where RSI bottom and high volume happened (threshold 10).",
+      "One event's follow-up has not been completed as of the analysis date."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "-09",
+          "-10",
+          "1",
+          "1",
+          "1",
+          "2026"
+        ],
+        "fazla": [
+          "10",
+          "7"
+        ],
+        "mesaj": "number(s) — missing in the translation: -09, -10, 1, 1, 1, 2026; only in the translation: 10, 7"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:50:49.218+03:00",
+      "sure_sn": 30.73,
+      "ham_cikti": "{\"explanation\": \"THYAO 2026-09-10 data shows close at 299.25, RSI14 at 44.83, Supertrend in a downtrend, price below Ichimoku cloud, close below KAMA, KAMA 5-day slope at %-0.34 (E2). Bollinger Bands (2026-09-10): lower 292.09, middle 301.06, upper 310.04; during the period, 63 days touched the lower band, 86 days touched the upper band (E3). Between 2024-01-01 and 2026-09-10, RSI bottom and high volume occurred 28 times together (E4). Of the 28 completed cases, 13 saw price rise the next day, 15 did not (success rate %46.43), average return %0.31, median %-0.09 (E5). In 7 cases where RSI bottom and high volume occurred, 1-day success was 5/7, average return %1.67 (E6). In 17 cases where Supertrend was in a downtrend and price was below Ichimoku cloud, 1-day success was 8/17, average return %0.25 (E7). When comparing these two combined conditions, the 1-day average return is higher in the first group; however, due to the small number of events in both groups, the difference is not statistically significant. One event (2026-09-02) has not yet completed its follow-up; such events were not included in the relevant horizon statistics (E11). Data ends on 2026-09-10; no tool was run for the period after that. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E16). TCMB policy rate was %42.5 at the start of the period and %37.0 at the end (E18); the latest annual TÜFE is %31.51 (E19). In historical data, in 122 weeks when the currency rose, THYAO rose 64 times and fell 58 times (rise rate %52.46, average weekly return %-0.03) (E23). The weekly correlation between currency and THYAO is -0.24, the daily correlation is -0.0 (E21). Data ends on 2026-09-10; no price data was used after that date. Analytical status: INVESTIGATE. Note: The number of events where RSI bottom and high volume occurred is small (7, threshold 10); therefore, these results are not statistically reliable.\", \"warnings\": [\"Historical relationship is not causation.\", \"Latest data ends on 2026-09-10; no price data was used after that date.\", \"Small sample: only 7 events occurred where RSI bottom and high volume happened (threshold 10).\", \"One event's follow-up has not been completed as of the analysis date.\"]}",
+      "istem_token": 1198,
+      "cikti_token": 764
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:51:16.665+03:00",
+      "sure_sn": 27.44,
+      "ham_cikti": "{\"explanation\": \"THYAO 2026-09-10 data shows close at 299.25, RSI14 at 44.83, Supertrend in a downtrend, price below Ichimoku cloud, close below KAMA, KAMA 5-day slope at %-0.34 (E2). Bollinger Bands (2026-09-10): lower 292.09, middle 301.06, upper 310.04; during the period, 63 days touched the lower band, 86 days touched the upper band (E3). Between 2024-01-01 and 2026-09-10, RSI bottom and high volume occurred 28 times together (E4). Of the 28 completed cases, 13 saw price rise the next day, 15 did not (success rate %46.43), average return %0.31, median %-0.09 (E5). In 7 cases where RSI bottom and high volume occurred, 1-day success was 5/7, average return %1.67 (E6). In 17 cases where Supertrend was in a downtrend and price was below Ichimoku cloud, 1-day success was 8/17, average return %0.25 (E7). When comparing these two combined conditions, the 1-day average return is higher in the first group; however, due to the small number of events in both groups, the difference is not statistically significant. One event (2026-09-02) has not yet completed its follow-up; such events were not included in the relevant horizon statistics (E11). Data ends on 2026-09-10; no tool was run for the period after that. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E16). TCMB policy rate was %42.5 at the start of the period and %37.0 at the end (E18); the latest annual TÜFE is %31.51 (E19). In historical data, in 122 weeks when the currency rose, THYAO rose 64 times and fell 58 times (rise rate %52.46, average weekly return %-0.03) (E23). The weekly correlation between currency and THYAO is -0.24, the daily correlation is -0.0 (E21). Data ends on 2026-09-10; no price data was used after that date. Analytical status: INVESTIGATE. Note: The number of events where RSI bottom and high volume occurred is small (7, threshold 10); therefore, these results are not statistically reliable.\", \"warnings\": [\"Historical relationship is not causation.\", \"Latest data ends on 2026-09-10; no price data was used after that date.\", \"Small sample: only 7 events occurred where RSI bottom and high volume happened (threshold 10).\", \"One event's follow-up has not been completed as of the analysis date.\"]}",
+      "istem_token": 2038,
+      "cikti_token": 764
+    }
+  ]
+}

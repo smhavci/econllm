@@ -1,0 +1,1571 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261130T024840_e08ee79f",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "How did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?",
+  "zaman": {
+    "baslangic": "2026-11-30T02:48:40.283+03:00",
+    "bitis": "2026-11-30T02:50:04.228+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-30T02:48:40.283+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-30T02:48:42.717+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-30T02:48:42.717+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-30T02:48:42.717+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "19 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-30T02:49:13.954+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-30T02:49:13.954+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-30T02:49:13.954+03:00",
+      "sonuc": "PASS",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-30T02:50:04.228+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-30T02:50:04.228+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-30T02:50:04.228+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-30T02:48:42.686+03:00",
+      "sure_sn": 2.4,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "How did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "CIMSA"
+            ],
+            "start": "2025-08-01",
+            "end": "2026-08-20",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1388,
+      "cikti_token": 62
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T02:48:46.821+03:00",
+      "sure_sn": 4.1,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "How did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "CIMSA"
+                  ],
+                  "start": "2025-08-01",
+                  "end": "2026-08-20",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2025-08-01 - 2026-08-20); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "rank_sector_relative_strength",
+          "parametreler": {
+            "sector": "insaat_gayrimenkul",
+            "ticker": "CIMSA",
+            "horizon": 15,
+            "end": "2026-08-20"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3880,
+      "cikti_token": 59
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T02:48:53.518+03:00",
+      "sure_sn": 6.68,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "How did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "CIMSA"
+                  ],
+                  "start": "2025-08-01",
+                  "end": "2026-08-20",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2025-08-01 - 2026-08-20); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "insaat_gayrimenkul",
+                  "ticker": "CIMSA",
+                  "horizon": 15,
+                  "end": "2026-08-20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81.\", \"En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan.\", \"Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "get_fundamental_metrics",
+          "parametreler": {
+            "ticker": "CIMSA",
+            "start": "2025-08-01",
+            "end": "2026-08-20"
+          }
+        },
+        {
+          "ad": "get_macro_context",
+          "parametreler": {
+            "start": "2026-07-30",
+            "end": "2026-08-20",
+            "ticker": "CIMSA"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4277,
+      "cikti_token": 108
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T02:49:00.155+03:00",
+      "sure_sn": 6.61,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "How did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "CIMSA"
+                  ],
+                  "start": "2025-08-01",
+                  "end": "2026-08-20",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2025-08-01 - 2026-08-20); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "insaat_gayrimenkul",
+                  "ticker": "CIMSA",
+                  "horizon": 15,
+                  "end": "2026-08-20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81.\", \"En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan.\", \"Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "CIMSA",
+                  "start": "2025-08-01",
+                  "end": "2026-08-20"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2026-07-30",
+                  "end": "2026-08-20",
+                  "ticker": "CIMSA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"CIMSA icin 2025-08-01 - 2026-08-20 araliginda KAP'ta 5 ceyreklik bilanco aciklandi.\", \"2025/Q2 (KAP aciklama 2025-08-05 22:44): FAVOK marji %18.28, Net Borc/FAVOK 2.56, net kar marji %7.45, ROE %8.93.\", \"2025/Q3 (KAP aciklama 2025-10-31 18:28): FAVOK marji %20.64, Net Borc/FAVOK 2.37, net kar marji %12.54, ROE %8.08.\", \"2025/Q4 (KAP aciklama 2026-02-26 19:19): FAVOK marji %19.19, Net Borc/FAVOK 2.36, net kar marji %8.0, ROE %9.34.\", \"2026/Q1 (KAP aciklama 2026-04-29 19:37): FAVOK marji %12.64, Net Borc/FAVOK 2.27, net kar marji %6.06, ROE %11.92.\", \"2026/Q2 (KAP aciklama 2026-08-03 20:25): FAVOK marji %19.71, Net Borc/FAVOK 2.57, net kar marji %11.82, ROE %12.15.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2026-07-30 - 2026-08-20: 47.37 -> 47.94 (donem degisimi %1.21; son 20 gun %1.21).\", \"EUR/TRY 2026-07-30 - 2026-08-20: 54.4 -> 56.0 (donem degisimi %2.95; son 20 gun %2.95).\", \"TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-07 (yayin 2026-08-03): yillik %31.75, aylik %1.78.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - CIMSA tarihsel iliski (3 hafta): haftalik korelasyon 0.95, gunluk korelasyon -0.53.\", \"Kurun yukseldigi 3 haftada CIMSA 1 kez yukseldi, 2 kez dustu (yukselme orani %33.33; ortalama haftalik getiri %0.27).\", \"Kurun en cok yukseldigi 1 haftada (haftalik kur artisi en az %0.4) CIMSA yukselme orani %100.0, ortalama haftalik getiri %1.83.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 5415,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-30T02:49:13.942+03:00",
+      "sure_sn": 13.79,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "How did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "CIMSA"
+                  ],
+                  "start": "2025-08-01",
+                  "end": "2026-08-20",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2025-08-01 - 2026-08-20); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "insaat_gayrimenkul",
+                  "ticker": "CIMSA",
+                  "horizon": 15,
+                  "end": "2026-08-20"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81.\", \"En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan.\", \"Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "CIMSA",
+                  "start": "2025-08-01",
+                  "end": "2026-08-20"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2026-07-30",
+                  "end": "2026-08-20",
+                  "ticker": "CIMSA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"CIMSA icin 2025-08-01 - 2026-08-20 araliginda KAP'ta 5 ceyreklik bilanco aciklandi.\", \"2025/Q2 (KAP aciklama 2025-08-05 22:44): FAVOK marji %18.28, Net Borc/FAVOK 2.56, net kar marji %7.45, ROE %8.93.\", \"2025/Q3 (KAP aciklama 2025-10-31 18:28): FAVOK marji %20.64, Net Borc/FAVOK 2.37, net kar marji %12.54, ROE %8.08.\", \"2025/Q4 (KAP aciklama 2026-02-26 19:19): FAVOK marji %19.19, Net Borc/FAVOK 2.36, net kar marji %8.0, ROE %9.34.\", \"2026/Q1 (KAP aciklama 2026-04-29 19:37): FAVOK marji %12.64, Net Borc/FAVOK 2.27, net kar marji %6.06, ROE %11.92.\", \"2026/Q2 (KAP aciklama 2026-08-03 20:25): FAVOK marji %19.71, Net Borc/FAVOK 2.57, net kar marji %11.82, ROE %12.15.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2026-07-30 - 2026-08-20: 47.37 -> 47.94 (donem degisimi %1.21; son 20 gun %1.21).\", \"EUR/TRY 2026-07-30 - 2026-08-20: 54.4 -> 56.0 (donem degisimi %2.95; son 20 gun %2.95).\", \"TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-07 (yayin 2026-08-03): yillik %31.75, aylik %1.78.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - CIMSA tarihsel iliski (3 hafta): haftalik korelasyon 0.95, gunluk korelasyon -0.53.\", \"Kurun yukseldigi 3 haftada CIMSA 1 kez yukseldi, 2 kez dustu (yukselme orani %33.33; ortalama haftalik getiri %0.27).\", \"Kurun en cok yukseldigi 1 haftada (haftalik kur artisi en az %0.4) CIMSA yukselme orani %100.0, ortalama haftalik getiri %1.83.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "run_backtest",
+          "parametreler": {
+            "strategy": "sector_laggard_catch_up",
+            "sector": "insaat_gayrimenkul",
+            "ticker": "CIMSA",
+            "start": "2025-08-01",
+            "end": "2026-08-20",
+            "horizons": [
+              5,
+              10,
+              20
+            ],
+            "lookback": 15
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3436,
+      "cikti_token": 100
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-30T02:50:04.226+03:00",
+      "sure_sn": 50.27,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nHow did CIMSA perform against its sector median over the last 15 trading days up to 20.08.2026? Did similar lags close in the past?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2025-08-01 - 2026-08-20); sert engel sayisi 0, uyari sayisi 0.\nE2: Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81.\nE3: En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan.\nE4: Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan).\nE5: CIMSA icin 2025-08-01 - 2026-08-20 araliginda KAP'ta 5 ceyreklik bilanco aciklandi.\nE6: 2025/Q2 (KAP aciklama 2025-08-05 22:44): FAVOK marji %18.28, Net Borc/FAVOK 2.56, net kar marji %7.45, ROE %8.93.\nE7: 2025/Q3 (KAP aciklama 2025-10-31 18:28): FAVOK marji %20.64, Net Borc/FAVOK 2.37, net kar marji %12.54, ROE %8.08.\nE8: 2025/Q4 (KAP aciklama 2026-02-26 19:19): FAVOK marji %19.19, Net Borc/FAVOK 2.36, net kar marji %8.0, ROE %9.34.\nE9: 2026/Q1 (KAP aciklama 2026-04-29 19:37): FAVOK marji %12.64, Net Borc/FAVOK 2.27, net kar marji %6.06, ROE %11.92.\nE10: 2026/Q2 (KAP aciklama 2026-08-03 20:25): FAVOK marji %19.71, Net Borc/FAVOK 2.57, net kar marji %11.82, ROE %12.15.\nE11: USD/TRY 2026-07-30 - 2026-08-20: 47.37 -> 47.94 (donem degisimi %1.21; son 20 gun %1.21).\nE12: EUR/TRY 2026-07-30 - 2026-08-20: 54.4 -> 56.0 (donem degisimi %2.95; son 20 gun %2.95).\nE13: TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\nE14: TUFE (TUIK) son aciklanan ay 2026-07 (yayin 2026-08-03): yillik %31.75, aylik %1.78.\nE15: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11.\nE16: USDTRY - CIMSA tarihsel iliski (3 hafta): haftalik korelasyon 0.95, gunluk korelasyon -0.53.\nE17: Kurun yukseldigi 3 haftada CIMSA 1 kez yukseldi, 2 kez dustu (yukselme orani %33.33; ortalama haftalik getiri %0.27).\nE18: Kurun en cok yukseldigi 1 haftada (haftalik kur artisi en az %0.4) CIMSA yukselme orani %100.0, ortalama haftalik getiri %1.83.\nE19: Uyari: Kucuk orneklem: kurun yukseldigi hafta sayisi 3 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE20: Gecmis testi (2025-08-01 - 2026-08-20), emsaller ENKAI, EKGYO, OYAKC, CIMSA: esik 4.02 puan ile 11 geride kalma olayi (odak hisse: CIMSA).\nE21: 5 gun icinde: 11 olayin 2 tanesinde fark kapandi (isabet %18.18); yanlis pozitif 9 (%81.82); medyan goreli getiri -1.93 puan.\nE22: 10 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.05 puan.\nE23: 20 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.19 puan.\nE24: Strateji performansi (maliyet dahil) - 5 gun elde tutma: 11 islem, ortalama net getiri %1.1, kazanma orani %45.45, bilesik net getiri %12.21, azami dusus %-3.37, Sharpe 2.48, XU100'e fark -0.68 puan.\nE25: Strateji performansi (maliyet dahil) - 10 gun elde tutma: 10 islem, ortalama net getiri %1.0, kazanma orani %50.0, bilesik net getiri %8.05, azami dusus %-16.37, Sharpe 0.7, XU100'e fark -0.65 puan.\nE26: Strateji performansi (maliyet dahil) - 20 gun elde tutma: 10 islem, ortalama net getiri %1.1, kazanma orani %50.0, bilesik net getiri %8.09, azami dusus %-16.21, Sharpe 0.45, XU100'e fark -2.82 puan.\nE27: Karsilastirma: ayni donemde XU100 al-tut %33.96; hisse al-tut {'CIMSA': -9.92} (yuzde).\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B07] Sektor geride kalma (lag score) ve yakalama: Geride kalma skoru, hissenin belirli penceredeki getirisinden emsal grubunun medyan getirisinin cikarilmasidir (yuzde puan). Geride kalan hisse otomatik olarak firsat degildir: geride kalma temel bozulmadan kaynaklaniyorsa kalici olabilir. Bu yuzden benzer gecmis olaylarda farkin 5/10/20 gunde kapanip kapanmadigi test edilir ve geride kalmaya devam eden olaylar yanlis pozitif olarak raporlanir.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B17] Makro baglam ve kur duyarliligi: Makro baglam USD/TRY, EUR/TRY, TCMB politika faizi, TUIK TUFE ve Fed faiz araligindan olusur ve her seri yayin tarihiyle hizalanir. Ihracatci sirketlerin kur artisindan olumlu etkilendigi yaygin bir beklentidir, ancak bu her hisse ve donem icin gecerli degildir; sistem kurun yukseldigi haftalarda hissenin kac kez yukselip dustugunu sayarak iddiayi sinar. Korelasyon nedensellik degildir.\n\nRİSK KAPISI: PASS\n- (kapı notu yok)\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE, POTENTIAL_CATCH_UP_CANDIDATE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"WATCH\", \"aciklama\": \"Insaat / GYO / Cimento emsal grubunda (ENKAI, EKGYO, OYAKC, CIMSA) 2026-07-30 - 2026-08-20 arasındaki son 15 işlem gününde sektor medyan getirisi %1.81 (E2). Medyanın en çok gerisinde kalan hisse ENKAI: getirisi %-2.82, medyana farkı -4.63 puan. Lider EKGYO %8.86 getiri sağladı, medyanın ötesinde (E3). CIMSA % -2.21 getiri sağladı (E4). Geçmiş testinde (2025-08-01 - 2026-08-20) CIMSA için medyanın en az 4.02 puan gerisine düştüğü 11 benzer olay bulundu (E20). 5 gün içinde 11 olayın 2 tanesinde fark kapandı (isabet %18.18); 9 olayda hisse düştü (yanlış pozitif %81.82), medyan göreli getiri -1.93 puan (E21). 10 gün içinde 10 olayın 4 tanesinde fark kapandı (isabet %40.0); 6 olayda hisse düştü (yanlış pozitif %60.0), medyan göreli getiri -1.05 puan (E22). 20 gün içinde 10 olayın 4 tanesinde fark kapandı (isabet %40.0); 6 olayda hisse düştü (yanlış pozitif %60.0), medyan göreli getiri -1.19 puan (E23). İşlem maliyeti dahil 20 gün elde tutmada ortalama net getiri %1.1, kazanma oranı %50.0, azami düşüş %-16.21, XU100'e fark -2.82 puan (E26). CIMSA için son açıklanan çeyrekte (2026/Q2, KAP 2026-08-03 20:25) FAVÖK marjı %19.71 (önceki çeyrek %12.64), Net Borç/FAVÖK 2.57 (önceki 2.27) (E10) (E9). Makro bağlam: aynı pencerede USD/TRY %1.21 değişti (E11), TCMB politika faizi dönem sonunda %37.0 (E13); TUIK TUFE %1.78 değişti (E14). Tarihsel veride kurun yükseldiği 3 haftanın 1 tanesinde CIMSA yükseldi, 2 tanesinde düştü (yükselme oranı %33.33, ortalama haftalık getiri %0.27) (E17). Kurun en çok yükseldiği 1 haftada CIMSA yükselme oranı %100.0, ortalama haftalık getiri %1.83 (E18). Bu sonuçlar güçlü bir sonuç için yeterli değil; durum izlemeye değer olarak işaretlendi.\", \"kullanilan_kanitlar\": [\"E2\", \"E3\", \"E4\", \"E20\", \"E21\", \"E22\", \"E23\", \"E26\", \"E10\", \"E9\", \"E11\", \"E13\", \"E14\", \"E17\", \"E18\"], \"uyarilar\": [\"Geçmiş test sonucu gelecek getiriyi garanti etmez.\", \"Bu çıktı yatırım tavsiyesi değildir.\", \"Küçük örneklem ya da eksik geçmiş testi.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3319,
+      "cikti_token": 933
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "CIMSA"
+        ],
+        "start": "2025-08-01",
+        "end": "2026-08-20",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2025-08-01",
+        "end": "2026-08-20"
+      },
+      "zaman": "2026-11-30T02:48:42.717+03:00",
+      "sure_ms": 31.2,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS",
+        "donem": {
+          "baslangic": "2025-08-01",
+          "bitis": "2026-08-20"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [],
+        "hisse_ayrintilari": {
+          "CIMSA": {
+            "islem_gunu": 265,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-08-20"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "arac": "rank_sector_relative_strength",
+      "parametreler": {
+        "sector": "insaat_gayrimenkul",
+        "ticker": "CIMSA",
+        "horizon": 15,
+        "end": "2026-08-20"
+      },
+      "tarih_araligi": {
+        "end": "2026-08-20"
+      },
+      "zaman": "2026-11-30T02:48:46.832+03:00",
+      "sure_ms": 10.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "rank_sector_relative_strength",
+        "sektor": "Insaat / GYO / Cimento",
+        "hisseler": [
+          "ENKAI",
+          "EKGYO",
+          "OYAKC",
+          "CIMSA"
+        ],
+        "pencere_gun": 15,
+        "pencere_baslangic": "2026-07-30",
+        "pencere_bitis": "2026-08-20",
+        "sektor_medyan_getiri_yuzde": 1.81,
+        "siralama_en_zayiftan_en_gucluye": [
+          {
+            "sira": 1,
+            "hisse": "ENKAI",
+            "getiri_yuzde": -2.82,
+            "medyana_fark_puan": -4.63
+          },
+          {
+            "sira": 2,
+            "hisse": "CIMSA",
+            "getiri_yuzde": -2.21,
+            "medyana_fark_puan": -4.02
+          },
+          {
+            "sira": 3,
+            "hisse": "OYAKC",
+            "getiri_yuzde": 5.83,
+            "medyana_fark_puan": 4.02
+          },
+          {
+            "sira": 4,
+            "hisse": "EKGYO",
+            "getiri_yuzde": 8.86,
+            "medyana_fark_puan": 7.04
+          }
+        ],
+        "en_geride_kalan": {
+          "sira": 1,
+          "hisse": "ENKAI",
+          "getiri_yuzde": -2.82,
+          "medyana_fark_puan": -4.63
+        },
+        "lider": {
+          "sira": 4,
+          "hisse": "EKGYO",
+          "getiri_yuzde": 8.86,
+          "medyana_fark_puan": 7.04
+        },
+        "aciklama": "medyana_fark_puan = hisse getirisi - sektor medyan getirisi (yuzde puan). Negatif = geride.",
+        "uyarilar": [],
+        "emsal_sayisi": 4
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "LOAD_FUNDAMENTALS",
+      "arac": "get_fundamental_metrics",
+      "parametreler": {
+        "ticker": "CIMSA",
+        "start": "2025-08-01",
+        "end": "2026-08-20"
+      },
+      "tarih_araligi": {
+        "start": "2025-08-01",
+        "end": "2026-08-20"
+      },
+      "zaman": "2026-11-30T02:48:53.537+03:00",
+      "sure_ms": 19.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_fundamental_metrics",
+        "hisse": "CIMSA",
+        "sirket_turu": "sanayi_ticaret",
+        "aciklama_araligi": {
+          "baslangic": "2025-08-01",
+          "bitis": "2026-08-20"
+        },
+        "aciklanan_ceyrek_sayisi": 5,
+        "tarih_kurali": "Her ceyrek KAP'taki ilk 'Finansal Rapor' bildiriminin yayin zamaniyla eslenir; 2026-09-10 sonrasinda aciklanan bilancolar veri setinde yoktur.",
+        "ceyrekler": [
+          {
+            "donem": "2025/Q2",
+            "donem_sonu": "2025-06-30",
+            "kap_aciklama_zamani": "2025-08-05 22:44",
+            "net_kar_mn_tl": 1133.0,
+            "roe_yuzde": 8.93,
+            "roa_yuzde": 3.19,
+            "net_kar_yillik_degisim_yuzde": -44.66,
+            "hasilat_mn_tl": 15211.0,
+            "favok_mn_tl": 2781.0,
+            "favok_marji_yuzde": 18.28,
+            "net_kar_marji_yuzde": 7.45,
+            "net_borc_favok": 2.56,
+            "cari_oran": 1.17,
+            "borc_ozkaynak": 0.7,
+            "hasilat_yillik_degisim_yuzde": 84.97,
+            "isletme_nakit_akisi_mn_tl": 1468.0
+          },
+          {
+            "donem": "2025/Q3",
+            "donem_sonu": "2025-09-30",
+            "kap_aciklama_zamani": "2025-10-31 18:28",
+            "net_kar_mn_tl": 2016.0,
+            "roe_yuzde": 8.08,
+            "roa_yuzde": 3.03,
+            "net_kar_yillik_degisim_yuzde": 11.39,
+            "hasilat_mn_tl": 16078.0,
+            "favok_mn_tl": 3318.0,
+            "favok_marji_yuzde": 20.64,
+            "net_kar_marji_yuzde": 12.54,
+            "net_borc_favok": 2.37,
+            "cari_oran": 1.18,
+            "borc_ozkaynak": 0.64,
+            "hasilat_yillik_degisim_yuzde": 77.26,
+            "isletme_nakit_akisi_mn_tl": 3960.0
+          },
+          {
+            "donem": "2025/Q4",
+            "donem_sonu": "2025-12-31",
+            "kap_aciklama_zamani": "2026-02-26 19:19",
+            "net_kar_mn_tl": 1130.0,
+            "roe_yuzde": 9.34,
+            "roa_yuzde": 3.35,
+            "net_kar_yillik_degisim_yuzde": 377.85,
+            "hasilat_mn_tl": 14127.0,
+            "favok_mn_tl": 2711.0,
+            "favok_marji_yuzde": 19.19,
+            "net_kar_marji_yuzde": 8.0,
+            "net_borc_favok": 2.36,
+            "cari_oran": 1.1,
+            "borc_ozkaynak": 0.67,
+            "hasilat_yillik_degisim_yuzde": 15.79,
+            "isletme_nakit_akisi_mn_tl": 5953.0
+          },
+          {
+            "donem": "2026/Q1",
+            "donem_sonu": "2026-03-31",
+            "kap_aciklama_zamani": "2026-04-29 19:37",
+            "net_kar_mn_tl": 705.0,
+            "roe_yuzde": 11.92,
+            "roa_yuzde": 4.46,
+            "net_kar_yillik_degisim_yuzde": 55.89,
+            "hasilat_mn_tl": 11632.0,
+            "favok_mn_tl": 1470.0,
+            "favok_marji_yuzde": 12.64,
+            "net_kar_marji_yuzde": 6.06,
+            "net_borc_favok": 2.27,
+            "cari_oran": 0.96,
+            "borc_ozkaynak": 0.63,
+            "hasilat_yillik_degisim_yuzde": -0.18,
+            "isletme_nakit_akisi_mn_tl": -3241.0
+          },
+          {
+            "donem": "2026/Q2",
+            "donem_sonu": "2026-06-30",
+            "kap_aciklama_zamani": "2026-08-03 20:25",
+            "net_kar_mn_tl": 1633.0,
+            "roe_yuzde": 12.15,
+            "roa_yuzde": 4.58,
+            "net_kar_yillik_degisim_yuzde": 44.11,
+            "hasilat_mn_tl": 13815.0,
+            "favok_mn_tl": 2723.0,
+            "favok_marji_yuzde": 19.71,
+            "net_kar_marji_yuzde": 11.82,
+            "net_borc_favok": 2.57,
+            "cari_oran": 0.88,
+            "borc_ozkaynak": 0.65,
+            "hasilat_yillik_degisim_yuzde": -9.17,
+            "isletme_nakit_akisi_mn_tl": 1649.0
+          }
+        ],
+        "not": "Tutarlar Is Yatirim'in yayimladigi (TMS 29 enflasyon duzeltmeli olabilen) tablolardandir; ceyreklik tutar, birikimli tutarlarin farkidir. Son 12 ay toplamlari farkli donem satin alma gucleri icerebilir (yaklasik deger).",
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 4,
+      "asama": "analiz",
+      "durum": "LOAD_MACRO_CONTEXT",
+      "arac": "get_macro_context",
+      "parametreler": {
+        "start": "2026-07-30",
+        "end": "2026-08-20",
+        "ticker": "CIMSA"
+      },
+      "tarih_araligi": {
+        "start": "2026-07-30",
+        "end": "2026-08-20"
+      },
+      "zaman": "2026-11-30T02:48:53.545+03:00",
+      "sure_ms": 7.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_macro_context",
+        "donem": {
+          "baslangic": "2026-07-30",
+          "bitis": "2026-08-20"
+        },
+        "usd_try": {
+          "donem_basi": 47.37,
+          "donem_basi_tarihi": "2026-07-30",
+          "donem_sonu": 47.94,
+          "donem_sonu_tarihi": "2026-08-20",
+          "donem_degisimi_yuzde": 1.21,
+          "son_20_gun_degisimi_yuzde": 1.21
+        },
+        "eur_try": {
+          "donem_basi": 54.4,
+          "donem_basi_tarihi": "2026-07-30",
+          "donem_sonu": 56.0,
+          "donem_sonu_tarihi": "2026-08-20",
+          "donem_degisimi_yuzde": 2.95,
+          "son_20_gun_degisimi_yuzde": 2.95
+        },
+        "tcmb_politika_faizi": {
+          "donem_basi_yuzde": 37.0,
+          "donem_sonu_yuzde": 37.0,
+          "son_degisiklik_tarihi": "2026-01-23",
+          "donem_ici_degisiklik_sayisi": 0,
+          "degisiklikler": []
+        },
+        "tufe": {
+          "son_aciklanan_ay": "2026-07",
+          "yillik_enflasyon_yuzde": 31.75,
+          "aylik_enflasyon_yuzde": 1.78,
+          "yayin_tarihi": "2026-08-03",
+          "donem_basinda_bilinen_yillik_yuzde": 32.11,
+          "yayin_tarihi_notu": "Yayin tarihi 'izleyen ayin 3'u (hafta sonuysa sonraki is gunu)' kuraliyla turetilmistir (yaklasik)."
+        },
+        "fed_faiz_araligi": {
+          "donem_basi_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "donem_sonu_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "son_degisiklik_tarihi": "2025-12-11",
+          "donem_ici_degisiklik_sayisi": 0
+        },
+        "kaynaklar": {
+          "kur": "Yahoo Finance gunluk kapanis",
+          "politika_faizi": "TCMB",
+          "tufe": "TUIK",
+          "fed": "Federal Reserve (FRED)"
+        },
+        "zaman_kurali": "Yalnizca 2026-08-20 tarihine kadar yayimlanmis veriler kullanildi.",
+        "kur_hisse_iliskisi": {
+          "kur": "USDTRY",
+          "hisse": "CIMSA",
+          "hafta_sayisi": 3,
+          "haftalik_korelasyon": 0.95,
+          "gunluk_korelasyon": -0.53,
+          "kurun_yukseldigi_haftalar": {
+            "hafta_sayisi": 3,
+            "hissenin_yukseldigi_hafta": 1,
+            "hissenin_dustugu_hafta": 2,
+            "hissenin_yukselme_orani_yuzde": 33.33,
+            "hisse_ortalama_getiri_yuzde": 0.27,
+            "hisse_medyan_getiri_yuzde": -0.04
+          },
+          "kurun_yukselmedigi_haftalar": {
+            "hafta_sayisi": 0
+          },
+          "kurun_en_cok_yukseldigi_haftalar_ust_ceyrek": {
+            "esik_haftalik_kur_degisimi_yuzde": 0.4,
+            "hafta_sayisi": 1,
+            "hissenin_yukseldigi_hafta": 1,
+            "hissenin_dustugu_hafta": 0,
+            "hissenin_yukselme_orani_yuzde": 100.0,
+            "hisse_ortalama_getiri_yuzde": 1.83,
+            "hisse_medyan_getiri_yuzde": 1.83
+          },
+          "yorum_siniri": "Korelasyon nedensellik degildir; gecmis iliski gelecegi garanti etmez.",
+          "uyari": "Kucuk orneklem: kurun yukseldigi hafta sayisi 3 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+        },
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 5,
+      "asama": "backtest",
+      "durum": "RUN_BACKTEST",
+      "arac": "run_backtest",
+      "parametreler": {
+        "strategy": "sector_laggard_catch_up",
+        "sector": "insaat_gayrimenkul",
+        "ticker": "CIMSA",
+        "start": "2025-08-01",
+        "end": "2026-08-20",
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "lookback": 15
+      },
+      "tarih_araligi": {
+        "start": "2025-08-01",
+        "end": "2026-08-20"
+      },
+      "zaman": "2026-11-30T02:49:13.954+03:00",
+      "sure_ms": 11.2,
+      "gecerli": true,
+      "cikti": {
+        "arac": "run_backtest",
+        "strateji": "sector_laggard_catch_up",
+        "test_donemi": {
+          "baslangic": "2025-08-01",
+          "bitis": "2026-08-20"
+        },
+        "sektor": "Insaat / GYO / Cimento",
+        "emsaller": [
+          "ENKAI",
+          "EKGYO",
+          "OYAKC",
+          "CIMSA"
+        ],
+        "odak_hisse": "CIMSA",
+        "kural": "Hissenin 15 gunluk getirisi sektor medyaninin en az 4.02 puan altina YENI dustugunde olay olusur; sonraki N gunde hisse emsallerinin medyanindan iyi getiri sagladiysa 'farki kapatti' sayilir.",
+        "geride_kalma_esigi_puan": 4.02,
+        "esik_kaynagi": "CIMSA hissesinin 2026-08-20 tarihindeki medyana farki (en az 1.0 puan)",
+        "olay_sayisi": 11,
+        "olay_tarihleri": [
+          "2025-08-01 CIMSA (-4.66 puan)",
+          "2025-08-15 CIMSA (-4.42 puan)",
+          "2025-08-20 CIMSA (-4.68 puan)",
+          "2025-10-02 CIMSA (-5.15 puan)",
+          "2025-10-17 CIMSA (-5.38 puan)",
+          "2025-11-21 CIMSA (-4.3 puan)",
+          "2026-01-07 CIMSA (-4.81 puan)",
+          "2026-01-14 CIMSA (-4.43 puan)",
+          "2026-05-26 CIMSA (-6.39 puan)",
+          "2026-07-14 CIMSA (-5.09 puan)",
+          "2026-08-12 CIMSA (-4.97 puan)"
+        ],
+        "yakalama_sonuclari": {
+          "5_gun": {
+            "tamamlanan_olay": 11,
+            "farki_kapatan_olay": 2,
+            "yanlis_pozitif_geride_kalmaya_devam": 9,
+            "isabet_orani_yuzde": 18.18,
+            "yanlis_pozitif_orani_yuzde": 81.82,
+            "medyan_goreli_getiri_puan": -1.93,
+            "ortalama_goreli_getiri_puan": -1.28
+          },
+          "10_gun": {
+            "tamamlanan_olay": 10,
+            "farki_kapatan_olay": 4,
+            "yanlis_pozitif_geride_kalmaya_devam": 6,
+            "isabet_orani_yuzde": 40.0,
+            "yanlis_pozitif_orani_yuzde": 60.0,
+            "medyan_goreli_getiri_puan": -1.05,
+            "ortalama_goreli_getiri_puan": -1.34
+          },
+          "20_gun": {
+            "tamamlanan_olay": 10,
+            "farki_kapatan_olay": 4,
+            "yanlis_pozitif_geride_kalmaya_devam": 6,
+            "isabet_orani_yuzde": 40.0,
+            "yanlis_pozitif_orani_yuzde": 60.0,
+            "medyan_goreli_getiri_puan": -1.19,
+            "ortalama_goreli_getiri_puan": -2.26
+          }
+        },
+        "strateji_performansi": {
+          "5_gun": {
+            "islem_sayisi": 11,
+            "ortalama_brut_getiri_yuzde": 1.4,
+            "ortalama_net_getiri_yuzde": 1.1,
+            "medyan_net_getiri_yuzde": -0.16,
+            "kazanma_orani_yuzde": 45.45,
+            "bilesik_net_getiri_yuzde": 12.21,
+            "azami_dusus_yuzde": -3.37,
+            "sharpe": 2.48,
+            "xu100_ayni_pencere_ortalama_yuzde": 1.78,
+            "xu100_farki_puan": -0.68,
+            "istatistik_disi_sinyal": 0
+          },
+          "10_gun": {
+            "islem_sayisi": 10,
+            "ortalama_brut_getiri_yuzde": 1.3,
+            "ortalama_net_getiri_yuzde": 1.0,
+            "medyan_net_getiri_yuzde": -0.35,
+            "kazanma_orani_yuzde": 50.0,
+            "bilesik_net_getiri_yuzde": 8.05,
+            "azami_dusus_yuzde": -16.37,
+            "sharpe": 0.7,
+            "xu100_ayni_pencere_ortalama_yuzde": 1.65,
+            "xu100_farki_puan": -0.65,
+            "istatistik_disi_sinyal": 1
+          },
+          "20_gun": {
+            "islem_sayisi": 10,
+            "ortalama_brut_getiri_yuzde": 1.4,
+            "ortalama_net_getiri_yuzde": 1.1,
+            "medyan_net_getiri_yuzde": -0.97,
+            "kazanma_orani_yuzde": 50.0,
+            "bilesik_net_getiri_yuzde": 8.09,
+            "azami_dusus_yuzde": -16.21,
+            "sharpe": 0.45,
+            "xu100_ayni_pencere_ortalama_yuzde": 3.92,
+            "xu100_farki_puan": -2.82,
+            "istatistik_disi_sinyal": 1
+          }
+        },
+        "karsilastirma": {
+          "xu100_al_tut_getiri_yuzde": 33.96,
+          "al_tut_getiri_yuzde": {
+            "CIMSA": -9.92
+          }
+        },
+        "uyarilar": [],
+        "varsayimlar": {
+          "sinyal_kaydirma_gun": 1,
+          "giris_cikis": "Sinyal t gunu kapanisinda olusur; giris t+1 kapanisi, cikis ufuk kadar islem gunu sonra kapanis.",
+          "tek_yon_komisyon_yuzde": 0.1,
+          "tek_yon_kayma_yuzde": 0.05,
+          "gidis_donus_maliyet_yuzde": 0.3
+        },
+        "sinir": "Gecmis test sonucu gelecek getiriyi garanti etmez."
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2025-08-01 - 2026-08-20); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "CIMSA icin 2025-08-01 - 2026-08-20 araliginda KAP'ta 5 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q2 (KAP aciklama 2025-08-05 22:44): FAVOK marji %18.28, Net Borc/FAVOK 2.56, net kar marji %7.45, ROE %8.93."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q3 (KAP aciklama 2025-10-31 18:28): FAVOK marji %20.64, Net Borc/FAVOK 2.37, net kar marji %12.54, ROE %8.08."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2025/Q4 (KAP aciklama 2026-02-26 19:19): FAVOK marji %19.19, Net Borc/FAVOK 2.36, net kar marji %8.0, ROE %9.34."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP aciklama 2026-04-29 19:37): FAVOK marji %12.64, Net Borc/FAVOK 2.27, net kar marji %6.06, ROE %11.92."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-03 20:25): FAVOK marji %19.71, Net Borc/FAVOK 2.57, net kar marji %11.82, ROE %12.15."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USD/TRY 2026-07-30 - 2026-08-20: 47.37 -> 47.94 (donem degisimi %1.21; son 20 gun %1.21)."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "EUR/TRY 2026-07-30 - 2026-08-20: 54.4 -> 56.0 (donem degisimi %2.95; son 20 gun %2.95)."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2026-07 (yayin 2026-08-03): yillik %31.75, aylik %1.78."
+      },
+      {
+        "id": "E15",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 0 degisiklik, sonuncusu 2025-12-11."
+      },
+      {
+        "id": "E16",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USDTRY - CIMSA tarihsel iliski (3 hafta): haftalik korelasyon 0.95, gunluk korelasyon -0.53."
+      },
+      {
+        "id": "E17",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukseldigi 3 haftada CIMSA 1 kez yukseldi, 2 kez dustu (yukselme orani %33.33; ortalama haftalik getiri %0.27)."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun en cok yukseldigi 1 haftada (haftalik kur artisi en az %0.4) CIMSA yukselme orani %100.0, ortalama haftalik getiri %1.83."
+      },
+      {
+        "id": "E19",
+        "tur": "uyari",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: kurun yukseldigi hafta sayisi 3 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E20",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Gecmis testi (2025-08-01 - 2026-08-20), emsaller ENKAI, EKGYO, OYAKC, CIMSA: esik 4.02 puan ile 11 geride kalma olayi (odak hisse: CIMSA)."
+      },
+      {
+        "id": "E21",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "5 gun icinde: 11 olayin 2 tanesinde fark kapandi (isabet %18.18); yanlis pozitif 9 (%81.82); medyan goreli getiri -1.93 puan."
+      },
+      {
+        "id": "E22",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "10 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.05 puan."
+      },
+      {
+        "id": "E23",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "20 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.19 puan."
+      },
+      {
+        "id": "E24",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 5 gun elde tutma: 11 islem, ortalama net getiri %1.1, kazanma orani %45.45, bilesik net getiri %12.21, azami dusus %-3.37, Sharpe 2.48, XU100'e fark -0.68 puan."
+      },
+      {
+        "id": "E25",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 10 gun elde tutma: 10 islem, ortalama net getiri %1.0, kazanma orani %50.0, bilesik net getiri %8.05, azami dusus %-16.37, Sharpe 0.7, XU100'e fark -0.65 puan."
+      },
+      {
+        "id": "E26",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 20 gun elde tutma: 10 islem, ortalama net getiri %1.1, kazanma orani %50.0, bilesik net getiri %8.09, azami dusus %-16.21, Sharpe 0.45, XU100'e fark -2.82 puan."
+      },
+      {
+        "id": "E27",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Karsilastirma: ayni donemde XU100 al-tut %33.96; hisse al-tut {'CIMSA': -9.92} (yuzde)."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan)."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q1 (KAP aciklama 2026-04-29 19:37): FAVOK marji %12.64, Net Borc/FAVOK 2.27, net kar marji %6.06, ROE %11.92."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 3,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-03 20:25): FAVOK marji %19.71, Net Borc/FAVOK 2.57, net kar marji %11.82, ROE %12.15."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "USD/TRY 2026-07-30 - 2026-08-20: 47.37 -> 47.94 (donem degisimi %1.21; son 20 gun %1.21)."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2026-07 (yayin 2026-08-03): yillik %31.75, aylik %1.78."
+      },
+      {
+        "id": "E17",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun yukseldigi 3 haftada CIMSA 1 kez yukseldi, 2 kez dustu (yukselme orani %33.33; ortalama haftalik getiri %0.27)."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 4,
+        "ifade": "Kurun en cok yukseldigi 1 haftada (haftalik kur artisi en az %0.4) CIMSA yukselme orani %100.0, ortalama haftalik getiri %1.83."
+      },
+      {
+        "id": "E20",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Gecmis testi (2025-08-01 - 2026-08-20), emsaller ENKAI, EKGYO, OYAKC, CIMSA: esik 4.02 puan ile 11 geride kalma olayi (odak hisse: CIMSA)."
+      },
+      {
+        "id": "E21",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "5 gun icinde: 11 olayin 2 tanesinde fark kapandi (isabet %18.18); yanlis pozitif 9 (%81.82); medyan goreli getiri -1.93 puan."
+      },
+      {
+        "id": "E22",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "10 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.05 puan."
+      },
+      {
+        "id": "E23",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "20 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.19 puan."
+      },
+      {
+        "id": "E26",
+        "tur": "bulgu",
+        "arac": "run_backtest",
+        "cagri_no": 5,
+        "ifade": "Strateji performansi (maliyet dahil) - 20 gun elde tutma: 10 islem, ortalama net getiri %1.1, kazanma orani %50.0, bilesik net getiri %8.09, azami dusus %-16.21, Sharpe 0.45, XU100'e fark -2.82 puan."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS",
+    "nedenler": [],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE",
+      "POTENTIAL_CATCH_UP_CANDIDATE"
+    ],
+    "arac_uyari_sayisi": 0
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-30T02:50:04.228+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 51
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "WATCH",
+    "aciklama": "Insaat / GYO / Cimento emsal grubunda (ENKAI, EKGYO, OYAKC, CIMSA) 2026-07-30 - 2026-08-20 arasındaki son 15 işlem gününde sektor medyan getirisi %1.81 (E2). Medyanın en çok gerisinde kalan hisse ENKAI: getirisi %-2.82, medyana farkı -4.63 puan. Lider EKGYO %8.86 getiri sağladı, medyanın ötesinde (E3). CIMSA % -2.21 getiri sağladı (E4). Geçmiş testinde (2025-08-01 - 2026-08-20) CIMSA için medyanın en az 4.02 puan gerisine düştüğü 11 benzer olay bulundu (E20). 5 gün içinde 11 olayın 2 tanesinde fark kapandı (isabet %18.18); 9 olayda hisse düştü (yanlış pozitif %81.82), medyan göreli getiri -1.93 puan (E21). 10 gün içinde 10 olayın 4 tanesinde fark kapandı (isabet %40.0); 6 olayda hisse düştü (yanlış pozitif %60.0), medyan göreli getiri -1.05 puan (E22). 20 gün içinde 10 olayın 4 tanesinde fark kapandı (isabet %40.0); 6 olayda hisse düştü (yanlış pozitif %60.0), medyan göreli getiri -1.19 puan (E23). İşlem maliyeti dahil 20 gün elde tutmada ortalama net getiri %1.1, kazanma oranı %50.0, azami düşüş %-16.21, XU100'e fark -2.82 puan (E26). CIMSA için son açıklanan çeyrekte (2026/Q2, KAP 2026-08-03 20:25) FAVÖK marjı %19.71 (önceki çeyrek %12.64), Net Borç/FAVÖK 2.57 (önceki 2.27) (E10) (E9). Makro bağlam: aynı pencerede USD/TRY %1.21 değişti (E11), TCMB politika faizi dönem sonunda %37.0 (E13); TUIK TUFE %1.78 değişti (E14). Tarihsel veride kurun yükseldiği 3 haftanın 1 tanesinde CIMSA yükseldi, 2 tanesinde düştü (yükselme oranı %33.33, ortalama haftalık getiri %0.27) (E17). Kurun en çok yükseldiği 1 haftada CIMSA yükselme oranı %100.0, ortalama haftalık getiri %1.83 (E18). Bu sonuçlar güçlü bir sonuç için yeterli değil; durum izlemeye değer olarak işaretlendi.",
+    "kullanilan_kanitlar": [
+      "E2",
+      "E3",
+      "E4",
+      "E20",
+      "E21",
+      "E22",
+      "E23",
+      "E26",
+      "E10",
+      "E9",
+      "E11",
+      "E13",
+      "E14",
+      "E17",
+      "E18"
+    ],
+    "uyarilar": [
+      "Geçmiş test sonucu gelecek getiriyi garanti etmez.",
+      "Bu çıktı yatırım tavsiyesi değildir.",
+      "Küçük örneklem ya da eksik geçmiş testi."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: WATCH\n\nAÇIKLAMA:\nInsaat / GYO / Cimento emsal grubunda (ENKAI, EKGYO, OYAKC, CIMSA) 2026-07-30 - 2026-08-20 arasındaki son 15 işlem gününde sektor medyan getirisi %1.81 (E2). Medyanın en çok gerisinde kalan hisse ENKAI: getirisi %-2.82, medyana farkı -4.63 puan. Lider EKGYO %8.86 getiri sağladı, medyanın ötesinde (E3). CIMSA % -2.21 getiri sağladı (E4). Geçmiş testinde (2025-08-01 - 2026-08-20) CIMSA için medyanın en az 4.02 puan gerisine düştüğü 11 benzer olay bulundu (E20). 5 gün içinde 11 olayın 2 tanesinde fark kapandı (isabet %18.18); 9 olayda hisse düştü (yanlış pozitif %81.82), medyan göreli getiri -1.93 puan (E21). 10 gün içinde 10 olayın 4 tanesinde fark kapandı (isabet %40.0); 6 olayda hisse düştü (yanlış pozitif %60.0), medyan göreli getiri -1.05 puan (E22). 20 gün içinde 10 olayın 4 tanesinde fark kapandı (isabet %40.0); 6 olayda hisse düştü (yanlış pozitif %60.0), medyan göreli getiri -1.19 puan (E23). İşlem maliyeti dahil 20 gün elde tutmada ortalama net getiri %1.1, kazanma oranı %50.0, azami düşüş %-16.21, XU100'e fark -2.82 puan (E26). CIMSA için son açıklanan çeyrekte (2026/Q2, KAP 2026-08-03 20:25) FAVÖK marjı %19.71 (önceki çeyrek %12.64), Net Borç/FAVÖK 2.57 (önceki 2.27) (E10) (E9). Makro bağlam: aynı pencerede USD/TRY %1.21 değişti (E11), TCMB politika faizi dönem sonunda %37.0 (E13); TUIK TUFE %1.78 değişti (E14). Tarihsel veride kurun yükseldiği 3 haftanın 1 tanesinde CIMSA yükseldi, 2 tanesinde düştü (yükselme oranı %33.33, ortalama haftalık getiri %0.27) (E17). Kurun en çok yükseldiği 1 haftada CIMSA yükselme oranı %100.0, ortalama haftalık getiri %1.83 (E18). Bu sonuçlar güçlü bir sonuç için yeterli değil; durum izlemeye değer olarak işaretlendi.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [rank_sector_relative_strength]: Insaat / GYO / Cimento (ENKAI, EKGYO, OYAKC, CIMSA) son 15 islem gunu (2026-07-30 - 2026-08-20): sektor medyan getirisi %1.81.\n  E3 [rank_sector_relative_strength]: En geride kalan ENKAI: getiri %-2.82, sektor medyanina fark -4.63 puan. Lider EKGYO: getiri %8.86, fark 7.04 puan.\n  E4 [rank_sector_relative_strength]: Siralama (zayiftan gucluye): ENKAI %-2.82 (fark -4.63 puan); CIMSA %-2.21 (fark -4.02 puan); OYAKC %5.83 (fark 4.02 puan); EKGYO %8.86 (fark 7.04 puan).\n  E9 [get_fundamental_metrics]: 2026/Q1 (KAP aciklama 2026-04-29 19:37): FAVOK marji %12.64, Net Borc/FAVOK 2.27, net kar marji %6.06, ROE %11.92.\n  E10 [get_fundamental_metrics]: 2026/Q2 (KAP aciklama 2026-08-03 20:25): FAVOK marji %19.71, Net Borc/FAVOK 2.57, net kar marji %11.82, ROE %12.15.\n  E11 [get_macro_context]: USD/TRY 2026-07-30 - 2026-08-20: 47.37 -> 47.94 (donem degisimi %1.21; son 20 gun %1.21).\n  E13 [get_macro_context]: TCMB politika faizi: donem basi %37.0, donem sonu %37.0; donemde 0 degisiklik, sonuncusu 2026-01-23.\n  E14 [get_macro_context]: TUFE (TUIK) son aciklanan ay 2026-07 (yayin 2026-08-03): yillik %31.75, aylik %1.78.\n  E17 [get_macro_context]: Kurun yukseldigi 3 haftada CIMSA 1 kez yukseldi, 2 kez dustu (yukselme orani %33.33; ortalama haftalik getiri %0.27).\n  E18 [get_macro_context]: Kurun en cok yukseldigi 1 haftada (haftalik kur artisi en az %0.4) CIMSA yukselme orani %100.0, ortalama haftalik getiri %1.83.\n  E20 [run_backtest]: Gecmis testi (2025-08-01 - 2026-08-20), emsaller ENKAI, EKGYO, OYAKC, CIMSA: esik 4.02 puan ile 11 geride kalma olayi (odak hisse: CIMSA).\n  E21 [run_backtest]: 5 gun icinde: 11 olayin 2 tanesinde fark kapandi (isabet %18.18); yanlis pozitif 9 (%81.82); medyan goreli getiri -1.93 puan.\n  E22 [run_backtest]: 10 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.05 puan.\n  E23 [run_backtest]: 20 gun icinde: 10 olayin 4 tanesinde fark kapandi (isabet %40.0); yanlis pozitif 6 (%60.0); medyan goreli getiri -1.19 puan.\n  E26 [run_backtest]: Strateji performansi (maliyet dahil) - 20 gun elde tutma: 10 islem, ortalama net getiri %1.1, kazanma orani %50.0, bilesik net getiri %8.09, azami dusus %-16.21, Sharpe 0.45, XU100'e fark -2.82 puan.\n\nUYARILAR:\n  - Geçmiş test sonucu gelecek getiriyi garanti etmez.\n  - Bu çıktı yatırım tavsiyesi değildir.\n  - Küçük örneklem ya da eksik geçmiş testi.\n\nRİSK KAPISI: PASS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-30T02:50:04.228+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-30T02:50:04.228+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "get_fundamental_metrics",
+      "get_macro_context",
+      "rank_sector_relative_strength",
+      "run_backtest"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B07",
+        "baslik": "Sektor geride kalma (lag score) ve yakalama",
+        "skor": 21.7,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 11; src/econllm/araclar/sektor.py, backtest.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B17",
+        "baslik": "Makro baglam ve kur duyarliligi",
+        "skor": 12.05,
+        "kaynak": {
+          "tur": "veri kaynagi notu",
+          "ad": "TCMB, TUIK, Federal Reserve (FRED), Yahoo Finance; src/econllm/araclar/makro.py"
+        }
+      }
+    ]
+  },
+  "yargi_denetimi": {
+    "cikarilan_cumleler": []
+  }
+}

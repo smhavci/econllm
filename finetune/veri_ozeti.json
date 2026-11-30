@@ -1,0 +1,33 @@
+{
+ "tohum": 42,
+ "soru_sayilari": {
+  "sektor": 106,
+  "takvim": 109,
+  "teknik": 120,
+  "temel": 97,
+  "guvenlik": 83,
+  "engel": 17
+ },
+ "ornek_sayisi": 2133,
+ "asama_dagilimi": {
+  "aciklama": 532,
+  "analiz": 800,
+  "backtest": 269,
+  "veri_ve_kalite": 532
+ },
+ "dogrulama_soru_sayisi": 31,
+ "reddedilen": 0,
+ "sinama_icin_ayrilan_hisseler": [
+  "THYAO",
+  "ASELS",
+  "TUPRS",
+  "EREGL",
+  "MAVI",
+  "BIMAS",
+  "MGROS",
+  "GARAN",
+  "FROTO",
+  "TCELL"
+ ],
+ "sinama_soru_sayisi": 42
+}

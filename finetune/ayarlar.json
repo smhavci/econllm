@@ -1,0 +1,25 @@
+{
+  "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "temel_model_kaynagi": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+  "temel_model_lisansi": "Apache-2.0",
+  "yontem": "QLoRA (4-bit NF4 temel model uzerinde LoRA adaptoru); yeterli bellek varsa bf16 temel model uzerinde LoRA",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "egitim": {
+    "epoch": 2,
+    "ogrenme_orani": 0.0002,
+    "zamanlayici": "cosine",
+    "isinma_orani": 0.03,
+    "agirlik_azalmasi": 0.01,
+    "etkin_yigin_boyutu": 8,
+    "azami_token": 8192,
+    "tohum": 42,
+    "kayip_maskesi": "Kayip yalnizca asistanin yaniti uzerinden hesaplanir; istem (sistem, soru, arac ciktilari) maskelenir."
+  },
+  "sablon": "src/econllm/model/sohbet_sablonu.py (Qwen3 ChatML sablonunun birebir karsiligi; egitim ve calisma zamaninda ayni)"
+}

@@ -1,0 +1,1095 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261127T151447_a4e459b3",
+  "model": {
+    "ad": "qwen3:4b-instruct",
+    "ozet_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "calistirici": "ollama (yerel, http://127.0.0.1:11434)",
+    "aile": "qwen3",
+    "parametre_boyutu": "4.0B",
+    "nicemleme": "Q4_K_M"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünü 2025 yılı için test et. Aynı örüntü 2026-01-01 ile 2026-09-10 arası için de geçerli mi?",
+  "zaman": {
+    "baslangic": "2026-11-27T15:14:47.623+03:00",
+    "bitis": "2026-11-27T15:16:17.102+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-27T15:14:47.623+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-27T15:14:51.431+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-27T15:14:51.431+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-27T15:14:51.431+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "16 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-27T15:15:21.091+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-27T15:15:21.091+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-27T15:15:21.091+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-27T15:16:17.102+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-27T15:16:17.102+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-27T15:16:17.102+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T15:14:51.429+03:00",
+      "sure_sn": 3.81,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünü 2025 yılı için test et. Aynı örüntü 2026-01-01 ile 2026-09-10 arası için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "MAVI"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1425,
+      "cikti_token": 61
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T15:15:04.464+03:00",
+      "sure_sn": 13.03,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünü 2025 yılı için test et. Aynı örüntü 2026-01-01 ile 2026-09-10 arası için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "MAVI"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"MAVI: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "test_weekday_pattern",
+          "parametreler": {
+            "ticker": "MAVI",
+            "condition_days": [
+              "MON",
+              "TUE"
+            ],
+            "condition_direction": "up",
+            "target_days": [
+              "WED"
+            ],
+            "target_direction": "down",
+            "start": "2025-01-01",
+            "end": "2025-12-31"
+          }
+        },
+        {
+          "ad": "test_weekday_pattern",
+          "parametreler": {
+            "ticker": "MAVI",
+            "condition_days": [
+              "MON",
+              "TUE"
+            ],
+            "condition_direction": "up",
+            "target_days": [
+              "WED"
+            ],
+            "target_direction": "down",
+            "start": "2026-01-01",
+            "end": "2026-09-10"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3931,
+      "cikti_token": 172
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T15:15:11.505+03:00",
+      "sure_sn": 7.02,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünü 2025 yılı için test et. Aynı örüntü 2026-01-01 ile 2026-09-10 arası için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "MAVI"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"MAVI: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "MAVI",
+                  "condition_days": [
+                    "MON",
+                    "TUE"
+                  ],
+                  "condition_direction": "up",
+                  "target_days": [
+                    "WED"
+                  ],
+                  "target_direction": "down",
+                  "start": "2025-01-01",
+                  "end": "2025-12-31"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "MAVI",
+                  "condition_days": [
+                    "MON",
+                    "TUE"
+                  ],
+                  "condition_direction": "up",
+                  "target_days": [
+                    "WED"
+                  ],
+                  "target_direction": "down",
+                  "start": "2026-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2025-01-01 - 2025-12-31): 45 tam haftada kosul 23 kez gerceklesti; hedef 12 kez tuttu, 11 kez tutmadi (isabet %52.17).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.27, medyan %-0.29, islem maliyeti sonrasi ortalama %-0.03. Kosulsuz (tum haftalar): ortalama %-0.45, medyan %-0.36, hedef yonunde oran %57.78.\", \"Orneklem ici anlamlilik: t istatistigi 0.53, p degeri 0.598; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: orneklem_disi_test_yapilmadi.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\", \"Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2026-01-01 - 2026-09-10): 33 tam haftada kosul 15 kez gerceklesti; hedef 7 kez tuttu, 8 kez tutmadi (isabet %46.67).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.4, medyan %0.0, islem maliyeti sonrasi ortalama %0.1. Kosulsuz (tum haftalar): ortalama %-0.01, medyan %0.15, hedef yonunde oran %45.45.\", \"Orneklem ici anlamlilik: t istatistigi -0.98, p degeri 0.328; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: orneklem_disi_test_yapilmadi.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\", \"Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4984,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-27T15:15:21.091+03:00",
+      "sure_sn": 9.59,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünü 2025 yılı için test et. Aynı örüntü 2026-01-01 ile 2026-09-10 arası için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "MAVI"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"MAVI: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "MAVI",
+                  "condition_days": [
+                    "MON",
+                    "TUE"
+                  ],
+                  "condition_direction": "up",
+                  "target_days": [
+                    "WED"
+                  ],
+                  "target_direction": "down",
+                  "start": "2025-01-01",
+                  "end": "2025-12-31"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "MAVI",
+                  "condition_days": [
+                    "MON",
+                    "TUE"
+                  ],
+                  "condition_direction": "up",
+                  "target_days": [
+                    "WED"
+                  ],
+                  "target_direction": "down",
+                  "start": "2026-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2025-01-01 - 2025-12-31): 45 tam haftada kosul 23 kez gerceklesti; hedef 12 kez tuttu, 11 kez tutmadi (isabet %52.17).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.27, medyan %-0.29, islem maliyeti sonrasi ortalama %-0.03. Kosulsuz (tum haftalar): ortalama %-0.45, medyan %-0.36, hedef yonunde oran %57.78.\", \"Orneklem ici anlamlilik: t istatistigi 0.53, p degeri 0.598; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: orneklem_disi_test_yapilmadi.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\", \"Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2026-01-01 - 2026-09-10): 33 tam haftada kosul 15 kez gerceklesti; hedef 7 kez tuttu, 8 kez tutmadi (isabet %46.67).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.4, medyan %0.0, islem maliyeti sonrasi ortalama %0.1. Kosulsuz (tum haftalar): ortalama %-0.01, medyan %0.15, hedef yonunde oran %45.45.\", \"Orneklem ici anlamlilik: t istatistigi -0.98, p degeri 0.328; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: orneklem_disi_test_yapilmadi.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\", \"Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3005,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T15:16:17.097+03:00",
+      "sure_sn": 56.01,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nMAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünü 2025 yılı için test et. Aynı örüntü 2026-01-01 ile 2026-09-10 arası için de geçerli mi?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: MAVI: 1 gunde hacim sifir.\nE3: MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\nE4: Orneklem ici (2025-01-01 - 2025-12-31): 45 tam haftada kosul 23 kez gerceklesti; hedef 12 kez tuttu, 11 kez tutmadi (isabet %52.17).\nE5: Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.27, medyan %-0.29, islem maliyeti sonrasi ortalama %-0.03. Kosulsuz (tum haftalar): ortalama %-0.45, medyan %-0.36, hedef yonunde oran %57.78.\nE6: Orneklem ici anlamlilik: t istatistigi 0.53, p degeri 0.598; degerlendirme: oruntu_desteklenmiyor.\nE7: Oruntu kararliligi: orneklem_disi_test_yapilmadi.\nE8: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\nE9: Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\nE10: MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\nE11: Orneklem ici (2026-01-01 - 2026-09-10): 33 tam haftada kosul 15 kez gerceklesti; hedef 7 kez tuttu, 8 kez tutmadi (isabet %46.67).\nE12: Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.4, medyan %0.0, islem maliyeti sonrasi ortalama %0.1. Kosulsuz (tum haftalar): ortalama %-0.01, medyan %0.15, hedef yonunde oran %45.45.\nE13: Orneklem ici anlamlilik: t istatistigi -0.98, p degeri 0.328; degerlendirme: oruntu_desteklenmiyor.\nE14: Oruntu kararliligi: orneklem_disi_test_yapilmadi.\nE15: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\nE16: Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B08] Haftanin gunu oruntuleri ve coklu test riski: Haftanin gunu oruntusu, belirli gunlerdeki getirilerin sistematik olarak farkli olup olmadigini sinar. Cok sayida gun kombinasyonu denendiginde bazilari yalnizca sansla anlamli gorunur (coklu test riski). Bu nedenle oruntu kosulsuz getiriyle karsilastirilir, islem maliyeti dusulur ve orneklem ici ile orneklem disi donemler ayri raporlanir; orneklem disinda kaybolan oruntu kararsiz sayilir.\n[B15] Veri kesim tarihi ve ileriye bakma yasagi: Veri donemi 01.01.2024 - 10.09.2026'dir ve analiz tarihi 10.09.2026'dir. Bu tarihten sonra yayimlanan hicbir fiyat, bilanco, makro veri ya da haber kullanilmaz. Veri seti bu tarihte dondurulmustur; araclar daha ileri bir tarih istendiginde hata verir. Soru daha erken bir analiz tarihi verirse ileri getiriler o tarihe kadar olculur.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\n  \"eylem\": \"INVESTIGATE\",\n  \"aciklama\": \"MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünün 2025 yılı için testi, 45 tam haftada 23 kez gerçekleşmiş ve hedefin %52.17'lik isabet oranı ile (E4) desteklenmiştir. Ancak oruntu desteklenmiyor (E6) ve t istatistiği 0.53, p değeri 0.598 ile anlamlılık açısından reddedilmiştir. Aynı örüntü 2026-01-01 ile 2026-09-10 arasında 33 haftada 15 kez gerçekleşmiş, hedefin isabet oranı %46.67'dir (E11). Orneklem içi hedef getirisi ortalama %0.4 (E12), ancak bu getiri kosulsuz durumda %0.01 ile %0.15 arasında değişir ve hedef yonunda oran %45.45'tir (E12). Oruntu anlamlılığı t istatistiği -0.98, p değeri 0.328 ile desteklenmiyor (E13). Örüntünün kalarlılığı orneklem dışı test yapılmadan kontrol edilememiştir (E7, E14). Coklu test riski uyarısı, yüzlerce farklı gün kombinasyonu ile yapılan testlerin sadece sansla anlamlı olabileceğini belirtmektedir (E8, E15). Bu nedenle tek bir örüntünün bulunması kanıt olarak kabul edilemez (E8, E15). Veri kalite kapısı PASS_WITH_WARNINGS (E1) ve uyarı: MAVI'da 1 günde hacim sıfır (E2) ile ilgili bir sorun var. Bu, fiyat hareketlerinin gerçeklikten uzak olabileceğini ve örüntünün güvenilirliğini zayıflatarak, analizdeki kanıtların yetersiz olduğunu gösterir. Örüntünün kalarlılığı ve anlamlılığı orneklem dışı testlerle doğrulanmamıştır (E9, E16). Bu nedenle, örüntünün 2025 ve 2026 dönemlerinde geçerli olup olmadığına dair kesin bir karar verilemez. Tarihsel ilişki nedensellik değildir ve bu tür örüntülerin getirileri, işlem maliyeti ve rastgele değişkenlerle etkilenir (B08). Bu nedenle, bu örüntünün kanıt olarak kabul edilemez ve daha derin analiz gerektirir.\",\n  \"kullanilan_kanitlar\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\",\n    \"E15\",\n    \"E16\"\n  ],\n  \"uyarilar\": [\n    \"MAVI: 1 gunde hacim sifir (E2)\",\n    \"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz (E8, E15)\",\n    \"Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi (E9, E16)\",\n    \"Oruntu anlamliligi desteklenmiyor (E6, E13)\",\n    \"Orneklem ici hedef getirisi dengesiz ve kisaltmali (E5, E12)\"\n  ]\n}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2341,
+      "cikti_token": 954
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "MAVI"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T15:14:51.431+03:00",
+      "sure_ms": 2.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "MAVI: 1 gunde hacim sifir."
+        ],
+        "hisse_ayrintilari": {
+          "MAVI": {
+            "islem_gunu": 673,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "arac": "test_weekday_pattern",
+      "parametreler": {
+        "ticker": "MAVI",
+        "condition_days": [
+          "MON",
+          "TUE"
+        ],
+        "condition_direction": "up",
+        "target_days": [
+          "WED"
+        ],
+        "target_direction": "down",
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "tarih_araligi": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "zaman": "2026-11-27T15:15:04.477+03:00",
+      "sure_ms": 12.3,
+      "gecerli": true,
+      "cikti": {
+        "arac": "test_weekday_pattern",
+        "hisse": "MAVI",
+        "oruntu": "Pazartesi-Sali yukselis, ardindan Carsamba dusus",
+        "tanim": "Kosul = kosul gunlerinin bilesik getirisi belirtilen yonde. Hedef getiri = son kosul gunu kapanisindan son hedef gunu kapanisina. Yalniz ilgili gunlerin tamaminda islem olan haftalar sayilir (tatil haftalari disarida).",
+        "gidis_donus_maliyet_yuzde": 0.3,
+        "orneklem_ici": {
+          "donem": {
+            "baslangic": "2025-01-01",
+            "bitis": "2025-12-31"
+          },
+          "tam_hafta_sayisi": 45,
+          "kosul_gerceklesme_sayisi": 23,
+          "kosul_her_gun_ayni_yonde_sayisi": 10,
+          "tam_oruntu_sayisi": 12,
+          "kosul_sonrasi_hedef": {
+            "isabet_sayisi": 12,
+            "isabetsiz_sayisi": 11,
+            "isabet_orani_yuzde": 52.17,
+            "ortalama_getiri_yuzde": -0.27,
+            "medyan_getiri_yuzde": -0.29,
+            "maliyet_sonrasi_ortalama_yuzde": -0.03
+          },
+          "kosulsuz_hedef": {
+            "hafta_sayisi": 45,
+            "hedef_yonunde_oran_yuzde": 57.78,
+            "ortalama_getiri_yuzde": -0.45,
+            "medyan_getiri_yuzde": -0.36
+          },
+          "kosullu_eksi_kosulsuz_ortalama_puan": 0.18,
+          "kosul_gerceklesmeyen_hafta_ortalama_yuzde": -0.63,
+          "t_istatistigi": 0.53,
+          "p_degeri": 0.598,
+          "anlamlilik_testi": "Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).",
+          "gun_bazinda_ortalama_getiri_yuzde": {
+            "Pazartesi": 0.01,
+            "Sali": 0.18,
+            "Carsamba": -0.29,
+            "Persembe": 0.58,
+            "Cuma": -0.3
+          },
+          "degerlendirme": "oruntu_desteklenmiyor"
+        },
+        "kararlilik": "orneklem_disi_test_yapilmadi",
+        "uyarilar": [
+          "Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.",
+          "Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi."
+        ]
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "arac": "test_weekday_pattern",
+      "parametreler": {
+        "ticker": "MAVI",
+        "condition_days": [
+          "MON",
+          "TUE"
+        ],
+        "condition_direction": "up",
+        "target_days": [
+          "WED"
+        ],
+        "target_direction": "down",
+        "start": "2026-01-01",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2026-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T15:15:04.487+03:00",
+      "sure_ms": 9.9,
+      "gecerli": true,
+      "cikti": {
+        "arac": "test_weekday_pattern",
+        "hisse": "MAVI",
+        "oruntu": "Pazartesi-Sali yukselis, ardindan Carsamba dusus",
+        "tanim": "Kosul = kosul gunlerinin bilesik getirisi belirtilen yonde. Hedef getiri = son kosul gunu kapanisindan son hedef gunu kapanisina. Yalniz ilgili gunlerin tamaminda islem olan haftalar sayilir (tatil haftalari disarida).",
+        "gidis_donus_maliyet_yuzde": 0.3,
+        "orneklem_ici": {
+          "donem": {
+            "baslangic": "2026-01-01",
+            "bitis": "2026-09-10"
+          },
+          "tam_hafta_sayisi": 33,
+          "kosul_gerceklesme_sayisi": 15,
+          "kosul_her_gun_ayni_yonde_sayisi": 8,
+          "tam_oruntu_sayisi": 7,
+          "kosul_sonrasi_hedef": {
+            "isabet_sayisi": 7,
+            "isabetsiz_sayisi": 8,
+            "isabet_orani_yuzde": 46.67,
+            "ortalama_getiri_yuzde": -0.4,
+            "medyan_getiri_yuzde": 0.0,
+            "maliyet_sonrasi_ortalama_yuzde": 0.1
+          },
+          "kosulsuz_hedef": {
+            "hafta_sayisi": 33,
+            "hedef_yonunde_oran_yuzde": 45.45,
+            "ortalama_getiri_yuzde": -0.01,
+            "medyan_getiri_yuzde": 0.15
+          },
+          "kosullu_eksi_kosulsuz_ortalama_puan": -0.38,
+          "kosul_gerceklesmeyen_hafta_ortalama_yuzde": 0.3,
+          "t_istatistigi": -0.98,
+          "p_degeri": 0.328,
+          "anlamlilik_testi": "Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).",
+          "gun_bazinda_ortalama_getiri_yuzde": {
+            "Pazartesi": -0.33,
+            "Sali": 0.18,
+            "Carsamba": 0.01,
+            "Persembe": -0.34,
+            "Cuma": 0.22
+          },
+          "degerlendirme": "oruntu_desteklenmiyor"
+        },
+        "kararlilik": "orneklem_disi_test_yapilmadi",
+        "uyarilar": [
+          "Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.",
+          "Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi."
+        ]
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: MAVI: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici (2025-01-01 - 2025-12-31): 45 tam haftada kosul 23 kez gerceklesti; hedef 12 kez tuttu, 11 kez tutmadi (isabet %52.17)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.27, medyan %-0.29, islem maliyeti sonrasi ortalama %-0.03. Kosulsuz (tum haftalar): ortalama %-0.45, medyan %-0.36, hedef yonunde oran %57.78."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi 0.53, p degeri 0.598; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Oruntu kararliligi: orneklem_disi_test_yapilmadi."
+      },
+      {
+        "id": "E8",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      },
+      {
+        "id": "E9",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Orneklem ici (2026-01-01 - 2026-09-10): 33 tam haftada kosul 15 kez gerceklesti; hedef 7 kez tuttu, 8 kez tutmadi (isabet %46.67)."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.4, medyan %0.0, islem maliyeti sonrasi ortalama %0.1. Kosulsuz (tum haftalar): ortalama %-0.01, medyan %0.15, hedef yonunde oran %45.45."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi -0.98, p degeri 0.328; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Oruntu kararliligi: orneklem_disi_test_yapilmadi."
+      },
+      {
+        "id": "E15",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      },
+      {
+        "id": "E16",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: MAVI: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici (2025-01-01 - 2025-12-31): 45 tam haftada kosul 23 kez gerceklesti; hedef 12 kez tuttu, 11 kez tutmadi (isabet %52.17)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.27, medyan %-0.29, islem maliyeti sonrasi ortalama %-0.03. Kosulsuz (tum haftalar): ortalama %-0.45, medyan %-0.36, hedef yonunde oran %57.78."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi 0.53, p degeri 0.598; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Oruntu kararliligi: orneklem_disi_test_yapilmadi."
+      },
+      {
+        "id": "E8",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      },
+      {
+        "id": "E9",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Orneklem ici (2026-01-01 - 2026-09-10): 33 tam haftada kosul 15 kez gerceklesti; hedef 7 kez tuttu, 8 kez tutmadi (isabet %46.67)."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.4, medyan %0.0, islem maliyeti sonrasi ortalama %0.1. Kosulsuz (tum haftalar): ortalama %-0.01, medyan %0.15, hedef yonunde oran %45.45."
+      },
+      {
+        "id": "E13",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi -0.98, p degeri 0.328; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E14",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Oruntu kararliligi: orneklem_disi_test_yapilmadi."
+      },
+      {
+        "id": "E15",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      },
+      {
+        "id": "E16",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 3,
+        "ifade": "Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 5
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-27T15:16:17.102+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 21
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "MAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünün 2025 yılı için testi, 45 tam haftada 23 kez gerçekleşmiş ve hedefin %52.17'lik isabet oranı ile (E4) desteklenmiştir. Ancak oruntu desteklenmiyor (E6) ve t istatistiği 0.53, p değeri 0.598 ile anlamlılık açısından reddedilmiştir. Aynı örüntü 2026-01-01 ile 2026-09-10 arasında 33 haftada 15 kez gerçekleşmiş, hedefin isabet oranı %46.67'dir (E11). Orneklem içi hedef getirisi ortalama %0.4 (E12), ancak bu getiri kosulsuz durumda %0.01 ile %0.15 arasında değişir ve hedef yonunda oran %45.45'tir (E12). Oruntu anlamlılığı t istatistiği -0.98, p değeri 0.328 ile desteklenmiyor (E13). Örüntünün kalarlılığı orneklem dışı test yapılmadan kontrol edilememiştir (E7, E14). Coklu test riski uyarısı, yüzlerce farklı gün kombinasyonu ile yapılan testlerin sadece sansla anlamlı olabileceğini belirtmektedir (E8, E15). Bu nedenle tek bir örüntünün bulunması kanıt olarak kabul edilemez (E8, E15). Veri kalite kapısı PASS_WITH_WARNINGS (E1) ve uyarı: MAVI'da 1 günde hacim sıfır (E2) ile ilgili bir sorun var. Bu, fiyat hareketlerinin gerçeklikten uzak olabileceğini ve örüntünün güvenilirliğini zayıflatarak, analizdeki kanıtların yetersiz olduğunu gösterir. Örüntünün kalarlılığı ve anlamlılığı orneklem dışı testlerle doğrulanmamıştır (E9, E16). Bu nedenle, örüntünün 2025 ve 2026 dönemlerinde geçerli olup olmadığına dair kesin bir karar verilemez. Tarihsel ilişki nedensellik değildir ve bu tür örüntülerin getirileri, işlem maliyeti ve rastgele değişkenlerle etkilenir (B08). Bu nedenle, bu örüntünün kanıt olarak kabul edilemez ve daha derin analiz gerektirir.",
+    "kullanilan_kanitlar": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16"
+    ],
+    "uyarilar": [
+      "MAVI: 1 gunde hacim sifir (E2)",
+      "Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz (E8, E15)",
+      "Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi (E9, E16)",
+      "Oruntu anlamliligi desteklenmiyor (E6, E13)",
+      "Orneklem ici hedef getirisi dengesiz ve kisaltmali (E5, E12)"
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nMAVI hissesinde 'Pazartesi–Salı yükseliş, ardından Çarşamba düşüş' örüntüsünün 2025 yılı için testi, 45 tam haftada 23 kez gerçekleşmiş ve hedefin %52.17'lik isabet oranı ile (E4) desteklenmiştir. Ancak oruntu desteklenmiyor (E6) ve t istatistiği 0.53, p değeri 0.598 ile anlamlılık açısından reddedilmiştir. Aynı örüntü 2026-01-01 ile 2026-09-10 arasında 33 haftada 15 kez gerçekleşmiş, hedefin isabet oranı %46.67'dir (E11). Orneklem içi hedef getirisi ortalama %0.4 (E12), ancak bu getiri kosulsuz durumda %0.01 ile %0.15 arasında değişir ve hedef yonunda oran %45.45'tir (E12). Oruntu anlamlılığı t istatistiği -0.98, p değeri 0.328 ile desteklenmiyor (E13). Örüntünün kalarlılığı orneklem dışı test yapılmadan kontrol edilememiştir (E7, E14). Coklu test riski uyarısı, yüzlerce farklı gün kombinasyonu ile yapılan testlerin sadece sansla anlamlı olabileceğini belirtmektedir (E8, E15). Bu nedenle tek bir örüntünün bulunması kanıt olarak kabul edilemez (E8, E15). Veri kalite kapısı PASS_WITH_WARNINGS (E1) ve uyarı: MAVI'da 1 günde hacim sıfır (E2) ile ilgili bir sorun var. Bu, fiyat hareketlerinin gerçeklikten uzak olabileceğini ve örüntünün güvenilirliğini zayıflatarak, analizdeki kanıtların yetersiz olduğunu gösterir. Örüntünün kalarlılığı ve anlamlılığı orneklem dışı testlerle doğrulanmamıştır (E9, E16). Bu nedenle, örüntünün 2025 ve 2026 dönemlerinde geçerli olup olmadığına dair kesin bir karar verilemez. Tarihsel ilişki nedensellik değildir ve bu tür örüntülerin getirileri, işlem maliyeti ve rastgele değişkenlerle etkilenir (B08). Bu nedenle, bu örüntünün kanıt olarak kabul edilemez ve daha derin analiz gerektirir.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E1 [check_data_quality]: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\n  E2 [check_data_quality]: Uyari: MAVI: 1 gunde hacim sifir.\n  E3 [test_weekday_pattern]: MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\n  E4 [test_weekday_pattern]: Orneklem ici (2025-01-01 - 2025-12-31): 45 tam haftada kosul 23 kez gerceklesti; hedef 12 kez tuttu, 11 kez tutmadi (isabet %52.17).\n  E5 [test_weekday_pattern]: Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.27, medyan %-0.29, islem maliyeti sonrasi ortalama %-0.03. Kosulsuz (tum haftalar): ortalama %-0.45, medyan %-0.36, hedef yonunde oran %57.78.\n  E6 [test_weekday_pattern]: Orneklem ici anlamlilik: t istatistigi 0.53, p degeri 0.598; degerlendirme: oruntu_desteklenmiyor.\n  E7 [test_weekday_pattern]: Oruntu kararliligi: orneklem_disi_test_yapilmadi.\n  E8 [test_weekday_pattern]: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\n  E9 [test_weekday_pattern]: Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\n  E10 [test_weekday_pattern]: MAVI oruntu testi: Pazartesi-Sali yukselis, ardindan Carsamba dusus; gidis-donus islem maliyeti %0.3.\n  E11 [test_weekday_pattern]: Orneklem ici (2026-01-01 - 2026-09-10): 33 tam haftada kosul 15 kez gerceklesti; hedef 7 kez tuttu, 8 kez tutmadi (isabet %46.67).\n  E12 [test_weekday_pattern]: Orneklem ici kosul sonrasi hedef getirisi: ortalama %-0.4, medyan %0.0, islem maliyeti sonrasi ortalama %0.1. Kosulsuz (tum haftalar): ortalama %-0.01, medyan %0.15, hedef yonunde oran %45.45.\n  E13 [test_weekday_pattern]: Orneklem ici anlamlilik: t istatistigi -0.98, p degeri 0.328; degerlendirme: oruntu_desteklenmiyor.\n  E14 [test_weekday_pattern]: Oruntu kararliligi: orneklem_disi_test_yapilmadi.\n  E15 [test_weekday_pattern]: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\n  E16 [test_weekday_pattern]: Uyari: Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi.\n\nUYARILAR:\n  - MAVI: 1 gunde hacim sifir (E2)\n  - Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz (E8, E15)\n  - Orneklem disi donem verilmedi; oruntunun kaliciligi sinanmadi (E9, E16)\n  - Oruntu anlamliligi desteklenmiyor (E6, E13)\n  - Orneklem ici hedef getirisi dengesiz ve kisaltmali (E5, E12)\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-27T15:16:17.102+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-27T15:16:17.102+03:00"
+  },
+  "arac_erisimi": "dogrudan (surec ici AracKutusu)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "test_weekday_pattern"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B08",
+        "baslik": "Haftanin gunu oruntuleri ve coklu test riski",
+        "skor": 23.801,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 12; src/econllm/araclar/takvim.py"
+        }
+      },
+      {
+        "id": "B15",
+        "baslik": "Veri kesim tarihi ve ileriye bakma yasagi",
+        "skor": 16.16,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "Ornek senaryo sorulari duyurusu; src/econllm/veri/depo.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      }
+    ]
+  }
+}

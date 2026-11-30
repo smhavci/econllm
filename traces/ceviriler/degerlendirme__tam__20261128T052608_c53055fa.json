@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T052608_c53055fa.json",
+  "kaynak_sha256": "4efa20d6b0c16fa892670734d4bba217e08bbc4d44ce9ffe82d06aafce1a4025",
+  "zaman": "2026-11-30T16:58:28.282+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "In ASELS, the RSI formed 5 local dips and then rose between 2024-01-01 and 2026-09-10 (E4). Of the 5 completed events, 3 saw the price rise 5 days later, 2 did not (success rate 60.0%) (E5). Average returns after the event: 1 day -0.64%, 3 days -0.22%, 5 days -0.27%, 10 days -1.36% (E5). No event occurred when the RSI bottomed and volume was high (0 events) (E6). In 5 events that occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud, 5-day success was 3/5, average return -0.27% (E7). With combined costs, the average net return after holding 5 days was 0.37%, win rate 60.0%, and the difference to XU100 was -0.96 points (E20). As of 2026-09-10, the RSI was 56.92, the Supertrend was in an uptrend, and the price was above the Ichimoku cloud (E2). In the backtest (including transaction costs), the average net return over 5 days was 0.37%, but these results are not statistically reliable: the number of events was 5 (threshold 10) (E20, E12). Historical results do not guarantee future returns.",
+    "uyarilar": [
+      "Historical event statistics do not guarantee future returns.",
+      "Small sample: number of events below 10."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:58:28.282+03:00",
+      "sure_sn": 19.18,
+      "ham_cikti": "{\"explanation\": \"In ASELS, the RSI formed 5 local dips and then rose between 2024-01-01 and 2026-09-10 (E4). Of the 5 completed events, 3 saw the price rise 5 days later, 2 did not (success rate 60.0%) (E5). Average returns after the event: 1 day -0.64%, 3 days -0.22%, 5 days -0.27%, 10 days -1.36% (E5). No event occurred when the RSI bottomed and volume was high (0 events) (E6). In 5 events that occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud, 5-day success was 3/5, average return -0.27% (E7). With combined costs, the average net return after holding 5 days was 0.37%, win rate 60.0%, and the difference to XU100 was -0.96 points (E20). As of 2026-09-10, the RSI was 56.92, the Supertrend was in an uptrend, and the price was above the Ichimoku cloud (E2). In the backtest (including transaction costs), the average net return over 5 days was 0.37%, but these results are not statistically reliable: the number of events was 5 (threshold 10) (E20, E12). Historical results do not guarantee future returns.\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\", \"Small sample: number of events below 10.\"]}",
+      "istem_token": 704,
+      "cikti_token": 388
+    }
+  ]
+}

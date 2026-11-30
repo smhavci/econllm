@@ -1,0 +1,116 @@
+{
+ "veri_donemi": [
+  "2024-01-01",
+  "2026-09-10"
+ ],
+ "sektor": {
+  "grup_sayisi": 15,
+  "isabet_20g_yuzde_50_ustu_grup": 7
+ },
+ "takvim": {
+  "test_sayisi": 60,
+  "kararlilik_dagilimi": {
+   "oruntu_iki_donemde_de_desteklenmiyor": 53,
+   "yetersiz_orneklem": 6,
+   "kararsiz_yalniz_orneklem_disinda_gorunuyor": 1
+  }
+ },
+ "teknik": {
+  "bollinger_lower_touch": {
+   "olay": 691,
+   "basari_5g_yuzde": 57.12,
+   "ortalama_5g_yuzde": 1.14
+  },
+  "bollinger_upper_touch": {
+   "olay": 1081,
+   "basari_5g_yuzde": 43.33,
+   "ortalama_5g_yuzde": 0.89
+  },
+  "bollinger_middle_test": {
+   "olay": 1990,
+   "basari_5g_yuzde": 49.82,
+   "ortalama_5g_yuzde": 0.44
+  },
+  "rsi_trough": {
+   "olay": 418,
+   "basari_5g_yuzde": 62.71,
+   "ortalama_5g_yuzde": 1.64
+  },
+  "rsi_peak": {
+   "olay": 781,
+   "basari_5g_yuzde": 48.9,
+   "ortalama_5g_yuzde": 0.04
+  },
+  "supertrend_flip_up": {
+   "olay": 284,
+   "basari_5g_yuzde": 51.97,
+   "ortalama_5g_yuzde": 0.21
+  },
+  "supertrend_flip_down": {
+   "olay": 295,
+   "basari_5g_yuzde": 43.39,
+   "ortalama_5g_yuzde": 0.86
+  },
+  "kama_cross_up": {
+   "olay": 1421,
+   "basari_5g_yuzde": 53.46,
+   "ortalama_5g_yuzde": 0.98
+  },
+  "kama_cross_down": {
+   "olay": 1414,
+   "basari_5g_yuzde": 48.83,
+   "ortalama_5g_yuzde": 0.34
+  },
+  "kama_slope_up": {
+   "olay": 694,
+   "basari_5g_yuzde": 48.02,
+   "ortalama_5g_yuzde": 0.14
+  },
+  "kama_slope_down": {
+   "olay": 687,
+   "basari_5g_yuzde": 44.88,
+   "ortalama_5g_yuzde": 0.88
+  },
+  "ichimoku_breakout_up": {
+   "olay": 491,
+   "basari_5g_yuzde": 49.9,
+   "ortalama_5g_yuzde": 0.55
+  },
+  "ichimoku_breakdown": {
+   "olay": 492,
+   "basari_5g_yuzde": 47.86,
+   "ortalama_5g_yuzde": 0.59
+  },
+  "ichimoku_cloud_rejection": {
+   "olay": 374,
+   "basari_5g_yuzde": 44.84,
+   "ortalama_5g_yuzde": 0.75
+  },
+  "ichimoku_return_into_cloud": {
+   "olay": 402,
+   "basari_5g_yuzde": 52.5,
+   "ortalama_5g_yuzde": -0.01
+  }
+ },
+ "temel": {
+  "iyilesen": {
+   "1_gun": 0.24,
+   "5_gun": 0.52,
+   "20_gun": 0.82
+  },
+  "karisik": {
+   "1_gun": -0.43,
+   "5_gun": 0.22,
+   "20_gun": 0.83
+  },
+  "kotulesen": {
+   "1_gun": -1.38,
+   "5_gun": -1.88,
+   "20_gun": -0.49
+  }
+ },
+ "makro": {
+  "usd_try_degisim_yuzde": 67.09,
+  "politika_faizi_son_yuzde": 37.0
+ }
+}

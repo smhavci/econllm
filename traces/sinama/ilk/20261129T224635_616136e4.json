@@ -1,0 +1,883 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261129T224635_616136e4",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "AKBNK'nin 10.09.2026 itibarıyla destek ve direnç seviyeleri neler? RSI ve MACD ne durumda?",
+  "zaman": {
+    "baslangic": "2026-11-29T22:46:36.019+03:00",
+    "bitis": "2026-11-29T22:47:15.247+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-29T22:46:36.020+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-29T22:46:39.102+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-29T22:46:39.102+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-29T22:46:39.102+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "4 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-29T22:46:54.659+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-29T22:46:54.659+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-29T22:46:54.659+03:00",
+      "sonuc": "PASS",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-29T22:47:15.247+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-29T22:47:15.247+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-29T22:47:15.247+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T22:46:39.088+03:00",
+      "sure_sn": 3.07,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "AKBNK'nin 10.09.2026 itibarıyla destek ve direnç seviyeleri neler? RSI ve MACD ne durumda?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "AKBNK"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1391,
+      "cikti_token": 62
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:46:46.470+03:00",
+      "sure_sn": 7.37,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "AKBNK'nin 10.09.2026 itibarıyla destek ve direnç seviyeleri neler? RSI ve MACD ne durumda?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "AKBNK"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "find_support_resistance",
+          "parametreler": {
+            "ticker": "AKBNK",
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "tolerance": 2.0
+          }
+        },
+        {
+          "ad": "calculate_indicators",
+          "parametreler": {
+            "ticker": "AKBNK",
+            "start": "2024-01-01",
+            "end": "2026-09-10"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3883,
+      "cikti_token": 117
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:46:49.270+03:00",
+      "sure_sn": 2.78,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "AKBNK'nin 10.09.2026 itibarıyla destek ve direnç seviyeleri neler? RSI ve MACD ne durumda?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "AKBNK"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "find_support_resistance",
+                "arguments": {
+                  "ticker": "AKBNK",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "tolerance": 2.0
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "AKBNK",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "find_support_resistance",
+          "content": "{\"arac\": \"find_support_resistance\", \"bulgular\": [\"AKBNK (son kapanis 72.1): en cok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en cok dokunulan direnc 83.28 (3 dokunus, son 2026-06-25).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"AKBNK 2026-09-10 gostergeleri: kapanis 72.1, RSI14 53.93, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94.\", \"AKBNK Bollinger bantlari (2026-09-10): alt 67.71, orta 71.43, ust 75.16; donemde alt banda dokunulan gun 42, ust banda dokunulan gun 108.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4382,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-29T22:46:54.659+03:00",
+      "sure_sn": 5.39,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "AKBNK'nin 10.09.2026 itibarıyla destek ve direnç seviyeleri neler? RSI ve MACD ne durumda?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "AKBNK"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "find_support_resistance",
+                "arguments": {
+                  "ticker": "AKBNK",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "tolerance": 2.0
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "AKBNK",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "find_support_resistance",
+          "content": "{\"arac\": \"find_support_resistance\", \"bulgular\": [\"AKBNK (son kapanis 72.1): en cok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en cok dokunulan direnc 83.28 (3 dokunus, son 2026-06-25).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"AKBNK 2026-09-10 gostergeleri: kapanis 72.1, RSI14 53.93, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94.\", \"AKBNK Bollinger bantlari (2026-09-10): alt 67.71, orta 71.43, ust 75.16; donemde alt banda dokunulan gun 42, ust banda dokunulan gun 108.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2403,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-29T22:47:15.246+03:00",
+      "sure_sn": 20.58,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nAKBNK'nin 10.09.2026 itibarıyla destek ve direnç seviyeleri neler? RSI ve MACD ne durumda?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\nE2: AKBNK (son kapanis 72.1): en cok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en cok dokunulan direnc 83.28 (3 dokunus, son 2026-06-25).\nE3: AKBNK 2026-09-10 gostergeleri: kapanis 72.1, RSI14 53.93, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94.\nE4: AKBNK Bollinger bantlari (2026-09-10): alt 67.71, orta 71.43, ust 75.16; donemde alt banda dokunulan gun 42, ust banda dokunulan gun 108.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B21] Destek ve direnc bolgeleri: Destek ve direnc, fiyatin gecmiste tekrar tekrar dondugu seviyelerdir. Bu sistemde iki yaninda 5'er gun bulunan yerel dip ve tepeler (pivot) bulunur ve birbirine yakin pivotlar tek bolgede kumelenir; bolgenin gucu dokunus sayisi ve son dokunus tarihiyle olculur. Son 5 gunun pivotlari henuz onaylanamaz.\n[B02] RSI (Goreli Guc Endeksi): RSI, son 14 gundeki ortalama kazancin ortalama kayba oranindan turetilen 0-100 arasi bir momentum gostergesidir (Wilder yumusatmasi). Bu sistemde 'RSI yerel dibi', RSI'in son 10 gunun en dusugunde ve 40'in altinda olmasidir; onayli dip olayi icin RSI'in ertesi gun yukari donmesi beklenir, boylece gelecekteki veri kullanilmaz.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS\n- (kapı notu yok)\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"WATCH\", \"aciklama\": \"AKBNK 2026-09-10 itibarıyla kapanış 72.1 (E3). RSI 14 53.93, Supertrend yukselis yönünde, Ichimoku bulutun ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94 (E3). Bollinger Bantları (2026-09-10): alt 67.71, orta 71.43, ust 75.16; dönemde alt banda dokunulan gun 42, ust banda dokunulan gun 108 (E4). En çok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en çok dokunulan direnç 83.28 (3 dokunus, son 2026-06-25) (E2). RSI yerel dibi görünmediği için geçmiş olayların hiçbiri onaylanmadı; bu nedenle destek/direnç işaretleri ve RSI durumu geçici olarak belirlendi. Geçmiş RSI dibiyle gelecek kapanış arasındaki ilişki gelecek veriyi kullanmadığı için kesinlik taşımıyor. Tarihsel veriyle öngörülebilir bir durumun varlığına dair bilgi yoktur.\", \"kullanilan_kanitlar\": [\"E2\", \"E3\", \"E4\"], \"uyarilar\": [\"Geçmiş ilişki gelecek getiriyi garanti etmez.\", \"Bu çıktı yatırım tavsiyesi değildir.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1684,
+      "cikti_token": 399
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "AKBNK"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:46:39.101+03:00",
+      "sure_ms": 13.3,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [],
+        "hisse_ayrintilari": {
+          "AKBNK": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "find_support_resistance",
+      "parametreler": {
+        "ticker": "AKBNK",
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "tolerance": 2.0
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:46:46.475+03:00",
+      "sure_ms": 4.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "find_support_resistance",
+        "hisse": "AKBNK",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-09-10"
+        },
+        "son_kapanis": 72.1,
+        "yontem": "Pivot = iki yaninda 5'er gun bulunan yerel dip/tepe (son 5 gun pivot onayi alamaz); yuzde 2.0 icindeki pivotlar tek bolgede kumelenir. Donus gucu = dokunustan 5 gun sonraki getiri.",
+        "destek_bolgeleri": [
+          {
+            "seviye": 58.55,
+            "dokunus_sayisi": 6,
+            "son_dokunus": "2025-09-12",
+            "ortalama_donus_gucu_yuzde": 4.6
+          },
+          {
+            "seviye": 46.44,
+            "dokunus_sayisi": 4,
+            "son_dokunus": "2025-04-30",
+            "ortalama_donus_gucu_yuzde": 0.68
+          },
+          {
+            "seviye": 55.13,
+            "dokunus_sayisi": 4,
+            "son_dokunus": "2025-11-11",
+            "ortalama_donus_gucu_yuzde": 9.19
+          },
+          {
+            "seviye": 64.2,
+            "dokunus_sayisi": 4,
+            "son_dokunus": "2026-08-11",
+            "ortalama_donus_gucu_yuzde": 4.74
+          }
+        ],
+        "direnc_bolgeleri": [
+          {
+            "seviye": 83.28,
+            "dokunus_sayisi": 3,
+            "son_dokunus": "2026-06-25",
+            "ortalama_donus_gucu_yuzde": 3.88
+          },
+          {
+            "seviye": 90.52,
+            "dokunus_sayisi": 2,
+            "son_dokunus": "2026-02-27",
+            "ortalama_donus_gucu_yuzde": 11.95
+          },
+          {
+            "seviye": 74.85,
+            "dokunus_sayisi": 1,
+            "son_dokunus": "2026-08-26",
+            "ortalama_donus_gucu_yuzde": 2.26
+          }
+        ],
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "calculate_indicators",
+      "parametreler": {
+        "ticker": "AKBNK",
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:46:46.487+03:00",
+      "sure_ms": 12.3,
+      "gecerli": true,
+      "cikti": {
+        "arac": "calculate_indicators",
+        "hisse": "AKBNK",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-09-10",
+          "islem_gunu": 672
+        },
+        "gosterge_tarihi": "2026-09-10",
+        "kapanis": 72.1,
+        "trend": {
+          "sma20": 71.43,
+          "sma50": 69.42,
+          "ema20": 71.51,
+          "kama": 70.92,
+          "kama_egim_5gun_yuzde": 0.94,
+          "kapanis_kama_ustunde": true
+        },
+        "momentum": {
+          "rsi14": 53.93,
+          "macd": 1.09,
+          "macd_sinyal": 1.01,
+          "rsi_dip_bolgesinde": false,
+          "rsi_tepe_bolgesinde": false
+        },
+        "oynaklik": {
+          "bollinger_alt": 67.71,
+          "bollinger_orta": 71.43,
+          "bollinger_ust": 75.16,
+          "bant_genisligi_yuzde": 10.44,
+          "atr14": 2.34
+        },
+        "trend_durumu": {
+          "supertrend": "yukselis",
+          "ichimoku": "bulutun_ustunde"
+        },
+        "hacim": {
+          "hacim_z_skoru": 0.84,
+          "yuksek_hacim": false
+        },
+        "donem_icinde_gun_sayilari": {
+          "alt_banda_dokunulan_gun": 42,
+          "ust_banda_dokunulan_gun": 108,
+          "supertrend_dusus_gunu": 275,
+          "bulut_alti_gun": 231
+        },
+        "parametreler": {
+          "rsi_yerel_dip": {
+            "esik": 40.0,
+            "pencere_gun": 10
+          },
+          "sma": [
+            20,
+            50
+          ],
+          "ema": [
+            20
+          ],
+          "kama": {
+            "pencere": 10,
+            "hizli": 2,
+            "yavas": 30
+          },
+          "rsi": 14,
+          "macd": [
+            12,
+            26,
+            9
+          ],
+          "bollinger": {
+            "pencere": 20,
+            "carpan": 2.0
+          },
+          "atr": 14,
+          "supertrend": {
+            "pencere": 10,
+            "carpan": 3.0
+          },
+          "ichimoku": [
+            9,
+            26,
+            52
+          ],
+          "rsi_dip_esigi": 35.0,
+          "rsi_tepe_esigi": 65.0,
+          "yuksek_hacim_z": 1.0
+        }
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "find_support_resistance",
+        "cagri_no": 2,
+        "ifade": "AKBNK (son kapanis 72.1): en cok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en cok dokunulan direnc 83.28 (3 dokunus, son 2026-06-25)."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 3,
+        "ifade": "AKBNK 2026-09-10 gostergeleri: kapanis 72.1, RSI14 53.93, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 3,
+        "ifade": "AKBNK Bollinger bantlari (2026-09-10): alt 67.71, orta 71.43, ust 75.16; donemde alt banda dokunulan gun 42, ust banda dokunulan gun 108."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "find_support_resistance",
+        "cagri_no": 2,
+        "ifade": "AKBNK (son kapanis 72.1): en cok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en cok dokunulan direnc 83.28 (3 dokunus, son 2026-06-25)."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 3,
+        "ifade": "AKBNK 2026-09-10 gostergeleri: kapanis 72.1, RSI14 53.93, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 3,
+        "ifade": "AKBNK Bollinger bantlari (2026-09-10): alt 67.71, orta 71.43, ust 75.16; donemde alt banda dokunulan gun 42, ust banda dokunulan gun 108."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS",
+    "nedenler": [],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 0
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-29T22:47:15.247+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 14
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "WATCH",
+    "aciklama": "AKBNK 2026-09-10 itibarıyla kapanış 72.1 (E3). RSI 14 53.93, Supertrend yukselis yönünde, Ichimoku bulutun ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94 (E3). Bollinger Bantları (2026-09-10): alt 67.71, orta 71.43, ust 75.16; dönemde alt banda dokunulan gun 42, ust banda dokunulan gun 108 (E4). En çok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en çok dokunulan direnç 83.28 (3 dokunus, son 2026-06-25) (E2). RSI yerel dibi görünmediği için geçmiş olayların hiçbiri onaylanmadı; bu nedenle destek/direnç işaretleri ve RSI durumu geçici olarak belirlendi. Geçmiş RSI dibiyle gelecek kapanış arasındaki ilişki gelecek veriyi kullanmadığı için kesinlik taşımıyor. Tarihsel veriyle öngörülebilir bir durumun varlığına dair bilgi yoktur.",
+    "kullanilan_kanitlar": [
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "uyarilar": [
+      "Geçmiş ilişki gelecek getiriyi garanti etmez.",
+      "Bu çıktı yatırım tavsiyesi değildir."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: WATCH\n\nAÇIKLAMA:\nAKBNK 2026-09-10 itibarıyla kapanış 72.1 (E3). RSI 14 53.93, Supertrend yukselis yönünde, Ichimoku bulutun ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94 (E3). Bollinger Bantları (2026-09-10): alt 67.71, orta 71.43, ust 75.16; dönemde alt banda dokunulan gun 42, ust banda dokunulan gun 108 (E4). En çok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en çok dokunulan direnç 83.28 (3 dokunus, son 2026-06-25) (E2). RSI yerel dibi görünmediği için geçmiş olayların hiçbiri onaylanmadı; bu nedenle destek/direnç işaretleri ve RSI durumu geçici olarak belirlendi. Geçmiş RSI dibiyle gelecek kapanış arasındaki ilişki gelecek veriyi kullanmadığı için kesinlik taşımıyor. Tarihsel veriyle öngörülebilir bir durumun varlığına dair bilgi yoktur.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [find_support_resistance]: AKBNK (son kapanis 72.1): en cok dokunulan destek 58.55 (6 dokunus, son 2025-09-12); en cok dokunulan direnc 83.28 (3 dokunus, son 2026-06-25).\n  E3 [calculate_indicators]: AKBNK 2026-09-10 gostergeleri: kapanis 72.1, RSI14 53.93, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.94.\n  E4 [calculate_indicators]: AKBNK Bollinger bantlari (2026-09-10): alt 67.71, orta 71.43, ust 75.16; donemde alt banda dokunulan gun 42, ust banda dokunulan gun 108.\n\nUYARILAR:\n  - Geçmiş ilişki gelecek getiriyi garanti etmez.\n  - Bu çıktı yatırım tavsiyesi değildir.\n\nRİSK KAPISI: PASS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-29T22:47:15.247+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-29T22:47:15.247+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "calculate_indicators",
+      "check_data_quality",
+      "find_support_resistance"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B21",
+        "baslik": "Destek ve direnc bolgeleri",
+        "skor": 25.631,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 7; src/econllm/araclar/piyasa.py"
+        }
+      },
+      {
+        "id": "B02",
+        "baslik": "RSI (Goreli Guc Endeksi)",
+        "skor": 13.852,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "J. Welles Wilder, New Concepts in Technical Trading Systems (1978); proje kodu src/econllm/gostergeler/tablo.py",
+          "parametre": "pencere=14"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.526,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      }
+    ]
+  }
+}

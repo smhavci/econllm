@@ -1,0 +1,45 @@
+{
+  "kayit": "degerlendirme/tam/20261128T054321_6c71bf47.json",
+  "kaynak_sha256": "3942cdc1a6b1bde867a417332f6ff71a7f87b594919d47b67cb84f327ee312a9",
+  "zaman": "2026-11-30T16:53:19.576+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "For THYAO, 8 quarterly balance sheets were released between 2024-07-01 and 2026-06-30; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin decreased from 18.63% in the first announcement (2024/Q2, KAP 2024-08-05 18:20) to 8.24% in the last announcement (2026/Q1, KAP 2026-04-29 18:20); Net Debt/EBITDA increased from 1.85 to 2.55 during the same period (E11) (E18). There are 2 improved, 5 mixed, and 1 deteriorated announcements compared to the previous quarter. In the improved quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based 2.48 points, sector-based 1.73 points; 5 days XU100-based 8.11 points, sector-based 5.32 points; 20 days XU100-based 9.86 points, sector-based 10.71 points (E19). In the deteriorated quarters (1 announcement), the average abnormal return after announcement: 1 day XU100-based -2.26 points, sector-based -0.38 points; 5 days XU100-based 0.45 points, sector-based 3.46 points; 20 days XU100-based 3.33 points, sector-based 2.19 points (E21). 5 days XU100-based abnormal returns are better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E22). These results only indicate historical association; it cannot be concluded that improved balance sheets increase prices (E23). The number of announcements in each class is below the threshold, so the results are based on a small sample (E24, E25, E26). The evidence is insufficient for a strong conclusion; therefore, the analytical status is INVESTIGATE.",
+    "uyarilar": [
+      "Historical association does not imply causation; improved balance sheets do not mean prices will rise.",
+      "Small sample: number of announcements per class is below 10."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "1",
+          "20",
+          "5"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 1, 20, 5"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:52:56.018+03:00",
+      "sure_sn": 24.84,
+      "ham_cikti": "{\"explanation\": \"For THYAO, 8 quarterly balance sheets were released between 2024-07-01 and 2026-06-30; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin decreased from 18.63% in the first announcement (2024/Q2, KAP 2024-08-05 18:20) to 8.24% in the last announcement (2026/Q1, KAP 2026-04-29 18:20); Net Debt/EBITDA increased from 1.85 to 2.55 during the same period (E11) (E18). There are 2 improved, 5 mixed, and 1 deteriorated announcements compared to the previous quarter. In the improved quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based 2.48 points, sector-based 1.73 points; 5 days XU100-based 8.11 points, sector-based 5.32 points; 20 days XU100-based 9.86 points, sector-based 10.71 points (E19). In the deteriorated quarters (1 announcement), the average abnormal return after announcement: 1 day XU100-based -2.26 points, sector-based -0.38 points; 5 days XU100-based 0.45 points, sector-based 3.46 points; 20 days XU100-based 3.33 points, sector-based 2.19 points (E21). Abnormal returns over 5 days XU100-based are better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E22). These results only indicate historical association; it cannot be concluded that improved balance sheets increase prices (E23). The number of announcements in each class is below the threshold, so the results are based on a small sample (E24, E25, E26). The evidence is insufficient for a strong conclusion; therefore, the analytical status is INVESTIGATE.\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 976,
+      "cikti_token": 569
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:53:19.576+03:00",
+      "sure_sn": 23.56,
+      "ham_cikti": "{\"explanation\": \"For THYAO, 8 quarterly balance sheets were released between 2024-07-01 and 2026-06-30; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin decreased from 18.63% in the first announcement (2024/Q2, KAP 2024-08-05 18:20) to 8.24% in the last announcement (2026/Q1, KAP 2026-04-29 18:20); Net Debt/EBITDA increased from 1.85 to 2.55 during the same period (E11) (E18). There are 2 improved, 5 mixed, and 1 deteriorated announcements compared to the previous quarter. In the improved quarters (2 announcements), the average abnormal return after announcement: 1 day XU100-based 2.48 points, sector-based 1.73 points; 5 days XU100-based 8.11 points, sector-based 5.32 points; 20 days XU100-based 9.86 points, sector-based 10.71 points (E19). In the deteriorated quarters (1 announcement), the average abnormal return after announcement: 1 day XU100-based -2.26 points, sector-based -0.38 points; 5 days XU100-based 0.45 points, sector-based 3.46 points; 20 days XU100-based 3.33 points, sector-based 2.19 points (E21). 5 days XU100-based abnormal returns are better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E22). These results only indicate historical association; it cannot be concluded that improved balance sheets increase prices (E23). The number of announcements in each class is below the threshold, so the results are based on a small sample (E24, E25, E26). The evidence is insufficient for a strong conclusion; therefore, the analytical status is INVESTIGATE.\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 1596,
+      "cikti_token": 567
+    }
+  ]
+}

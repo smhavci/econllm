@@ -1,0 +1,27 @@
+{
+  "kayit": "degerlendirme/tam/20261128T051439_e8bc326c.json",
+  "kaynak_sha256": "88bb7d37c8d3f643e7fa489e558ee6362f5b2315278b575c3a3a29d28c1d46a0",
+  "zaman": "2026-11-30T17:01:17.103+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "The 'Monday–Tuesday rise, followed by Wednesday decline' pattern was tested for TCELL (E2). In the in-sample period (2024-01-01 - 2024-12-31), the condition was met in 21 of 45 full weeks; in 9 of these, the target was achieved, and in 12, it was not achieved (hit rate %42.86) (E3). The average return after the condition was %0.16, the median %0.27; for all weeks (without condition) the average was %0.19, the median %0.19. After transaction costs, the average return was %-0.46 (E4). The t-statistic was -0.1, the p-value was 0.922; the test indicates that the pattern was not supported during this period (E5). The pattern did not appear during this period, so it was not retained; out-of-sample testing was not performed (E6). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant merely by chance (E7).",
+    "uyarilar": [
+      "Multiple testing risk: finding a single pattern does not constitute evidence.",
+      "A past pattern may not continue into the future.",
+      "No out-of-sample period was provided; the pattern's persistence was not tested."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:01:17.103+03:00",
+      "sure_sn": 13.04,
+      "ham_cikti": "{\"explanation\": \"The 'Monday–Tuesday rise, followed by Wednesday decline' pattern was tested for TCELL (E2). In the in-sample period (2024-01-01 - 2024-12-31), the condition was met in 21 of 45 full weeks; in 9 of these, the target was achieved, and in 12, it was not achieved (hit rate %42.86) (E3). The average return after the condition was %0.16, the median %0.27; for all weeks (without condition) the average was %0.19, the median %0.19. After transaction costs, the average return was %-0.46 (E4). The t-statistic was -0.1, the p-value was 0.922; the test indicates that the pattern was not supported during this period (E5). The pattern did not appear during this period, so it was not retained; out-of-sample testing was not performed (E6). Additionally, there is a multiple testing risk: when many day combinations are tested, some may appear significant merely by chance (E7).\", \"warnings\": [\"Multiple testing risk: finding a single pattern does not constitute evidence.\", \"A past pattern may not continue into the future.\", \"No out-of-sample period was provided; the pattern's persistence was not tested.\"]}",
+      "istem_token": 614,
+      "cikti_token": 306
+    }
+  ]
+}

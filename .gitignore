@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+*.gguf
+data/ham/
+egitim_paketi.zip
+econllm_adapter.zip
+finetune/ara_kayit/
+finetune/yedek_*/
+teslim/
+traces/canli/
+traces/bellek.sqlite
+traces/llama_server.log
+config/yerel_model.json

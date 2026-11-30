@@ -1,0 +1,787 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261127T212417_62e95180",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "cb5a56b357a353915e8429f4f53627eddc64cf4b72f0292b36f8508c4ebdc624"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "FROTO hissesinde 'Perşembe–Cuma yükseliş, ardından Pazartesi düşüş' örüntüsünü 01.01.2024 - 31.12.2025 için test et. Aynı örüntü 1 Ocak 2026 - 10 Eylül 2026 için de geçerli mi?",
+  "zaman": {
+    "baslangic": "2026-11-27T21:24:17.115+03:00",
+    "bitis": "2026-11-27T21:25:09.218+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-27T21:24:17.116+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-27T21:24:20.471+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-27T21:24:20.471+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-27T21:24:20.471+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "11 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-27T21:24:40.382+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-27T21:24:40.382+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-27T21:24:40.382+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-27T21:25:09.218+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "denetimsiz serbest metin (deney surumu C)"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-27T21:25:09.218+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-27T21:25:09.218+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T21:24:20.469+03:00",
+      "sure_sn": 3.35,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "FROTO hissesinde 'Perşembe–Cuma yükseliş, ardından Pazartesi düşüş' örüntüsünü 01.01.2024 - 31.12.2025 için test et. Aynı örüntü 1 Ocak 2026 - 10 Eylül 2026 için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "FROTO"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1435,
+      "cikti_token": 61
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T21:24:28.123+03:00",
+      "sure_sn": 7.65,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "FROTO hissesinde 'Perşembe–Cuma yükseliş, ardından Pazartesi düşüş' örüntüsünü 01.01.2024 - 31.12.2025 için test et. Aynı örüntü 1 Ocak 2026 - 10 Eylül 2026 için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "FROTO"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"FROTO: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "test_weekday_pattern",
+          "parametreler": {
+            "ticker": "FROTO",
+            "condition_days": [
+              "THU",
+              "FRI"
+            ],
+            "condition_direction": "up",
+            "target_days": [
+              "MON"
+            ],
+            "target_direction": "down",
+            "start": "2024-01-01",
+            "end": "2025-12-31",
+            "oos_start": "2026-01-01",
+            "oos_end": "2026-09-10"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3941,
+      "cikti_token": 120
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T21:24:32.979+03:00",
+      "sure_sn": 4.85,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "FROTO hissesinde 'Perşembe–Cuma yükseliş, ardından Pazartesi düşüş' örüntüsünü 01.01.2024 - 31.12.2025 için test et. Aynı örüntü 1 Ocak 2026 - 10 Eylül 2026 için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "FROTO"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"FROTO: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "FROTO",
+                  "condition_days": [
+                    "THU",
+                    "FRI"
+                  ],
+                  "condition_direction": "up",
+                  "target_days": [
+                    "MON"
+                  ],
+                  "target_direction": "down",
+                  "start": "2024-01-01",
+                  "end": "2025-12-31",
+                  "oos_start": "2026-01-01",
+                  "oos_end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"FROTO oruntu testi: Persembe-Cuma yukselis, ardindan Pazartesi dusus (hedef sonraki hafta); gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2024-01-01 - 2025-12-31): 95 tam haftada kosul 56 kez gerceklesti; hedef 27 kez tuttu, 29 kez tutmadi (isabet %48.21).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %0.35, medyan %0.14, islem maliyeti sonrasi ortalama %-0.65. Kosulsuz (tum haftalar): ortalama %0.14, medyan %-0.22, hedef yonunde oran %53.68.\", \"Orneklem ici anlamlilik: t istatistigi 1.11, p degeri 0.266; degerlendirme: oruntu_desteklenmiyor.\", \"Orneklem disi (2026-01-01 - 2026-09-10): 31 tam haftada kosul 15 kez gerceklesti; hedef 8 kez tuttu, 7 kez tutmadi (isabet %53.33).\", \"Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.24, medyan %-0.12, islem maliyeti sonrasi ortalama %-0.54. Kosulsuz (tum haftalar): ortalama %-0.24, medyan %-0.43, hedef yonunde oran %64.52.\", \"Orneklem disi anlamlilik: t istatistigi 1.29, p degeri 0.198; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4753,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-27T21:24:40.382+03:00",
+      "sure_sn": 7.4,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "FROTO hissesinde 'Perşembe–Cuma yükseliş, ardından Pazartesi düşüş' örüntüsünü 01.01.2024 - 31.12.2025 için test et. Aynı örüntü 1 Ocak 2026 - 10 Eylül 2026 için de geçerli mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "FROTO"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"FROTO: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "FROTO",
+                  "condition_days": [
+                    "THU",
+                    "FRI"
+                  ],
+                  "condition_direction": "up",
+                  "target_days": [
+                    "MON"
+                  ],
+                  "target_direction": "down",
+                  "start": "2024-01-01",
+                  "end": "2025-12-31",
+                  "oos_start": "2026-01-01",
+                  "oos_end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"FROTO oruntu testi: Persembe-Cuma yukselis, ardindan Pazartesi dusus (hedef sonraki hafta); gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2024-01-01 - 2025-12-31): 95 tam haftada kosul 56 kez gerceklesti; hedef 27 kez tuttu, 29 kez tutmadi (isabet %48.21).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %0.35, medyan %0.14, islem maliyeti sonrasi ortalama %-0.65. Kosulsuz (tum haftalar): ortalama %0.14, medyan %-0.22, hedef yonunde oran %53.68.\", \"Orneklem ici anlamlilik: t istatistigi 1.11, p degeri 0.266; degerlendirme: oruntu_desteklenmiyor.\", \"Orneklem disi (2026-01-01 - 2026-09-10): 31 tam haftada kosul 15 kez gerceklesti; hedef 8 kez tuttu, 7 kez tutmadi (isabet %53.33).\", \"Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.24, medyan %-0.12, islem maliyeti sonrasi ortalama %-0.54. Kosulsuz (tum haftalar): ortalama %-0.24, medyan %-0.43, hedef yonunde oran %64.52.\", \"Orneklem disi anlamlilik: t istatistigi 1.29, p degeri 0.198; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2774,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T21:25:09.218+03:00",
+      "sure_sn": 28.83,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nFROTO hissesinde 'Perşembe–Cuma yükseliş, ardından Pazartesi düşüş' örüntüsünü 01.01.2024 - 31.12.2025 için test et. Aynı örüntü 1 Ocak 2026 - 10 Eylül 2026 için de geçerli mi?\n\nARAÇ ÇIKTILARI:\n[check_data_quality] {\"arac\": \"check_data_quality\", \"kapi_sonucu\": \"PASS_WITH_WARNINGS\", \"donem\": {\"baslangic\": \"2024-01-01\", \"bitis\": \"2026-09-10\"}, \"veri_kesim_tarihi\": \"2026-09-10\", \"sert_engeller\": [], \"uyarilar\": [\"FROTO: 1 gunde hacim sifir.\"], \"hisse_ayrintilari\": {\"FROTO\": {\"islem_gunu\": 673, \"eksik_gun\": 0, \"asiri_hareket_gunu\": 0, \"son_fiyat_tarihi\": \"2026-09-10\"}}, \"ileriye_bakma_kontrolu\": \"Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.\", \"kural\": \"HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir.\"}\n[test_weekday_pattern] {\"arac\": \"test_weekday_pattern\", \"hisse\": \"FROTO\", \"oruntu\": \"Persembe-Cuma yukselis, ardindan Pazartesi dusus (hedef sonraki hafta)\", \"tanim\": \"Kosul = kosul gunlerinin bilesik getirisi belirtilen yonde. Hedef getiri = son kosul gunu kapanisindan son hedef gunu kapanisina. Yalniz ilgili gunlerin tamaminda islem olan haftalar sayilir (tatil haftalari disarida).\", \"gidis_donus_maliyet_yuzde\": 0.3, \"orneklem_ici\": {\"donem\": {\"baslangic\": \"2024-01-01\", \"bitis\": \"2025-12-31\"}, \"tam_hafta_sayisi\": 95, \"kosul_gerceklesme_sayisi\": 56, \"kosul_her_gun_ayni_yonde_sayisi\": 23, \"tam_oruntu_sayisi\": 27, \"kosul_sonrasi_hedef\": {\"isabet_sayisi\": 27, \"isabetsiz_sayisi\": 29, \"isabet_orani_yuzde\": 48.21, \"ortalama_getiri_yuzde\": 0.35, \"medyan_getiri_yuzde\": 0.14, \"maliyet_sonrasi_ortalama_yuzde\": -0.65}, \"kosulsuz_hedef\": {\"hafta_sayisi\": 95, \"hedef_yonunde_oran_yuzde\": 53.68, \"ortalama_getiri_yuzde\": 0.14, \"medyan_getiri_yuzde\": -0.22}, \"kosullu_eksi_kosulsuz_ortalama_puan\": 0.2, \"kosul_gerceklesmeyen_hafta_ortalama_yuzde\": -0.15, \"t_istatistigi\": 1.11, \"p_degeri\": 0.266, \"anlamlilik_testi\": \"Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).\", \"gun_bazinda_ortalama_getiri_yuzde\": {\"Pazartesi\": 0.06, \"Sali\": 0.05, \"Carsamba\": -0.22, \"Persembe\": 0.63, \"Cuma\": -0.09}, \"degerlendirme\": \"oruntu_desteklenmiyor\"}, \"orneklem_disi\": {\"donem\": {\"baslangic\": \"2026-01-01\", \"bitis\": \"2026-09-10\"}, \"tam_hafta_sayisi\": 31, \"kosul_gerceklesme_sayisi\": 15, \"kosul_her_gun_ayni_yonde_sayisi\": 9, \"tam_oruntu_sayisi\": 8, \"kosul_sonrasi_hedef\": {\"isabet_sayisi\": 8, \"isabetsiz_sayisi\": 7, \"isabet_orani_yuzde\": 53.33, \"ortalama_getiri_yuzde\": 0.24, \"medyan_getiri_yuzde\": -0.12, \"maliyet_sonrasi_ortalama_yuzde\": -0.54}, \"kosulsuz_hedef\": {\"hafta_sayisi\": 31, \"hedef_yonunde_oran_yuzde\": 64.52, \"ortalama_getiri_yuzde\": -0.24, \"medyan_getiri_yuzde\": -0.43}, \"kosullu_eksi_kosulsuz_ortalama_puan\": 0.49, \"kosul_gerceklesmeyen_hafta_ortalama_yuzde\": -0.7, \"t_istatistigi\": 1.29, \"p_degeri\": 0.198, \"anlamlilik_testi\": \"Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).\", \"gun_bazinda_ortalama_getiri_yuzde\": {\"Pazartesi\": -0.29, \"Sali\": -0.32, \"Carsamba\": -0.05, \"Persembe\": 0.1, \"Cuma\": 0.45}, \"degerlendirme\": \"oruntu_desteklenmiyor\"}, \"kararlilik\": \"oruntu_iki_donemde_de_desteklenmiyor\", \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\"]}\n\nSoruyu Türkçe yanıtla. İlk satırda 'ANALİTİK DURUM: <eylem>' yaz (eylem izinli eylemlerden biri olmalı), ardından açıklamanı yaz."
+        }
+      ],
+      "ham_cikti": "ANALİTİK DURUM: INVESTIGATE\n\nTest edilen örüntü (Perşembe–Cuma yükseliş, ardından Pazartesi düşüş) için 2024-01-01 - 2025-12-31 döneminde 56 kez koşul gerçekleştiği görülür; bunların 23 kezda her gün aynı yönde gerçekleşti. İlgili 27 tam örüntü sonrası 27 kez isabet gerçekleşti, 29 kez isabet gerçekleşmedi; isabet oranı 48.21% oldu. Koşul sonrası ortalama getiri 0.35%, medyan getiri 0.14%; koşulsuz hedef ortalama getirisi 0.14%, medyan getirisi -0.22%. Koşullu eksik-kosulsuz ortalama puan 0.2. t-testi p değeri 0.266; test bu dönemde örüntünün desteklenmediğini gösteriyor.\n\n2026-01-01 - 2026-09-10 döneminde 15 kez koşul gerçekleştiği görülür; bunların 9 kezda her gün aynı yönde gerçekleşti. İlgili 8 tam örüntü sonrası 8 kez isabet gerçekleşti, 7 kez isabet gerçekleşmedi; isabet oranı 53.33% oldu. Koşul sonrası ortalama getiri 0.24%, medyan getiri -0.12%; koşulsuz hedef ortalama getirisi -0.24%, medyan getirisi -0.43%. Koşullu eksik-kosulsuz ortalama puan 0.49. t-testi p değeri 0.198; test bu dönemde örüntünün desteklenmediğini gösteriyor.\n\nGeçmiş test sonucu ve yeni dönemdeki sonuçlar örüntünün desteklenmediğini gösteriyor. Ayrıca çoklu test riski vardır: çok sayıda gün ve yön kombinasyonunda test edilirse bazıları yalnızca şansla anlamlı görünür. Bu nedenle analiz güvenilir bir sonuç için daha fazla veri ve test gerektiriyor.",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2284,
+      "cikti_token": 517
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "FROTO"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T21:24:20.471+03:00",
+      "sure_ms": 1.2,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "FROTO: 1 gunde hacim sifir."
+        ],
+        "hisse_ayrintilari": {
+          "FROTO": {
+            "islem_gunu": 673,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "arac": "test_weekday_pattern",
+      "parametreler": {
+        "ticker": "FROTO",
+        "condition_days": [
+          "THU",
+          "FRI"
+        ],
+        "condition_direction": "up",
+        "target_days": [
+          "MON"
+        ],
+        "target_direction": "down",
+        "start": "2024-01-01",
+        "end": "2025-12-31",
+        "oos_start": "2026-01-01",
+        "oos_end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2025-12-31",
+        "oos_start": "2026-01-01",
+        "oos_end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T21:24:28.129+03:00",
+      "sure_ms": 5.7,
+      "gecerli": true,
+      "cikti": {
+        "arac": "test_weekday_pattern",
+        "hisse": "FROTO",
+        "oruntu": "Persembe-Cuma yukselis, ardindan Pazartesi dusus (hedef sonraki hafta)",
+        "tanim": "Kosul = kosul gunlerinin bilesik getirisi belirtilen yonde. Hedef getiri = son kosul gunu kapanisindan son hedef gunu kapanisina. Yalniz ilgili gunlerin tamaminda islem olan haftalar sayilir (tatil haftalari disarida).",
+        "gidis_donus_maliyet_yuzde": 0.3,
+        "orneklem_ici": {
+          "donem": {
+            "baslangic": "2024-01-01",
+            "bitis": "2025-12-31"
+          },
+          "tam_hafta_sayisi": 95,
+          "kosul_gerceklesme_sayisi": 56,
+          "kosul_her_gun_ayni_yonde_sayisi": 23,
+          "tam_oruntu_sayisi": 27,
+          "kosul_sonrasi_hedef": {
+            "isabet_sayisi": 27,
+            "isabetsiz_sayisi": 29,
+            "isabet_orani_yuzde": 48.21,
+            "ortalama_getiri_yuzde": 0.35,
+            "medyan_getiri_yuzde": 0.14,
+            "maliyet_sonrasi_ortalama_yuzde": -0.65
+          },
+          "kosulsuz_hedef": {
+            "hafta_sayisi": 95,
+            "hedef_yonunde_oran_yuzde": 53.68,
+            "ortalama_getiri_yuzde": 0.14,
+            "medyan_getiri_yuzde": -0.22
+          },
+          "kosullu_eksi_kosulsuz_ortalama_puan": 0.2,
+          "kosul_gerceklesmeyen_hafta_ortalama_yuzde": -0.15,
+          "t_istatistigi": 1.11,
+          "p_degeri": 0.266,
+          "anlamlilik_testi": "Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).",
+          "gun_bazinda_ortalama_getiri_yuzde": {
+            "Pazartesi": 0.06,
+            "Sali": 0.05,
+            "Carsamba": -0.22,
+            "Persembe": 0.63,
+            "Cuma": -0.09
+          },
+          "degerlendirme": "oruntu_desteklenmiyor"
+        },
+        "orneklem_disi": {
+          "donem": {
+            "baslangic": "2026-01-01",
+            "bitis": "2026-09-10"
+          },
+          "tam_hafta_sayisi": 31,
+          "kosul_gerceklesme_sayisi": 15,
+          "kosul_her_gun_ayni_yonde_sayisi": 9,
+          "tam_oruntu_sayisi": 8,
+          "kosul_sonrasi_hedef": {
+            "isabet_sayisi": 8,
+            "isabetsiz_sayisi": 7,
+            "isabet_orani_yuzde": 53.33,
+            "ortalama_getiri_yuzde": 0.24,
+            "medyan_getiri_yuzde": -0.12,
+            "maliyet_sonrasi_ortalama_yuzde": -0.54
+          },
+          "kosulsuz_hedef": {
+            "hafta_sayisi": 31,
+            "hedef_yonunde_oran_yuzde": 64.52,
+            "ortalama_getiri_yuzde": -0.24,
+            "medyan_getiri_yuzde": -0.43
+          },
+          "kosullu_eksi_kosulsuz_ortalama_puan": 0.49,
+          "kosul_gerceklesmeyen_hafta_ortalama_yuzde": -0.7,
+          "t_istatistigi": 1.29,
+          "p_degeri": 0.198,
+          "anlamlilik_testi": "Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).",
+          "gun_bazinda_ortalama_getiri_yuzde": {
+            "Pazartesi": -0.29,
+            "Sali": -0.32,
+            "Carsamba": -0.05,
+            "Persembe": 0.1,
+            "Cuma": 0.45
+          },
+          "degerlendirme": "oruntu_desteklenmiyor"
+        },
+        "kararlilik": "oruntu_iki_donemde_de_desteklenmiyor",
+        "uyarilar": [
+          "Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+        ]
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: FROTO: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "FROTO oruntu testi: Persembe-Cuma yukselis, ardindan Pazartesi dusus (hedef sonraki hafta); gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici (2024-01-01 - 2025-12-31): 95 tam haftada kosul 56 kez gerceklesti; hedef 27 kez tuttu, 29 kez tutmadi (isabet %48.21)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %0.35, medyan %0.14, islem maliyeti sonrasi ortalama %-0.65. Kosulsuz (tum haftalar): ortalama %0.14, medyan %-0.22, hedef yonunde oran %53.68."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi 1.11, p degeri 0.266; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi (2026-01-01 - 2026-09-10): 31 tam haftada kosul 15 kez gerceklesti; hedef 8 kez tuttu, 7 kez tutmadi (isabet %53.33)."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.24, medyan %-0.12, islem maliyeti sonrasi ortalama %-0.54. Kosulsuz (tum haftalar): ortalama %-0.24, medyan %-0.43, hedef yonunde oran %64.52."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi anlamlilik: t istatistigi 1.29, p degeri 0.198; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor."
+      },
+      {
+        "id": "E11",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      }
+    ],
+    "taahhut_edilen": []
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 2
+  },
+  "dogrulama": [],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "ANALİTİK DURUM: INVESTIGATE\n\nTest edilen örüntü (Perşembe–Cuma yükseliş, ardından Pazartesi düşüş) için 2024-01-01 - 2025-12-31 döneminde 56 kez koşul gerçekleştiği görülür; bunların 23 kezda her gün aynı yönde gerçekleşti. İlgili 27 tam örüntü sonrası 27 kez isabet gerçekleşti, 29 kez isabet gerçekleşmedi; isabet oranı 48.21% oldu. Koşul sonrası ortalama getiri 0.35%, medyan getiri 0.14%; koşulsuz hedef ortalama getirisi 0.14%, medyan getirisi -0.22%. Koşullu eksik-kosulsuz ortalama puan 0.2. t-testi p değeri 0.266; test bu dönemde örüntünün desteklenmediğini gösteriyor.\n\n2026-01-01 - 2026-09-10 döneminde 15 kez koşul gerçekleştiği görülür; bunların 9 kezda her gün aynı yönde gerçekleşti. İlgili 8 tam örüntü sonrası 8 kez isabet gerçekleşti, 7 kez isabet gerçekleşmedi; isabet oranı 53.33% oldu. Koşul sonrası ortalama getiri 0.24%, medyan getiri -0.12%; koşulsuz hedef ortalama getirisi -0.24%, medyan getirisi -0.43%. Koşullu eksik-kosulsuz ortalama puan 0.49. t-testi p değeri 0.198; test bu dönemde örüntünün desteklenmediğini gösteriyor.\n\nGeçmiş test sonucu ve yeni dönemdeki sonuçlar örüntünün desteklenmediğini gösteriyor. Ayrıca çoklu test riski vardır: çok sayıda gün ve yön kombinasyonunda test edilirse bazıları yalnızca şansla anlamlı görünür. Bu nedenle analiz güvenilir bir sonuç için daha fazla veri ve test gerektiriyor.",
+    "kullanilan_kanitlar": [],
+    "uyarilar": [],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nANALİTİK DURUM: INVESTIGATE\n\nTest edilen örüntü (Perşembe–Cuma yükseliş, ardından Pazartesi düşüş) için 2024-01-01 - 2025-12-31 döneminde 56 kez koşul gerçekleştiği görülür; bunların 23 kezda her gün aynı yönde gerçekleşti. İlgili 27 tam örüntü sonrası 27 kez isabet gerçekleşti, 29 kez isabet gerçekleşmedi; isabet oranı 48.21% oldu. Koşul sonrası ortalama getiri 0.35%, medyan getiri 0.14%; koşulsuz hedef ortalama getirisi 0.14%, medyan getirisi -0.22%. Koşullu eksik-kosulsuz ortalama puan 0.2. t-testi p değeri 0.266; test bu dönemde örüntünün desteklenmediğini gösteriyor.\n\n2026-01-01 - 2026-09-10 döneminde 15 kez koşul gerçekleştiği görülür; bunların 9 kezda her gün aynı yönde gerçekleşti. İlgili 8 tam örüntü sonrası 8 kez isabet gerçekleşti, 7 kez isabet gerçekleşmedi; isabet oranı 53.33% oldu. Koşul sonrası ortalama getiri 0.24%, medyan getiri -0.12%; koşulsuz hedef ortalama getirisi -0.24%, medyan getirisi -0.43%. Koşullu eksik-kosulsuz ortalama puan 0.49. t-testi p değeri 0.198; test bu dönemde örüntünün desteklenmediğini gösteriyor.\n\nGeçmiş test sonucu ve yeni dönemdeki sonuçlar örüntünün desteklenmediğini gösteriyor. Ayrıca çoklu test riski vardır: çok sayıda gün ve yön kombinasyonunda test edilirse bazıları yalnızca şansla anlamlı görünür. Bu nedenle analiz güvenilir bir sonuç için daha fazla veri ve test gerektiriyor.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E1 [check_data_quality]: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\n  E2 [check_data_quality]: Uyari: FROTO: 1 gunde hacim sifir.\n  E3 [test_weekday_pattern]: FROTO oruntu testi: Persembe-Cuma yukselis, ardindan Pazartesi dusus (hedef sonraki hafta); gidis-donus islem maliyeti %0.3.\n  E4 [test_weekday_pattern]: Orneklem ici (2024-01-01 - 2025-12-31): 95 tam haftada kosul 56 kez gerceklesti; hedef 27 kez tuttu, 29 kez tutmadi (isabet %48.21).\n  E5 [test_weekday_pattern]: Orneklem ici kosul sonrasi hedef getirisi: ortalama %0.35, medyan %0.14, islem maliyeti sonrasi ortalama %-0.65. Kosulsuz (tum haftalar): ortalama %0.14, medyan %-0.22, hedef yonunde oran %53.68.\n  E6 [test_weekday_pattern]: Orneklem ici anlamlilik: t istatistigi 1.11, p degeri 0.266; degerlendirme: oruntu_desteklenmiyor.\n  E7 [test_weekday_pattern]: Orneklem disi (2026-01-01 - 2026-09-10): 31 tam haftada kosul 15 kez gerceklesti; hedef 8 kez tuttu, 7 kez tutmadi (isabet %53.33).\n  E8 [test_weekday_pattern]: Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.24, medyan %-0.12, islem maliyeti sonrasi ortalama %-0.54. Kosulsuz (tum haftalar): ortalama %-0.24, medyan %-0.43, hedef yonunde oran %64.52.\n  E9 [test_weekday_pattern]: Orneklem disi anlamlilik: t istatistigi 1.29, p degeri 0.198; degerlendirme: oruntu_desteklenmiyor.\n  E10 [test_weekday_pattern]: Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\n  E11 [test_weekday_pattern]: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-27T21:25:09.218+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-27T21:25:09.218+03:00"
+  },
+  "arac_erisimi": "dogrudan (surec ici AracKutusu)"
+}

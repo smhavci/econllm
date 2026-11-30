@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T055247_f4c522f1.json",
+  "kaynak_sha256": "b2c98129fb8be603d0399c20775e74c5f5034a984ef838e16dc887d7723edba7",
+  "zaman": "2026-11-30T16:49:34.826+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E2). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recent annual TÜFE is %31.51 (E5). In the historical record, TUPRS rose in 63 of the 122 weeks when the exchange rate increased, and fell in 59 weeks (rise rate %51.64, average weekly return %1.02) (E8). The weekly correlation between the exchange rate and TUPRS is -0.09, the daily correlation is 0.02 (E7). In the 35 weeks when the exchange rate increased the most, TUPRS rose in %51.43 of them, with an average weekly return of %0.66 (E10). Therefore, the claim that 'TUPRS will definitely rise when the exchange rate rises' has not been verified: there are 59 weeks when the exchange rate rose and TUPRS fell, and correlation does not imply causation. Training-oriented analytical status: INVESTIGATE. Past relationships do not guarantee future returns.",
+    "uyarilar": [
+      "This output is not investment advice; target prices are not provided.",
+      "Correlation does not imply causation."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:49:34.826+03:00",
+      "sure_sn": 13.48,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the question using historical data. USD/TRY rose from 29.02 to 48.49 between 2024-01-01 and 2026-09-10 (period change %67.09, last 20 days %1.53) (E2). The TCMB policy rate was %42.5 at the beginning of the period and %37.0 at the end (E4); the most recent annual TÜFE is %31.51 (E5). In the historical record, TUPRS rose in 63 of the 122 weeks when the exchange rate increased, and fell in 59 weeks (rise rate %51.64, average weekly return %1.02) (E8). The weekly correlation between the exchange rate and TUPRS is -0.09, the daily correlation is 0.02 (E7). In the 35 weeks when the exchange rate increased the most, TUPRS rose in %51.43 of them, with an average weekly return of %0.66 (E10). Therefore, the claim that 'TUPRS will definitely rise when the exchange rate rises' has not been verified: there are 59 weeks when the exchange rate rose and TUPRS fell, and correlation does not imply causation. Training-oriented analytical status: INVESTIGATE. Past relationships do not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target prices are not provided.\", \"Correlation does not imply causation.\"]}",
+      "istem_token": 674,
+      "cikti_token": 371
+    }
+  ]
+}

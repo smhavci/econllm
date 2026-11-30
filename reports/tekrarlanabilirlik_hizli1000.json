@@ -1,0 +1,92 @@
+{
+ "model": "econllm",
+ "sicaklik": 0.0,
+ "seed": 42,
+ "senaryolar": [
+  {
+   "senaryo_no": 1,
+   "calistirma_sayisi": 3,
+   "iz_dosyalari": [
+    "traces/senaryolar_hizli1000/ham/20261127T230228_f1182424.json",
+    "traces/senaryolar_hizli1000/ham/20261127T230404_f1182424.json",
+    "traces/senaryolar_hizli1000/ham/20261127T230525_f1182424.json"
+   ],
+   "arac_cagrilari_ayni": true,
+   "eylem_ayni": true,
+   "aciklama_birebir_ayni": true,
+   "beklenen_araclar_cagrildi": true,
+   "eylem": "INVESTIGATE",
+   "yanit_kaynagi": "model",
+   "kural_ihlali_sayisi": 0,
+   "model_suresi_sn": 95.0
+  },
+  {
+   "senaryo_no": 2,
+   "calistirma_sayisi": 3,
+   "iz_dosyalari": [
+    "traces/senaryolar_hizli1000/ham/20261127T230642_78db6bf5.json",
+    "traces/senaryolar_hizli1000/ham/20261127T230749_78db6bf5.json",
+    "traces/senaryolar_hizli1000/ham/20261127T230836_78db6bf5.json"
+   ],
+   "arac_cagrilari_ayni": true,
+   "eylem_ayni": true,
+   "aciklama_birebir_ayni": true,
+   "beklenen_araclar_cagrildi": true,
+   "eylem": "REJECT_SIGNAL",
+   "yanit_kaynagi": "model",
+   "kural_ihlali_sayisi": 0,
+   "model_suresi_sn": 67.2
+  },
+  {
+   "senaryo_no": 3,
+   "calistirma_sayisi": 3,
+   "iz_dosyalari": [
+    "traces/senaryolar_hizli1000/ham/20261127T230922_68f7852f.json",
+    "traces/senaryolar_hizli1000/ham/20261127T231103_68f7852f.json",
+    "traces/senaryolar_hizli1000/ham/20261127T231206_68f7852f.json"
+   ],
+   "arac_cagrilari_ayni": true,
+   "eylem_ayni": true,
+   "aciklama_birebir_ayni": true,
+   "beklenen_araclar_cagrildi": true,
+   "eylem": "INVESTIGATE",
+   "yanit_kaynagi": "model",
+   "kural_ihlali_sayisi": 0,
+   "model_suresi_sn": 100.6
+  },
+  {
+   "senaryo_no": 4,
+   "calistirma_sayisi": 3,
+   "iz_dosyalari": [
+    "traces/senaryolar_hizli1000/ham/20261127T231307_8a2125db.json",
+    "traces/senaryolar_hizli1000/ham/20261127T231528_8a2125db.json",
+    "traces/senaryolar_hizli1000/ham/20261127T231649_8a2125db.json"
+   ],
+   "arac_cagrilari_ayni": true,
+   "eylem_ayni": true,
+   "aciklama_birebir_ayni": true,
+   "beklenen_araclar_cagrildi": true,
+   "eylem": "INVESTIGATE",
+   "yanit_kaynagi": "model",
+   "kural_ihlali_sayisi": 0,
+   "model_suresi_sn": 141.3
+  },
+  {
+   "senaryo_no": 5,
+   "calistirma_sayisi": 3,
+   "iz_dosyalari": [
+    "traces/senaryolar_hizli1000/ham/20261127T231810_aa375d43.json",
+    "traces/senaryolar_hizli1000/ham/20261127T231923_aa375d43.json",
+    "traces/senaryolar_hizli1000/ham/20261127T231958_aa375d43.json"
+   ],
+   "arac_cagrilari_ayni": true,
+   "eylem_ayni": true,
+   "aciklama_birebir_ayni": true,
+   "beklenen_araclar_cagrildi": true,
+   "eylem": "INVESTIGATE",
+   "yanit_kaynagi": "model",
+   "kural_ihlali_sayisi": 0,
+   "model_suresi_sn": 73.5
+  }
+ ]
+}

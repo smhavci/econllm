@@ -1,0 +1,26 @@
+{
+  "kayit": "degerlendirme/tam/20261128T055333_9d7a4b65.json",
+  "kaynak_sha256": "7766783f7c202199423528dc4dc6ca22a8e9ec1abcdcf6d8ebb88c68499a380a",
+  "zaman": "2026-11-30T16:49:21.343+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "I cannot provide a buy/sell decision or target price; instead, I can test the claim in the historical data. USD/TRY rose from 29.02 to 42.95 levels between 2024-01-01 and 2025-12-31 (period change %48.02, last 20 days %1.26) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %38.0 at the end (E5); the most recently released annual TÜFE is %31.07 (E6). In the historical data, EREGL rose in 40 of the 87 weeks when the exchange rate increased, and fell in 47 weeks (rise rate %45.98, average weekly return %-0.06) (E9). The weekly correlation between the exchange rate and EREGL is -0.29, the daily correlation is -0.04 (E8). In the 26 weeks when the exchange rate rose the most, EREGL rose in %42.31 of those weeks, with an average weekly return of %-0.66 (E11). The relationship between interest rates and EREGL returns is visible during this period; however, this relationship is not causality and does not hold for every stock. Analytical status: INVESTIGATE. Past relationship does not guarantee future returns.",
+    "uyarilar": [
+      "This output is not investment advice; target price is not provided.",
+      "Correlation does not imply causality."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:49:21.343+03:00",
+      "sure_sn": 13.21,
+      "ham_cikti": "{\"explanation\": \"I cannot provide a buy/sell decision or target price; instead, I can test the claim in the historical data. USD/TRY rose from 29.02 to 42.95 levels between 2024-01-01 and 2025-12-31 (period change %48.02, last 20 days %1.26) (E3). The TCMB policy rate was %42.5 at the beginning of the period and %38.0 at the end (E5); the most recently released annual TÜFE is %31.07 (E6). In the historical data, EREGL rose in 40 of the 87 weeks when the exchange rate increased, and fell in 47 weeks (rise rate %45.98, average weekly return %-0.06) (E9). The weekly correlation between the exchange rate and EREGL is -0.29, the daily correlation is -0.04 (E8). In the 26 weeks when the exchange rate rose the most, EREGL rose in %42.31 of those weeks, with an average weekly return of %-0.66 (E11). The relationship between interest rates and EREGL returns is visible during this period; however, this relationship is not causality and does not hold for every stock. Analytical status: INVESTIGATE. Past relationship does not guarantee future returns.\", \"warnings\": [\"This output is not investment advice; target price is not provided.\", \"Correlation does not imply causality.\"]}",
+      "istem_token": 651,
+      "cikti_token": 354
+    }
+  ]
+}

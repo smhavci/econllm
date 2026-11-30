@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIST 100 Analysis Control System</title>
+  <link rel="stylesheet" href="/tema.css">
+  <link rel="stylesheet" href="/icerik.css">
+  <script type="module" src="/uygulama.js"></script>
+</head>
+<body>
+  <aside class="kenar" aria-label="Question history">
+    <div class="kenar_bas">
+      <div class="marka">
+        <span class="marka_isaret" aria-hidden="true"></span>
+        <div class="marka_yazi">
+          <strong>BIST 100 Analysis</strong>
+          <span>Control system · CSE-481</span>
+        </div>
+      </div>
+      <button id="yeniSoruDugmesi" class="dugme genis" type="button"></button>
+      <label class="arama">
+        <span id="aramaIkonu" aria-hidden="true"></span>
+        <input id="arama" type="search" placeholder="Search history" aria-label="Search history">
+      </label>
+    </div>
+    <nav id="gecmis" class="gecmis"></nav>
+    <div class="kenar_son">
+      <div id="ortamBilgisi" class="ortam"></div>
+      <button id="temaDugmesi" class="dugme ikonlu" type="button" aria-label="Switch between light and dark appearance"></button>
+    </div>
+  </aside>
+
+  <main class="ana_alan">
+    <div id="bildirim" class="bildirim" role="alert" hidden></div>
+    <div id="icerik" class="icerik" aria-live="polite"></div>
+  </main>
+</body>
+</html>

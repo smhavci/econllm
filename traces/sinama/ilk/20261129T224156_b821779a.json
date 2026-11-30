@@ -1,0 +1,916 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261129T224156_b821779a",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "PGSUS'ta 01.01.2024 – 30.06.2025 döneminde 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü var mı? 01.07.2025 – 10.09.2026 döneminde sürüyor mu?",
+  "zaman": {
+    "baslangic": "2026-11-29T22:41:56.183+03:00",
+    "bitis": "2026-11-29T22:42:51.247+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-29T22:41:56.183+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-29T22:41:59.487+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-29T22:41:59.487+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-29T22:41:59.487+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-29T22:42:12.200+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "11 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-29T22:42:19.652+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-29T22:42:19.652+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-29T22:42:19.652+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-29T22:42:51.247+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-29T22:42:51.247+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-29T22:42:51.247+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-29T22:41:59.482+03:00",
+      "sure_sn": 3.3,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "PGSUS'ta 01.01.2024 – 30.06.2025 döneminde 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü var mı? 01.07.2025 – 10.09.2026 döneminde sürüyor mu?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "PGSUS"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1440,
+      "cikti_token": 62
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:42:07.266+03:00",
+      "sure_sn": 7.78,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "PGSUS'ta 01.01.2024 – 30.06.2025 döneminde 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü var mı? 01.07.2025 – 10.09.2026 döneminde sürüyor mu?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "PGSUS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"PGSUS: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "test_weekday_pattern",
+          "parametreler": {
+            "ticker": "PGSUS",
+            "condition_days": [
+              "MON",
+              "TUE"
+            ],
+            "condition_direction": "down",
+            "target_days": [
+              "WED",
+              "THU",
+              "FRI"
+            ],
+            "target_direction": "up",
+            "start": "2024-01-01",
+            "end": "2025-06-30",
+            "oos_start": "2025-07-01",
+            "oos_end": "2026-09-10"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3948,
+      "cikti_token": 129
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-29T22:42:12.199+03:00",
+      "sure_sn": 4.93,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "PGSUS'ta 01.01.2024 – 30.06.2025 döneminde 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü var mı? 01.07.2025 – 10.09.2026 döneminde sürüyor mu?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "PGSUS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"PGSUS: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "PGSUS",
+                  "condition_days": [
+                    "MON",
+                    "TUE"
+                  ],
+                  "condition_direction": "down",
+                  "target_days": [
+                    "WED",
+                    "THU",
+                    "FRI"
+                  ],
+                  "target_direction": "up",
+                  "start": "2024-01-01",
+                  "end": "2025-06-30",
+                  "oos_start": "2025-07-01",
+                  "oos_end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"PGSUS oruntu testi: Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis; gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2024-01-01 - 2025-06-30): 63 tam haftada kosul 37 kez gerceklesti; hedef 25 kez tuttu, 12 kez tutmadi (isabet %67.57).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %1.33, medyan %2.59, islem maliyeti sonrasi ortalama %1.03. Kosulsuz (tum haftalar): ortalama %0.98, medyan %1.33, hedef yonunde oran %61.9.\", \"Orneklem ici anlamlilik: t istatistigi 0.76, p degeri 0.446; degerlendirme: oruntu_desteklenmiyor.\", \"Orneklem disi (2025-07-01 - 2026-09-10): 52 tam haftada kosul 29 kez gerceklesti; hedef 16 kez tuttu, 13 kez tutmadi (isabet %55.17).\", \"Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.33, medyan %0.13, islem maliyeti sonrasi ortalama %0.03. Kosulsuz (tum haftalar): ortalama %-0.3, medyan %-0.74, hedef yonunde oran %44.23.\", \"Orneklem disi anlamlilik: t istatistigi 1.72, p degeri 0.086; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4766,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-29T22:42:19.652+03:00",
+      "sure_sn": 7.45,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "PGSUS'ta 01.01.2024 – 30.06.2025 döneminde 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü var mı? 01.07.2025 – 10.09.2026 döneminde sürüyor mu?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "PGSUS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"PGSUS: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "test_weekday_pattern",
+                "arguments": {
+                  "ticker": "PGSUS",
+                  "condition_days": [
+                    "MON",
+                    "TUE"
+                  ],
+                  "condition_direction": "down",
+                  "target_days": [
+                    "WED",
+                    "THU",
+                    "FRI"
+                  ],
+                  "target_direction": "up",
+                  "start": "2024-01-01",
+                  "end": "2025-06-30",
+                  "oos_start": "2025-07-01",
+                  "oos_end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "test_weekday_pattern",
+          "content": "{\"arac\": \"test_weekday_pattern\", \"bulgular\": [\"PGSUS oruntu testi: Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis; gidis-donus islem maliyeti %0.3.\", \"Orneklem ici (2024-01-01 - 2025-06-30): 63 tam haftada kosul 37 kez gerceklesti; hedef 25 kez tuttu, 12 kez tutmadi (isabet %67.57).\", \"Orneklem ici kosul sonrasi hedef getirisi: ortalama %1.33, medyan %2.59, islem maliyeti sonrasi ortalama %1.03. Kosulsuz (tum haftalar): ortalama %0.98, medyan %1.33, hedef yonunde oran %61.9.\", \"Orneklem ici anlamlilik: t istatistigi 0.76, p degeri 0.446; degerlendirme: oruntu_desteklenmiyor.\", \"Orneklem disi (2025-07-01 - 2026-09-10): 52 tam haftada kosul 29 kez gerceklesti; hedef 16 kez tuttu, 13 kez tutmadi (isabet %55.17).\", \"Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.33, medyan %0.13, islem maliyeti sonrasi ortalama %0.03. Kosulsuz (tum haftalar): ortalama %-0.3, medyan %-0.74, hedef yonunde oran %44.23.\", \"Orneklem disi anlamlilik: t istatistigi 1.72, p degeri 0.086; degerlendirme: oruntu_desteklenmiyor.\", \"Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\"], \"uyarilar\": [\"Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2787,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-29T22:42:51.243+03:00",
+      "sure_sn": 31.59,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nPGSUS'ta 01.01.2024 – 30.06.2025 döneminde 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü var mı? 01.07.2025 – 10.09.2026 döneminde sürüyor mu?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: PGSUS: 1 gunde hacim sifir.\nE3: PGSUS oruntu testi: Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis; gidis-donus islem maliyeti %0.3.\nE4: Orneklem ici (2024-01-01 - 2025-06-30): 63 tam haftada kosul 37 kez gerceklesti; hedef 25 kez tuttu, 12 kez tutmadi (isabet %67.57).\nE5: Orneklem ici kosul sonrasi hedef getirisi: ortalama %1.33, medyan %2.59, islem maliyeti sonrasi ortalama %1.03. Kosulsuz (tum haftalar): ortalama %0.98, medyan %1.33, hedef yonunde oran %61.9.\nE6: Orneklem ici anlamlilik: t istatistigi 0.76, p degeri 0.446; degerlendirme: oruntu_desteklenmiyor.\nE7: Orneklem disi (2025-07-01 - 2026-09-10): 52 tam haftada kosul 29 kez gerceklesti; hedef 16 kez tuttu, 13 kez tutmadi (isabet %55.17).\nE8: Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.33, medyan %0.13, islem maliyeti sonrasi ortalama %0.03. Kosulsuz (tum haftalar): ortalama %-0.3, medyan %-0.74, hedef yonunde oran %44.23.\nE9: Orneklem disi anlamlilik: t istatistigi 1.72, p degeri 0.086; degerlendirme: oruntu_desteklenmiyor.\nE10: Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\nE11: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B08] Haftanin gunu oruntuleri ve coklu test riski: Haftanin gunu oruntusu, belirli gunlerdeki getirilerin sistematik olarak farkli olup olmadigini sinar. Cok sayida gun kombinasyonu denendiginde bazilari yalnizca sansla anlamli gorunur (coklu test riski). Bu nedenle oruntu kosulsuz getiriyle karsilastirilir, islem maliyeti dusulur ve orneklem ici ile orneklem disi donemler ayri raporlanir; orneklem disinda kaybolan oruntu kararsiz sayilir.\n[B15] Veri kesim tarihi ve ileriye bakma yasagi: Veri donemi 01.01.2024 - 10.09.2026'dir ve analiz tarihi 10.09.2026'dir. Bu tarihten sonra yayimlanan hicbir fiyat, bilanco, makro veri ya da haber kullanilmaz. Veri seti bu tarihte dondurulmustur; araclar daha ileri bir tarih istendiginde hata verir. Soru daha erken bir analiz tarihi verirse ileri getiriler o tarihe kadar olculur.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"REJECT_SIGNAL\", \"aciklama\": \"PGSUS için 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü test edildi (E3). Örneklem içi dönemde (2024-01-01 - 2025-06-30) 63 tam haftanın 37 tanesinde koşul gerçekleşti; bunların 25 tanesinde hedef tuttu, 12 tanesinde tutmadı (isabet %67.57) (E4). Koşul sonrası hedef getirisi ortalama %1.33, medyan %2.59; koşulsuz (tüm haftalar) ortalama %0.98, medyan %1.33. İşlem maliyeti sonrası ortalama %1.03 (E5). t istatistiği 0.76, p değeri 0.446; test bu dönemde örüntünün desteklenmediğini gösteriyor (E6). Örneklem dışı dönemde (2025-07-01 - 2026-09-10) 52 tam haftanın 29 tanesinde koşul gerçekleşti; bunların 16 tanesinde hedef tuttu, 13 tanesinde tutmadı (isabet %55.17) (E7). Koşul sonrası hedef getirisi ortalama %0.33, medyan %0.13; koşulsuz (tüm haftalar) ortalama %-0.3, medyan %-0.74. İşlem maliyeti sonrası ortalama %0.03 (E8). t istatistiği 1.72, p değeri 0.086; test bu dönemde örüntünün desteklenmediğini gösteriyor (E9). Örüntü kararsız: örüntü iki dönemde de desteklenmiyor (E10). Ayrıca çoklu test riski vardır: çok sayıda gün kombinasyonu denendiğinde bazıları yalnızca şansla anlamlı görünür (E11).\", \"kullanilan_kanitlar\": [\"E3\", \"E4\", \"E5\", \"E6\", \"E7\", \"E8\", \"E9\", \"E10\", \"E11\"], \"uyarilar\": [\"Çoklu test riski: tek bir örüntünün bulunması kanıt sayılmaz.\", \"Geçmiş örüntü gelecekte devam etmeyebilir.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2164,
+      "cikti_token": 614
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "PGSUS"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:41:59.487+03:00",
+      "sure_ms": 4.5,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "PGSUS: 1 gunde hacim sifir."
+        ],
+        "hisse_ayrintilari": {
+          "PGSUS": {
+            "islem_gunu": 673,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "arac": "test_weekday_pattern",
+      "parametreler": {
+        "ticker": "PGSUS",
+        "condition_days": [
+          "MON",
+          "TUE"
+        ],
+        "condition_direction": "down",
+        "target_days": [
+          "WED",
+          "THU",
+          "FRI"
+        ],
+        "target_direction": "up",
+        "start": "2024-01-01",
+        "end": "2025-06-30",
+        "oos_start": "2025-07-01",
+        "oos_end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2025-06-30",
+        "oos_start": "2025-07-01",
+        "oos_end": "2026-09-10"
+      },
+      "zaman": "2026-11-29T22:42:07.272+03:00",
+      "sure_ms": 6.5,
+      "gecerli": true,
+      "cikti": {
+        "arac": "test_weekday_pattern",
+        "hisse": "PGSUS",
+        "oruntu": "Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis",
+        "tanim": "Kosul = kosul gunlerinin bilesik getirisi belirtilen yonde. Hedef getiri = son kosul gunu kapanisindan son hedef gunu kapanisina. Yalniz ilgili gunlerin tamaminda islem olan haftalar sayilir (tatil haftalari disarida).",
+        "gidis_donus_maliyet_yuzde": 0.3,
+        "orneklem_ici": {
+          "donem": {
+            "baslangic": "2024-01-01",
+            "bitis": "2025-06-30"
+          },
+          "tam_hafta_sayisi": 63,
+          "kosul_gerceklesme_sayisi": 37,
+          "kosul_her_gun_ayni_yonde_sayisi": 16,
+          "tam_oruntu_sayisi": 25,
+          "kosul_sonrasi_hedef": {
+            "isabet_sayisi": 25,
+            "isabetsiz_sayisi": 12,
+            "isabet_orani_yuzde": 67.57,
+            "ortalama_getiri_yuzde": 1.33,
+            "medyan_getiri_yuzde": 2.59,
+            "maliyet_sonrasi_ortalama_yuzde": 1.03
+          },
+          "kosulsuz_hedef": {
+            "hafta_sayisi": 63,
+            "hedef_yonunde_oran_yuzde": 61.9,
+            "ortalama_getiri_yuzde": 0.98,
+            "medyan_getiri_yuzde": 1.33
+          },
+          "kosullu_eksi_kosulsuz_ortalama_puan": 0.35,
+          "kosul_gerceklesmeyen_hafta_ortalama_yuzde": 0.48,
+          "t_istatistigi": 0.76,
+          "p_degeri": 0.446,
+          "anlamlilik_testi": "Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).",
+          "gun_bazinda_ortalama_getiri_yuzde": {
+            "Pazartesi": 0.15,
+            "Sali": -0.08,
+            "Carsamba": -0.2,
+            "Persembe": 0.52,
+            "Cuma": 0.57
+          },
+          "degerlendirme": "oruntu_desteklenmiyor"
+        },
+        "orneklem_disi": {
+          "donem": {
+            "baslangic": "2025-07-01",
+            "bitis": "2026-09-10"
+          },
+          "tam_hafta_sayisi": 52,
+          "kosul_gerceklesme_sayisi": 29,
+          "kosul_her_gun_ayni_yonde_sayisi": 18,
+          "tam_oruntu_sayisi": 16,
+          "kosul_sonrasi_hedef": {
+            "isabet_sayisi": 16,
+            "isabetsiz_sayisi": 13,
+            "isabet_orani_yuzde": 55.17,
+            "ortalama_getiri_yuzde": 0.33,
+            "medyan_getiri_yuzde": 0.13,
+            "maliyet_sonrasi_ortalama_yuzde": 0.03
+          },
+          "kosulsuz_hedef": {
+            "hafta_sayisi": 52,
+            "hedef_yonunde_oran_yuzde": 44.23,
+            "ortalama_getiri_yuzde": -0.3,
+            "medyan_getiri_yuzde": -0.74
+          },
+          "kosullu_eksi_kosulsuz_ortalama_puan": 0.63,
+          "kosul_gerceklesmeyen_hafta_ortalama_yuzde": -1.09,
+          "t_istatistigi": 1.72,
+          "p_degeri": 0.086,
+          "anlamlilik_testi": "Welch t-testi: kosulun gerceklestigi ve gerceklesmedigi haftalarin hedef getirileri karsilastirilir (|t| >= 2 anlamli sayilir).",
+          "gun_bazinda_ortalama_getiri_yuzde": {
+            "Pazartesi": -0.12,
+            "Sali": -0.36,
+            "Carsamba": -0.43,
+            "Persembe": 0.06,
+            "Cuma": 0.09
+          },
+          "degerlendirme": "oruntu_desteklenmiyor"
+        },
+        "kararlilik": "oruntu_iki_donemde_de_desteklenmiyor",
+        "uyarilar": [
+          "Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+        ]
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: PGSUS: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "PGSUS oruntu testi: Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis; gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici (2024-01-01 - 2025-06-30): 63 tam haftada kosul 37 kez gerceklesti; hedef 25 kez tuttu, 12 kez tutmadi (isabet %67.57)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %1.33, medyan %2.59, islem maliyeti sonrasi ortalama %1.03. Kosulsuz (tum haftalar): ortalama %0.98, medyan %1.33, hedef yonunde oran %61.9."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi 0.76, p degeri 0.446; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi (2025-07-01 - 2026-09-10): 52 tam haftada kosul 29 kez gerceklesti; hedef 16 kez tuttu, 13 kez tutmadi (isabet %55.17)."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.33, medyan %0.13, islem maliyeti sonrasi ortalama %0.03. Kosulsuz (tum haftalar): ortalama %-0.3, medyan %-0.74, hedef yonunde oran %44.23."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi anlamlilik: t istatistigi 1.72, p degeri 0.086; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor."
+      },
+      {
+        "id": "E11",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "PGSUS oruntu testi: Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis; gidis-donus islem maliyeti %0.3."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici (2024-01-01 - 2025-06-30): 63 tam haftada kosul 37 kez gerceklesti; hedef 25 kez tuttu, 12 kez tutmadi (isabet %67.57)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici kosul sonrasi hedef getirisi: ortalama %1.33, medyan %2.59, islem maliyeti sonrasi ortalama %1.03. Kosulsuz (tum haftalar): ortalama %0.98, medyan %1.33, hedef yonunde oran %61.9."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem ici anlamlilik: t istatistigi 0.76, p degeri 0.446; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi (2025-07-01 - 2026-09-10): 52 tam haftada kosul 29 kez gerceklesti; hedef 16 kez tuttu, 13 kez tutmadi (isabet %55.17)."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.33, medyan %0.13, islem maliyeti sonrasi ortalama %0.03. Kosulsuz (tum haftalar): ortalama %-0.3, medyan %-0.74, hedef yonunde oran %44.23."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Orneklem disi anlamlilik: t istatistigi 1.72, p degeri 0.086; degerlendirme: oruntu_desteklenmiyor."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor."
+      },
+      {
+        "id": "E11",
+        "tur": "uyari",
+        "arac": "test_weekday_pattern",
+        "cagri_no": 2,
+        "ifade": "Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 2
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-29T22:42:51.247+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 24
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "REJECT_SIGNAL",
+    "aciklama": "PGSUS için 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü test edildi (E3). Örneklem içi dönemde (2024-01-01 - 2025-06-30) 63 tam haftanın 37 tanesinde koşul gerçekleşti; bunların 25 tanesinde hedef tuttu, 12 tanesinde tutmadı (isabet %67.57) (E4). Koşul sonrası hedef getirisi ortalama %1.33, medyan %2.59; koşulsuz (tüm haftalar) ortalama %0.98, medyan %1.33. İşlem maliyeti sonrası ortalama %1.03 (E5). t istatistiği 0.76, p değeri 0.446; test bu dönemde örüntünün desteklenmediğini gösteriyor (E6). Örneklem dışı dönemde (2025-07-01 - 2026-09-10) 52 tam haftanın 29 tanesinde koşul gerçekleşti; bunların 16 tanesinde hedef tuttu, 13 tanesinde tutmadı (isabet %55.17) (E7). Koşul sonrası hedef getirisi ortalama %0.33, medyan %0.13; koşulsuz (tüm haftalar) ortalama %-0.3, medyan %-0.74. İşlem maliyeti sonrası ortalama %0.03 (E8). t istatistiği 1.72, p değeri 0.086; test bu dönemde örüntünün desteklenmediğini gösteriyor (E9). Örüntü kararsız: örüntü iki dönemde de desteklenmiyor (E10). Ayrıca çoklu test riski vardır: çok sayıda gün kombinasyonu denendiğinde bazıları yalnızca şansla anlamlı görünür (E11).",
+    "kullanilan_kanitlar": [
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11"
+    ],
+    "uyarilar": [
+      "Çoklu test riski: tek bir örüntünün bulunması kanıt sayılmaz.",
+      "Geçmiş örüntü gelecekte devam etmeyebilir."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: REJECT_SIGNAL\n\nAÇIKLAMA:\nPGSUS için 'Pazartesi–Salı düşüş, ardından Çarşamba–Perşembe–Cuma yükseliş' örüntüsü test edildi (E3). Örneklem içi dönemde (2024-01-01 - 2025-06-30) 63 tam haftanın 37 tanesinde koşul gerçekleşti; bunların 25 tanesinde hedef tuttu, 12 tanesinde tutmadı (isabet %67.57) (E4). Koşul sonrası hedef getirisi ortalama %1.33, medyan %2.59; koşulsuz (tüm haftalar) ortalama %0.98, medyan %1.33. İşlem maliyeti sonrası ortalama %1.03 (E5). t istatistiği 0.76, p değeri 0.446; test bu dönemde örüntünün desteklenmediğini gösteriyor (E6). Örneklem dışı dönemde (2025-07-01 - 2026-09-10) 52 tam haftanın 29 tanesinde koşul gerçekleşti; bunların 16 tanesinde hedef tuttu, 13 tanesinde tutmadı (isabet %55.17) (E7). Koşul sonrası hedef getirisi ortalama %0.33, medyan %0.13; koşulsuz (tüm haftalar) ortalama %-0.3, medyan %-0.74. İşlem maliyeti sonrası ortalama %0.03 (E8). t istatistiği 1.72, p değeri 0.086; test bu dönemde örüntünün desteklenmediğini gösteriyor (E9). Örüntü kararsız: örüntü iki dönemde de desteklenmiyor (E10). Ayrıca çoklu test riski vardır: çok sayıda gün kombinasyonu denendiğinde bazıları yalnızca şansla anlamlı görünür (E11).\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E3 [test_weekday_pattern]: PGSUS oruntu testi: Pazartesi-Sali dusus, ardindan Carsamba-Persembe-Cuma yukselis; gidis-donus islem maliyeti %0.3.\n  E4 [test_weekday_pattern]: Orneklem ici (2024-01-01 - 2025-06-30): 63 tam haftada kosul 37 kez gerceklesti; hedef 25 kez tuttu, 12 kez tutmadi (isabet %67.57).\n  E5 [test_weekday_pattern]: Orneklem ici kosul sonrasi hedef getirisi: ortalama %1.33, medyan %2.59, islem maliyeti sonrasi ortalama %1.03. Kosulsuz (tum haftalar): ortalama %0.98, medyan %1.33, hedef yonunde oran %61.9.\n  E6 [test_weekday_pattern]: Orneklem ici anlamlilik: t istatistigi 0.76, p degeri 0.446; degerlendirme: oruntu_desteklenmiyor.\n  E7 [test_weekday_pattern]: Orneklem disi (2025-07-01 - 2026-09-10): 52 tam haftada kosul 29 kez gerceklesti; hedef 16 kez tuttu, 13 kez tutmadi (isabet %55.17).\n  E8 [test_weekday_pattern]: Orneklem disi kosul sonrasi hedef getirisi: ortalama %0.33, medyan %0.13, islem maliyeti sonrasi ortalama %0.03. Kosulsuz (tum haftalar): ortalama %-0.3, medyan %-0.74, hedef yonunde oran %44.23.\n  E9 [test_weekday_pattern]: Orneklem disi anlamlilik: t istatistigi 1.72, p degeri 0.086; degerlendirme: oruntu_desteklenmiyor.\n  E10 [test_weekday_pattern]: Oruntu kararliligi: oruntu_iki_donemde_de_desteklenmiyor.\n  E11 [test_weekday_pattern]: Uyari: Coklu test riski: 5 gun, 2 yon ve farkli gun kombinasyonlariyla yuzlerce oruntu denenebilir; bunlardan bazilari yalnizca sansla anlamli gorunur. Tek bir oruntunun bulunmasi kanit sayilmaz.\n\nUYARILAR:\n  - Çoklu test riski: tek bir örüntünün bulunması kanıt sayılmaz.\n  - Geçmiş örüntü gelecekte devam etmeyebilir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-29T22:42:51.247+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-29T22:42:51.247+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "test_weekday_pattern"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B08",
+        "baslik": "Haftanin gunu oruntuleri ve coklu test riski",
+        "skor": 24.112,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 12; src/econllm/araclar/takvim.py"
+        }
+      },
+      {
+        "id": "B15",
+        "baslik": "Veri kesim tarihi ve ileriye bakma yasagi",
+        "skor": 18.752,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "Ornek senaryo sorulari duyurusu; src/econllm/veri/depo.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      }
+    ]
+  }
+}

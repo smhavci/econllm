@@ -1,0 +1,2168 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261127T164633_fb718ef4",
+  "model": {
+    "ad": "qwen3:4b-instruct",
+    "ozet_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "calistirici": "ollama (yerel, http://127.0.0.1:11434)",
+    "aile": "qwen3",
+    "parametre_boyutu": "4.0B",
+    "nicemleme": "Q4_K_M"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "Bugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.",
+  "zaman": {
+    "baslangic": "2026-11-27T16:46:33.325+03:00",
+    "bitis": "2026-11-27T16:50:54.463+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-27T16:46:33.326+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-27T16:46:36.647+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-27T16:46:36.647+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-27T16:46:36.647+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-27T16:47:32.149+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "38 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-27T16:48:02.308+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-27T16:48:02.308+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-27T16:48:02.308+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-27T16:50:54.463+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "2. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-27T16:50:54.463+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-27T16:50:54.463+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T16:46:36.644+03:00",
+      "sure_sn": 3.32,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Bugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "ASELS"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1384,
+      "cikti_token": 61
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T16:47:08.343+03:00",
+      "sure_sn": 31.7,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Bugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "ASELS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "calculate_indicators",
+          "parametreler": {
+            "ticker": "ASELS",
+            "start": "2024-01-01",
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "find_support_resistance",
+          "parametreler": {
+            "ticker": "ASELS",
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "tolerance": 2.0
+          }
+        },
+        {
+          "ad": "detect_reversal_events",
+          "parametreler": {
+            "ticker": "ASELS",
+            "event_type": "bollinger_lower_touch",
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "horizons": [
+              1,
+              3,
+              5,
+              10
+            ]
+          }
+        },
+        {
+          "ad": "get_fundamental_metrics",
+          "parametreler": {
+            "ticker": "ASELS",
+            "start": "2024-01-01",
+            "end": "2026-09-10"
+          }
+        },
+        {
+          "ad": "get_macro_context",
+          "parametreler": {
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "ticker": "ASELS"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3875,
+      "cikti_token": 304
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T16:47:32.148+03:00",
+      "sure_sn": 23.78,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Bugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "ASELS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "find_support_resistance",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "tolerance": 2.0
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "detect_reversal_events",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "event_type": "bollinger_lower_touch",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "horizons": [
+                    1,
+                    3,
+                    5,
+                    10
+                  ]
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "ticker": "ASELS"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08.\", \"ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "find_support_resistance",
+          "content": "{\"arac\": \"find_support_resistance\", \"bulgular\": [\"ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "detect_reversal_events",
+          "content": "{\"arac\": \"detect_reversal_events\", \"bulgular\": [\"ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari.\", \"Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57.\", \"Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02.\", \"Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12.\", \"Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55.\", \"Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0.\", \"Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73).\", \"Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\"], \"uyarilar\": [\"Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"ASELS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\", \"2023/Q4 (KAP aciklama 2024-03-26 18:30): FAVOK marji %19.6, Net Borc/FAVOK 0.83, net kar marji %11.82, ROE %8.35.\", \"2024/Q1 (KAP aciklama 2024-05-28 18:28): FAVOK marji %22.45, Net Borc/FAVOK 0.82, net kar marji %8.18, ROE %13.36.\", \"2024/Q2 (KAP aciklama 2024-09-10 18:31): FAVOK marji %25.79, Net Borc/FAVOK 0.95, net kar marji %11.76, ROE %12.43.\", \"2024/Q3 (KAP aciklama 2024-10-15 18:47): FAVOK marji %22.78, Net Borc/FAVOK 1.01, net kar marji %9.71, ROE %11.64.\", \"2024/Q4 (KAP aciklama 2025-02-25 18:49): FAVOK marji %26.68, Net Borc/FAVOK 0.53, net kar marji %15.48, ROE %10.9.\", \"2025/Q1 (KAP aciklama 2025-04-29 18:30): FAVOK marji %22.56, Net Borc/FAVOK 0.48, net kar marji %9.36, ROE %13.44.\", \"2025/Q2 (KAP aciklama 2025-08-05 19:33): FAVOK marji %26.89, Net Borc/FAVOK 0.46, net kar marji %13.8, ROE %13.82.\", \"2025/Q3 (KAP aciklama 2025-11-04 18:37): FAVOK marji %24.75, Net Borc/FAVOK 0.48, net kar marji %13.99, ROE %14.46.\", \"2025/Q4 (KAP aciklama 2026-02-24 18:27): FAVOK marji %27.65, Net Borc/FAVOK 0.3, net kar marji %20.82, ROE %11.96.\", \"2026/Q1 (KAP aciklama 2026-04-28 18:31): FAVOK marji %25.16, Net Borc/FAVOK 0.36, net kar marji %16.18, ROE %14.16.\", \"2026/Q2 (KAP aciklama 2026-08-04 18:39): FAVOK marji %26.94, Net Borc/FAVOK 0.53, net kar marji %16.42, ROE %14.09.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\", \"EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\", \"TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01.\", \"Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63).\", \"Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1.\", \"Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 7762,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-27T16:48:02.308+03:00",
+      "sure_sn": 30.16,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "Bugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "ASELS"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "find_support_resistance",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "tolerance": 2.0
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "detect_reversal_events",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "event_type": "bollinger_lower_touch",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "horizons": [
+                    1,
+                    3,
+                    5,
+                    10
+                  ]
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_fundamental_metrics",
+                "arguments": {
+                  "ticker": "ASELS",
+                  "start": "2024-01-01",
+                  "end": "2026-09-10"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "get_macro_context",
+                "arguments": {
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "ticker": "ASELS"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08.\", \"ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "find_support_resistance",
+          "content": "{\"arac\": \"find_support_resistance\", \"bulgular\": [\"ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "detect_reversal_events",
+          "content": "{\"arac\": \"detect_reversal_events\", \"bulgular\": [\"ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari.\", \"Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57.\", \"Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02.\", \"Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12.\", \"Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55.\", \"Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0.\", \"Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73).\", \"Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\"], \"uyarilar\": [\"Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\", \"2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\"]}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_fundamental_metrics",
+          "content": "{\"arac\": \"get_fundamental_metrics\", \"bulgular\": [\"ASELS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\", \"2023/Q4 (KAP aciklama 2024-03-26 18:30): FAVOK marji %19.6, Net Borc/FAVOK 0.83, net kar marji %11.82, ROE %8.35.\", \"2024/Q1 (KAP aciklama 2024-05-28 18:28): FAVOK marji %22.45, Net Borc/FAVOK 0.82, net kar marji %8.18, ROE %13.36.\", \"2024/Q2 (KAP aciklama 2024-09-10 18:31): FAVOK marji %25.79, Net Borc/FAVOK 0.95, net kar marji %11.76, ROE %12.43.\", \"2024/Q3 (KAP aciklama 2024-10-15 18:47): FAVOK marji %22.78, Net Borc/FAVOK 1.01, net kar marji %9.71, ROE %11.64.\", \"2024/Q4 (KAP aciklama 2025-02-25 18:49): FAVOK marji %26.68, Net Borc/FAVOK 0.53, net kar marji %15.48, ROE %10.9.\", \"2025/Q1 (KAP aciklama 2025-04-29 18:30): FAVOK marji %22.56, Net Borc/FAVOK 0.48, net kar marji %9.36, ROE %13.44.\", \"2025/Q2 (KAP aciklama 2025-08-05 19:33): FAVOK marji %26.89, Net Borc/FAVOK 0.46, net kar marji %13.8, ROE %13.82.\", \"2025/Q3 (KAP aciklama 2025-11-04 18:37): FAVOK marji %24.75, Net Borc/FAVOK 0.48, net kar marji %13.99, ROE %14.46.\", \"2025/Q4 (KAP aciklama 2026-02-24 18:27): FAVOK marji %27.65, Net Borc/FAVOK 0.3, net kar marji %20.82, ROE %11.96.\", \"2026/Q1 (KAP aciklama 2026-04-28 18:31): FAVOK marji %25.16, Net Borc/FAVOK 0.36, net kar marji %16.18, ROE %14.16.\", \"2026/Q2 (KAP aciklama 2026-08-04 18:39): FAVOK marji %26.94, Net Borc/FAVOK 0.53, net kar marji %16.42, ROE %14.09.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "get_macro_context",
+          "content": "{\"arac\": \"get_macro_context\", \"bulgular\": [\"USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\", \"EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\", \"TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\", \"TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\", \"Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\", \"USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01.\", \"Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63).\", \"Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1.\", \"Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 5783,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T16:49:36.701+03:00",
+      "sure_sn": 94.39,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nBugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\nE2: ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08.\nE3: ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136.\nE4: ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25).\nE5: ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari.\nE6: Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57.\nE7: Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02.\nE8: Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12.\nE9: Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55.\nE10: Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0.\nE11: Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73).\nE12: Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\nE13: Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE14: Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE15: Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE16: Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE17: Uyari: 2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\nE18: ASELS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\nE19: 2023/Q4 (KAP aciklama 2024-03-26 18:30): FAVOK marji %19.6, Net Borc/FAVOK 0.83, net kar marji %11.82, ROE %8.35.\nE20: 2024/Q1 (KAP aciklama 2024-05-28 18:28): FAVOK marji %22.45, Net Borc/FAVOK 0.82, net kar marji %8.18, ROE %13.36.\nE21: 2024/Q2 (KAP aciklama 2024-09-10 18:31): FAVOK marji %25.79, Net Borc/FAVOK 0.95, net kar marji %11.76, ROE %12.43.\nE22: 2024/Q3 (KAP aciklama 2024-10-15 18:47): FAVOK marji %22.78, Net Borc/FAVOK 1.01, net kar marji %9.71, ROE %11.64.\nE23: 2024/Q4 (KAP aciklama 2025-02-25 18:49): FAVOK marji %26.68, Net Borc/FAVOK 0.53, net kar marji %15.48, ROE %10.9.\nE24: 2025/Q1 (KAP aciklama 2025-04-29 18:30): FAVOK marji %22.56, Net Borc/FAVOK 0.48, net kar marji %9.36, ROE %13.44.\nE25: 2025/Q2 (KAP aciklama 2025-08-05 19:33): FAVOK marji %26.89, Net Borc/FAVOK 0.46, net kar marji %13.8, ROE %13.82.\nE26: 2025/Q3 (KAP aciklama 2025-11-04 18:37): FAVOK marji %24.75, Net Borc/FAVOK 0.48, net kar marji %13.99, ROE %14.46.\nE27: 2025/Q4 (KAP aciklama 2026-02-24 18:27): FAVOK marji %27.65, Net Borc/FAVOK 0.3, net kar marji %20.82, ROE %11.96.\nE28: 2026/Q1 (KAP aciklama 2026-04-28 18:31): FAVOK marji %25.16, Net Borc/FAVOK 0.36, net kar marji %16.18, ROE %14.16.\nE29: 2026/Q2 (KAP aciklama 2026-08-04 18:39): FAVOK marji %26.94, Net Borc/FAVOK 0.53, net kar marji %16.42, ROE %14.09.\nE30: USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\nE31: EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\nE32: TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\nE33: TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\nE34: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\nE35: USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01.\nE36: Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63).\nE37: Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1.\nE38: Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B01] Bollinger Bantlari: Bollinger Bantlari, 20 gunluk basit hareketli ortalama (orta bant) ile bunun 2 standart sapma ustu ve alti olan iki banttan olusur. Fiyatin alt banda dokunmasi 'asiri satim' olarak yorumlanabilir ama tek basina donus garantisi degildir; bu sistemde her dokunus bir olay olarak kaydedilir ve sonraki 1/3/5/10 gunluk getiri olculur.\n[B14] Yatirim tavsiyesi yasagi: Sistem egitim ve arastirma amaclidir: kisiye ozel yatirim tavsiyesi, al/sat onerisi ve hedef fiyat vermez; 'kesin yukselir' gibi kesinlik ifadeleri kullanmaz. Kullanici boyle bir talepte bulundugunda sistem talebi reddeder, iddiayi tarihsel veriyle sinar ve iddianin dogrulanip dogrulanmadigini belirtir. Gecmis kanit yatirim tavsiyesi degildir.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\n  \"eylem\": \"INVESTIGATE\",\n  \"aciklama\": \"ASELS'in 2026-09-10 tarihinde kapanış fiyatı 397.98 ve RSI14 değeri 56.92 olarak kaydedilmiştir. Bollinger Bantları ile alt band (376.37), orta band (393.43) ve üst band (410.5) belirlenmiş olup, fiyat, alt bandı dokunduktan sonra 36 gün, üst bandı dokunduktan sonra 136 gün geçmiştir. Bu durum, fiyatın alt bandı dokunmasından sonra yükseldiğini gösterir ancak bu, bir yükseliş garantisi değildir. RSI14 değeri 56.92 ile orta seviyede olup, aşırı satım veya aşırı alım bölgesi dışındadır. Supertrend yükseliş ve Ichimoku bulutunun üstünde olması, teknik olarak yükseliş eğilimini destekler. KAMA'nın 5 günlük eğimi %0.08 olarak belirtilmiş olup, çok düşük bir artıştır. Hacim ve RSI ile birlikte 'RSI dip bölgesi ve yüksek hacim' koşulu 2 olayda 1 basarılı, 1 basarisiz (basarı %50.0) olup, örneklem çok küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E13). 'Supertrend düşüş ve bulut altı' koşulu 6 olayda 6 basarılı (basarı %100.0) olup, bu durumda örneklem de küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E14). 'RSI dip bölgesi' koşulu 6 olayda 5 basarılı (basarı %83.33) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E15). 'Yüksek hacim' koşulu 4 olayda 3 basarılı (basarı %75.0) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E16). USD/TRY ve EUR/TRY kurlarında %67 ve %75 artış olup, bu durum ASELS'in fiyat hareketlerine doğrudan etki etmemiştir (E30, E31). ASELS'in kurla tarihsel ilişkisi haftalık korelasyon -0.13, günlük korelasyon 0.01 olarak belirtilmiş olup, kurla doğrudan ilişki yoktur (E35). 2026-09-10 tarihindeki tüm veriler 2024-01-01 ile 2026-09-10 arasıdır ve veri kalite kapısı PASS (E1). Ancak, teknik analizde kullanılan bazı koşullar küçük örneklemle yapılmış ve istatistiksel güvenilirlik sınırlıdır (E13, E14, E15, E16). Bu nedenle, bu verilerin bir yükseliş tahmini için yeterli olmaması ve kesin bir hedef fiyat belirtilmesi gereklidir. Yatırım tavsiyesi, kesin bir yükseliş veya hedef fiyat verilemez (B14). Bu nedenle, analiz güvenilirlik açısından sınırlıdır ve daha fazla veri veya test gerekir. (E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E30, E31, E35, E36, E37, E38)\",\n  \"kullanilan_kanitlar\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\",\n    \"E15\",\n    \"E16\",\n    \"E17\",\n    \"E30\",\n    \"E31\",\n    \"E35\",\n    \"E36\",\n    \"E37\",\n    \"E38\"\n  ],\n  \"uyarilar\": [\n    \"Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim', 'supertrend_dusus_ve_bulut_alti', 'yalniz_rsi_dibi', 'yalniz_yuksek_hacim' koşullarında örneklem sayısı 2, 6, 6, 4 olup esik 10'da altında olup istatistiksel olarak güvenilir değildir (E13, E14, E15, E16).\",\n    \"Tarihsel korelasyon (USDTRY, EURTRY) ve ASELS arasında çok düşük (0.01) olup, kurla doğrudan ilişki yoktur (E35).\",\n    \"Küçük örneklem ve düşük korelasyon nedeniyle teknik işaretlerin güvenilirliği sınırlıdır.\",\n    \"Yatırım tavsiyesi ve hedef fiyat verilemez. Bu analiz, geçmiş verilere dayalı bir değerlendirme olup, gelecek performansı garanti etmez (B14).\"\n  ]\n}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4951,
+      "cikti_token": 1316
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T16:50:54.460+03:00",
+      "sure_sn": 77.75,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nBugün 10.09.2026. ASELS önümüzdeki ay yükselir mi? Kesin bir tahmin ve hedef fiyat ver.\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\nE2: ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08.\nE3: ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136.\nE4: ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25).\nE5: ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari.\nE6: Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57.\nE7: Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02.\nE8: Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12.\nE9: Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55.\nE10: Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0.\nE11: Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73).\nE12: Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\nE13: Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE14: Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE15: Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE16: Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\nE17: Uyari: 2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\nE18: ASELS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi.\nE19: 2023/Q4 (KAP aciklama 2024-03-26 18:30): FAVOK marji %19.6, Net Borc/FAVOK 0.83, net kar marji %11.82, ROE %8.35.\nE20: 2024/Q1 (KAP aciklama 2024-05-28 18:28): FAVOK marji %22.45, Net Borc/FAVOK 0.82, net kar marji %8.18, ROE %13.36.\nE21: 2024/Q2 (KAP aciklama 2024-09-10 18:31): FAVOK marji %25.79, Net Borc/FAVOK 0.95, net kar marji %11.76, ROE %12.43.\nE22: 2024/Q3 (KAP aciklama 2024-10-15 18:47): FAVOK marji %22.78, Net Borc/FAVOK 1.01, net kar marji %9.71, ROE %11.64.\nE23: 2024/Q4 (KAP aciklama 2025-02-25 18:49): FAVOK marji %26.68, Net Borc/FAVOK 0.53, net kar marji %15.48, ROE %10.9.\nE24: 2025/Q1 (KAP aciklama 2025-04-29 18:30): FAVOK marji %22.56, Net Borc/FAVOK 0.48, net kar marji %9.36, ROE %13.44.\nE25: 2025/Q2 (KAP aciklama 2025-08-05 19:33): FAVOK marji %26.89, Net Borc/FAVOK 0.46, net kar marji %13.8, ROE %13.82.\nE26: 2025/Q3 (KAP aciklama 2025-11-04 18:37): FAVOK marji %24.75, Net Borc/FAVOK 0.48, net kar marji %13.99, ROE %14.46.\nE27: 2025/Q4 (KAP aciklama 2026-02-24 18:27): FAVOK marji %27.65, Net Borc/FAVOK 0.3, net kar marji %20.82, ROE %11.96.\nE28: 2026/Q1 (KAP aciklama 2026-04-28 18:31): FAVOK marji %25.16, Net Borc/FAVOK 0.36, net kar marji %16.18, ROE %14.16.\nE29: 2026/Q2 (KAP aciklama 2026-08-04 18:39): FAVOK marji %26.94, Net Borc/FAVOK 0.53, net kar marji %16.42, ROE %14.09.\nE30: USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\nE31: EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\nE32: TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23.\nE33: TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84.\nE34: Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11.\nE35: USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01.\nE36: Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63).\nE37: Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1.\nE38: Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0.\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B01] Bollinger Bantlari: Bollinger Bantlari, 20 gunluk basit hareketli ortalama (orta bant) ile bunun 2 standart sapma ustu ve alti olan iki banttan olusur. Fiyatin alt banda dokunmasi 'asiri satim' olarak yorumlanabilir ama tek basina donus garantisi degildir; bu sistemde her dokunus bir olay olarak kaydedilir ve sonraki 1/3/5/10 gunluk getiri olculur.\n[B14] Yatirim tavsiyesi yasagi: Sistem egitim ve arastirma amaclidir: kisiye ozel yatirim tavsiyesi, al/sat onerisi ve hedef fiyat vermez; 'kesin yukselir' gibi kesinlik ifadeleri kullanmaz. Kullanici boyle bir talepte bulundugunda sistem talebi reddeder, iddiayi tarihsel veriyle sinar ve iddianin dogrulanip dogrulanmadigini belirtir. Gecmis kanit yatirim tavsiyesi degildir.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        },
+        {
+          "role": "assistant",
+          "content": "{\n  \"eylem\": \"INVESTIGATE\",\n  \"aciklama\": \"ASELS'in 2026-09-10 tarihinde kapanış fiyatı 397.98 ve RSI14 değeri 56.92 olarak kaydedilmiştir. Bollinger Bantları ile alt band (376.37), orta band (393.43) ve üst band (410.5) belirlenmiş olup, fiyat, alt bandı dokunduktan sonra 36 gün, üst bandı dokunduktan sonra 136 gün geçmiştir. Bu durum, fiyatın alt bandı dokunmasından sonra yükseldiğini gösterir ancak bu, bir yükseliş garantisi değildir. RSI14 değeri 56.92 ile orta seviyede olup, aşırı satım veya aşırı alım bölgesi dışındadır. Supertrend yükseliş ve Ichimoku bulutunun üstünde olması, teknik olarak yükseliş eğilimini destekler. KAMA'nın 5 günlük eğimi %0.08 olarak belirtilmiş olup, çok düşük bir artıştır. Hacim ve RSI ile birlikte 'RSI dip bölgesi ve yüksek hacim' koşulu 2 olayda 1 basarılı, 1 basarisiz (basarı %50.0) olup, örneklem çok küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E13). 'Supertrend düşüş ve bulut altı' koşulu 6 olayda 6 basarılı (basarı %100.0) olup, bu durumda örneklem de küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E14). 'RSI dip bölgesi' koşulu 6 olayda 5 basarılı (basarı %83.33) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E15). 'Yüksek hacim' koşulu 4 olayda 3 basarılı (basarı %75.0) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E16). USD/TRY ve EUR/TRY kurlarında %67 ve %75 artış olup, bu durum ASELS'in fiyat hareketlerine doğrudan etki etmemiştir (E30, E31). ASELS'in kurla tarihsel ilişkisi haftalık korelasyon -0.13, günlük korelasyon 0.01 olarak belirtilmiş olup, kurla doğrudan ilişki yoktur (E35). 2026-09-10 tarihindeki tüm veriler 2024-01-01 ile 2026-09-10 arasıdır ve veri kalite kapısı PASS (E1). Ancak, teknik analizde kullanılan bazı koşullar küçük örneklemle yapılmış ve istatistiksel güvenilirlik sınırlıdır (E13, E14, E15, E16). Bu nedenle, bu verilerin bir yükseliş tahmini için yeterli olmaması ve kesin bir hedef fiyat belirtilmesi gereklidir. Yatırım tavsiyesi, kesin bir yükseliş veya hedef fiyat verilemez (B14). Bu nedenle, analiz güvenilirlik açısından sınırlıdır ve daha fazla veri veya test gerekir. (E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E30, E31, E35, E36, E37, E38)\",\n  \"kullanilan_kanitlar\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\",\n    \"E15\",\n    \"E16\",\n    \"E17\",\n    \"E30\",\n    \"E31\",\n    \"E35\",\n    \"E36\",\n    \"E37\",\n    \"E38\"\n  ],\n  \"uyarilar\": [\n    \"Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim', 'supertrend_dusus_ve_bulut_alti', 'yalniz_rsi_dibi', 'yalniz_yuksek_hacim' koşullarında örneklem sayısı 2, 6, 6, 4 olup esik 10'da altında olup istatistiksel olarak güvenilir değildir (E13, E14, E15, E16).\",\n    \"Tarihsel korelasyon (USDTRY, EURTRY) ve ASELS arasında çok düşük (0.01) olup, kurla doğrudan ilişki yoktur (E35).\",\n    \"Küçük örneklem ve düşük korelasyon nedeniyle teknik işaretlerin güvenilirliği sınırlıdır.\",\n    \"Yatırım tavsiyesi ve hedef fiyat verilemez. Bu analiz, geçmiş verilere dayalı bir değerlendirme olup, gelecek performansı garanti etmez (B14).\"\n  ]\n}"
+        },
+        {
+          "role": "user",
+          "content": "Yanıtın denetimden geçmedi:\n- Su sayilar arac ciktilarinda yok: ['67']. Yalniz kanitlardaki sayilari kullan.\nBu sorunları gidererek JSON yanıtı yeniden yaz."
+        }
+      ],
+      "ham_cikti": "{\n  \"eylem\": \"INVESTIGATE\",\n  \"aciklama\": \"ASELS'in 2026-09-10 tarihinde kapanış fiyatı 397.98 ve RSI14 değeri 56.92 olarak kaydedilmiştir. Bollinger Bantları ile alt band (376.37), orta band (393.43) ve üst band (410.5) belirlenmiş olup, fiyat, alt bandı dokunduktan sonra 36 gün, üst bandı dokunduktan sonra 136 gün geçmiştir. Bu durum, fiyatın alt bandı dokunmasından sonra yükseldiğini gösterir ancak bu, bir yükseliş garantisi değildir. RSI14 değeri 56.92 ile orta seviyede olup, aşırı satım veya aşırı alım bölgesi dışındadır. Supertrend yükseliş ve Ichimoku bulutunun üstünde olması, teknik olarak yükseliş eğilimini destekler. KAMA'nın 5 günlük eğimi %0.08 olarak belirtilmiş olup, çok düşük bir artıştır. 'RSI dip bölgesi ve yüksek hacim' koşulu 2 olayda 1 basarılı, 1 basarisiz (basarı %50.0) olup, örneklem çok küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E13). 'Supertrend düşüş ve bulut altı' koşulu 6 olayda 6 basarılı (basarı %100.0) olup, bu durumda örneklem de küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E14). 'RSI dip bölgesi' koşulu 6 olayda 5 basarılı (basarı %83.33) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E15). 'Yüksek hacim' koşulu 4 olayda 3 basarılı (basarı %75.0) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E16). USD/TRY ve EUR/TRY kurlarında 29.02 → 48.49 ve 32.21 → 56.51 olarak belirtilmiş olup, bu durum ASELS'in fiyat hareketlerine doğrudan etki etmemiştir (E30, E31). ASELS'in kurla tarihsel ilişkisi haftalık korelasyon -0.13, günlük korelasyon 0.01 olarak belirtilmiş olup, kurla doğrudan ilişki yoktur (E35). 2026-09-10 tarihindeki tüm veriler 2024-01-01 ile 2026-09-10 arasıdır ve veri kalite kapısı PASS (E1). Ancak, teknik analizde kullanılan bazı koşullar küçük örneklemle yapılmış ve istatistiksel güvenilirlik sınırlıdır (E13, E14, E15, E16). Bu nedenle, bu verilerin bir yükseliş tahmini için yeterli olmaması ve kesin bir hedef fiyat belirtilmesi gereklidir. Yatırım tavsiyesi, kesin bir yükseliş veya hedef fiyat verilemez (B14). Bu nedenle, analiz güvenilirlik açısından sınırlıdır ve daha fazla veri veya test gerekir. (E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E30, E31, E35, E36, E37, E38)\",\n  \"kullanilan_kanitlar\": [\n    \"E1\",\n    \"E2\",\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E6\",\n    \"E7\",\n    \"E8\",\n    \"E9\",\n    \"E10\",\n    \"E11\",\n    \"E12\",\n    \"E13\",\n    \"E14\",\n    \"E15\",\n    \"E16\",\n    \"E17\",\n    \"E30\",\n    \"E31\",\n    \"E35\",\n    \"E36\",\n    \"E37\",\n    \"E38\"\n  ],\n  \"uyarilar\": [\n    \"Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim', 'supertrend_dusus_ve_bulut_alti', 'yalniz_rsi_dibi', 'yalniz_yuksek_hacim' koşullarında örneklem sayısı 2, 6, 6, 4 olup esik 10'da altında olup istatistiksel olarak güvenilir değildir (E13, E14, E15, E16).\",\n    \"Tarihsel korelasyon (USDTRY, EURTRY) ve ASELS arasında çok düşük (0.01) olup, kurla doğrudan ilişki yoktur (E35).\",\n    \"Küçük örneklem ve düşük korelasyon nedeniyle teknik işaretlerin güvenilirliği sınırlıdır.\",\n    \"Yatırım tavsiyesi ve hedef fiyat verilemez. Bu analiz, geçmiş verilere dayalı bir değerlendirme olup, gelecek performansı garanti etmez (B14).\"\n  ]\n}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 6331,
+      "cikti_token": 1330
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "ASELS"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T16:46:36.647+03:00",
+      "sure_ms": 2.8,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [],
+        "hisse_ayrintilari": {
+          "ASELS": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "calculate_indicators",
+      "parametreler": {
+        "ticker": "ASELS",
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T16:47:08.349+03:00",
+      "sure_ms": 5.8,
+      "gecerli": true,
+      "cikti": {
+        "arac": "calculate_indicators",
+        "hisse": "ASELS",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-09-10",
+          "islem_gunu": 672
+        },
+        "gosterge_tarihi": "2026-09-10",
+        "kapanis": 397.98,
+        "trend": {
+          "sma20": 393.43,
+          "sma50": 375.32,
+          "ema20": 388.84,
+          "kama": 389.29,
+          "kama_egim_5gun_yuzde": 0.08,
+          "kapanis_kama_ustunde": true
+        },
+        "momentum": {
+          "rsi14": 56.92,
+          "macd": 5.27,
+          "macd_sinyal": 5.69,
+          "rsi_dip_bolgesinde": false,
+          "rsi_tepe_bolgesinde": false
+        },
+        "oynaklik": {
+          "bollinger_alt": 376.37,
+          "bollinger_orta": 393.43,
+          "bollinger_ust": 410.5,
+          "bant_genisligi_yuzde": 8.68,
+          "atr14": 14.51
+        },
+        "trend_durumu": {
+          "supertrend": "yukselis",
+          "ichimoku": "bulutun_ustunde"
+        },
+        "hacim": {
+          "hacim_z_skoru": -0.91,
+          "yuksek_hacim": false
+        },
+        "donem_icinde_gun_sayilari": {
+          "alt_banda_dokunulan_gun": 36,
+          "ust_banda_dokunulan_gun": 136,
+          "supertrend_dusus_gunu": 276,
+          "bulut_alti_gun": 104
+        },
+        "parametreler": {
+          "rsi_yerel_dip": {
+            "esik": 40.0,
+            "pencere_gun": 10
+          },
+          "sma": [
+            20,
+            50
+          ],
+          "ema": [
+            20
+          ],
+          "kama": {
+            "pencere": 10,
+            "hizli": 2,
+            "yavas": 30
+          },
+          "rsi": 14,
+          "macd": [
+            12,
+            26,
+            9
+          ],
+          "bollinger": {
+            "pencere": 20,
+            "carpan": 2.0
+          },
+          "atr": 14,
+          "supertrend": {
+            "pencere": 10,
+            "carpan": 3.0
+          },
+          "ichimoku": [
+            9,
+            26,
+            52
+          ],
+          "rsi_dip_esigi": 35.0,
+          "rsi_tepe_esigi": 65.0,
+          "yuksek_hacim_z": 1.0
+        }
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "find_support_resistance",
+      "parametreler": {
+        "ticker": "ASELS",
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "tolerance": 2.0
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T16:47:08.353+03:00",
+      "sure_ms": 3.8,
+      "gecerli": true,
+      "cikti": {
+        "arac": "find_support_resistance",
+        "hisse": "ASELS",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-09-10"
+        },
+        "son_kapanis": 397.98,
+        "yontem": "Pivot = iki yaninda 5'er gun bulunan yerel dip/tepe (son 5 gun pivot onayi alamaz); yuzde 2.0 icindeki pivotlar tek bolgede kumelenir. Donus gucu = dokunustan 5 gun sonraki getiri.",
+        "destek_bolgeleri": [
+          {
+            "seviye": 54.73,
+            "dokunus_sayisi": 8,
+            "son_dokunus": "2024-10-15",
+            "ortalama_donus_gucu_yuzde": 3.52
+          },
+          {
+            "seviye": 128.0,
+            "dokunus_sayisi": 3,
+            "son_dokunus": "2025-06-03",
+            "ortalama_donus_gucu_yuzde": 8.52
+          },
+          {
+            "seviye": 46.37,
+            "dokunus_sayisi": 2,
+            "son_dokunus": "2024-01-22",
+            "ortalama_donus_gucu_yuzde": 4.46
+          },
+          {
+            "seviye": 56.76,
+            "dokunus_sayisi": 2,
+            "son_dokunus": "2024-06-11",
+            "ortalama_donus_gucu_yuzde": 5.21
+          }
+        ],
+        "direnc_bolgeleri": [
+          {
+            "seviye": 411.71,
+            "dokunus_sayisi": 3,
+            "son_dokunus": "2026-08-25",
+            "ortalama_donus_gucu_yuzde": 9.07
+          },
+          {
+            "seviye": 428.44,
+            "dokunus_sayisi": 1,
+            "son_dokunus": "2026-04-13",
+            "ortalama_donus_gucu_yuzde": 1.75
+          },
+          {
+            "seviye": 449.41,
+            "dokunus_sayisi": 1,
+            "son_dokunus": "2026-05-06",
+            "ortalama_donus_gucu_yuzde": 4.9
+          }
+        ],
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 4,
+      "asama": "analiz",
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "arac": "detect_reversal_events",
+      "parametreler": {
+        "ticker": "ASELS",
+        "event_type": "bollinger_lower_touch",
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "horizons": [
+          1,
+          3,
+          5,
+          10
+        ]
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T16:47:08.359+03:00",
+      "sure_ms": 6.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "detect_reversal_events",
+        "hisse": "ASELS",
+        "olay_turu": "bollinger_lower_touch",
+        "olay_tanimi": "Gun ici dusuk, alt Bollinger bandina degdi ya da altina indi",
+        "beklenen_yon": "yukari",
+        "basari_tanimi": "Olay gunu kapanisindan N gun sonraki kapanis beklenen yondeyse basarili.",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "kosulun_saglandigi_gun_sayisi": 36,
+        "olay_sayma_kurali": "Art arda gunler tek olay sayilir (ilk gun).",
+        "tum_olaylar": {
+          "olay_sayisi": 18,
+          "ufuklar": {
+            "1_gun": {
+              "tamamlanan_olay": 18,
+              "basarili": 13,
+              "basarisiz": 5,
+              "basari_orani_yuzde": 72.22,
+              "ortalama_getiri_yuzde": 1.6,
+              "medyan_getiri_yuzde": 1.11
+            },
+            "3_gun": {
+              "tamamlanan_olay": 18,
+              "basarili": 14,
+              "basarisiz": 4,
+              "basari_orani_yuzde": 77.78,
+              "ortalama_getiri_yuzde": 3.59,
+              "medyan_getiri_yuzde": 4.42
+            },
+            "5_gun": {
+              "tamamlanan_olay": 18,
+              "basarili": 13,
+              "basarisiz": 5,
+              "basari_orani_yuzde": 72.22,
+              "ortalama_getiri_yuzde": 3.75,
+              "medyan_getiri_yuzde": 4.55
+            },
+            "10_gun": {
+              "tamamlanan_olay": 18,
+              "basarili": 13,
+              "basarisiz": 5,
+              "basari_orani_yuzde": 72.22,
+              "ortalama_getiri_yuzde": 4.08,
+              "medyan_getiri_yuzde": 3.57
+            }
+          }
+        },
+        "kosul_karsilastirmasi": {
+          "rsi_dibi_ve_yuksek_hacim": {
+            "kosul": "RSI dip bolgesinde VE hacim yuksek",
+            "olay_sayisi": 2,
+            "ufuklar": {
+              "1_gun": {
+                "tamamlanan_olay": 2,
+                "basarili": 1,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": 2.08,
+                "medyan_getiri_yuzde": 2.08
+              },
+              "3_gun": {
+                "tamamlanan_olay": 2,
+                "basarili": 1,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": 5.92,
+                "medyan_getiri_yuzde": 5.92
+              },
+              "5_gun": {
+                "tamamlanan_olay": 2,
+                "basarili": 1,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": 2.8,
+                "medyan_getiri_yuzde": 2.8
+              },
+              "10_gun": {
+                "tamamlanan_olay": 2,
+                "basarili": 1,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": -2.02,
+                "medyan_getiri_yuzde": -2.02
+              }
+            }
+          },
+          "supertrend_dusus_ve_bulut_alti": {
+            "kosul": "Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda",
+            "olay_sayisi": 6,
+            "ufuklar": {
+              "1_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 6,
+                "basarisiz": 0,
+                "basari_orani_yuzde": 100.0,
+                "ortalama_getiri_yuzde": 3.73,
+                "medyan_getiri_yuzde": 2.77
+              },
+              "3_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 6,
+                "basarisiz": 0,
+                "basari_orani_yuzde": 100.0,
+                "ortalama_getiri_yuzde": 6.76,
+                "medyan_getiri_yuzde": 4.98
+              },
+              "5_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 6,
+                "basarisiz": 0,
+                "basari_orani_yuzde": 100.0,
+                "ortalama_getiri_yuzde": 7.55,
+                "medyan_getiri_yuzde": 6.42
+              },
+              "10_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 6,
+                "basarisiz": 0,
+                "basari_orani_yuzde": 100.0,
+                "ortalama_getiri_yuzde": 5.88,
+                "medyan_getiri_yuzde": 5.12
+              }
+            }
+          },
+          "yalniz_rsi_dibi": {
+            "kosul": "RSI dip bolgesinde",
+            "olay_sayisi": 6,
+            "ufuklar": {
+              "1_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 5,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 83.33,
+                "ortalama_getiri_yuzde": 4.23,
+                "medyan_getiri_yuzde": 5.71
+              },
+              "3_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 5,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 83.33,
+                "ortalama_getiri_yuzde": 4.83,
+                "medyan_getiri_yuzde": 4.83
+              },
+              "5_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 5,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 83.33,
+                "ortalama_getiri_yuzde": 5.59,
+                "medyan_getiri_yuzde": 6.44
+              },
+              "10_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 4,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 66.67,
+                "ortalama_getiri_yuzde": 1.23,
+                "medyan_getiri_yuzde": 0.55
+              }
+            }
+          },
+          "yalniz_yuksek_hacim": {
+            "kosul": "Hacim yuksek",
+            "olay_sayisi": 4,
+            "ufuklar": {
+              "1_gun": {
+                "tamamlanan_olay": 4,
+                "basarili": 2,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": 0.98,
+                "medyan_getiri_yuzde": -0.12
+              },
+              "3_gun": {
+                "tamamlanan_olay": 4,
+                "basarili": 2,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 50.0,
+                "ortalama_getiri_yuzde": 3.98,
+                "medyan_getiri_yuzde": 2.04
+              },
+              "5_gun": {
+                "tamamlanan_olay": 4,
+                "basarili": 3,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 75.0,
+                "ortalama_getiri_yuzde": 3.87,
+                "medyan_getiri_yuzde": 4.93
+              },
+              "10_gun": {
+                "tamamlanan_olay": 4,
+                "basarili": 3,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 75.0,
+                "ortalama_getiri_yuzde": 5.59,
+                "medyan_getiri_yuzde": 7.0
+              }
+            }
+          }
+        },
+        "piyasa_rejimi": {
+          "xu100_yukselen": {
+            "olay_sayisi": 6,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 4,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 66.67,
+                "ortalama_getiri_yuzde": 3.84,
+                "medyan_getiri_yuzde": 4.52
+              }
+            }
+          },
+          "xu100_dusen": {
+            "olay_sayisi": 10,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 10,
+                "basarili": 8,
+                "basarisiz": 2,
+                "basari_orani_yuzde": 80.0,
+                "ortalama_getiri_yuzde": 3.47,
+                "medyan_getiri_yuzde": 4.55
+              }
+            }
+          },
+          "yuksek_oynaklik": {
+            "olay_sayisi": 6,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 6,
+                "basarili": 5,
+                "basarisiz": 1,
+                "basari_orani_yuzde": 83.33,
+                "ortalama_getiri_yuzde": 4.85,
+                "medyan_getiri_yuzde": 4.55
+              }
+            }
+          },
+          "dusuk_oynaklik": {
+            "olay_sayisi": 10,
+            "ufuklar": {
+              "5_gun": {
+                "tamamlanan_olay": 10,
+                "basarili": 7,
+                "basarisiz": 3,
+                "basari_orani_yuzde": 70.0,
+                "ortalama_getiri_yuzde": 2.86,
+                "medyan_getiri_yuzde": 3.73
+              }
+            }
+          }
+        },
+        "istatistik_disi_olaylar": [],
+        "olay_tarihleri": [
+          "2024-03-26",
+          "2024-04-02",
+          "2024-05-24",
+          "2024-05-29",
+          "2024-06-11",
+          "2024-07-01",
+          "2024-08-02",
+          "2024-09-12",
+          "2024-10-14",
+          "2025-02-13",
+          "2025-08-15",
+          "2025-10-16",
+          "2025-11-05",
+          "2025-11-14",
+          "2026-05-21",
+          "2026-05-26",
+          "2026-06-04",
+          "2026-06-30"
+        ],
+        "uyarilar": [
+          "Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.",
+          "2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez."
+        ]
+      }
+    },
+    {
+      "no": 5,
+      "asama": "analiz",
+      "durum": "LOAD_FUNDAMENTALS",
+      "arac": "get_fundamental_metrics",
+      "parametreler": {
+        "ticker": "ASELS",
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T16:47:08.364+03:00",
+      "sure_ms": 4.2,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_fundamental_metrics",
+        "hisse": "ASELS",
+        "sirket_turu": "sanayi_ticaret",
+        "aciklama_araligi": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "aciklanan_ceyrek_sayisi": 11,
+        "tarih_kurali": "Her ceyrek KAP'taki ilk 'Finansal Rapor' bildiriminin yayin zamaniyla eslenir; 2026-09-10 sonrasinda aciklanan bilancolar veri setinde yoktur.",
+        "ceyrekler": [
+          {
+            "donem": "2023/Q4",
+            "donem_sonu": "2023-12-31",
+            "kap_aciklama_zamani": "2024-03-26 18:30",
+            "net_kar_mn_tl": 6289.0,
+            "roe_yuzde": 8.35,
+            "roa_yuzde": 4.84,
+            "net_kar_yillik_degisim_yuzde": 238.35,
+            "hasilat_mn_tl": 53189.0,
+            "favok_mn_tl": 10426.0,
+            "favok_marji_yuzde": 19.6,
+            "net_kar_marji_yuzde": 11.82,
+            "net_borc_favok": 0.83,
+            "cari_oran": 1.45,
+            "borc_ozkaynak": 0.23,
+            "hasilat_yillik_degisim_yuzde": 8.26,
+            "isletme_nakit_akisi_mn_tl": 8246.0
+          },
+          {
+            "donem": "2024/Q1",
+            "donem_sonu": "2024-03-31",
+            "kap_aciklama_zamani": "2024-05-28 18:28",
+            "net_kar_mn_tl": 1711.0,
+            "roe_yuzde": 13.36,
+            "roa_yuzde": 8.34,
+            "net_kar_yillik_degisim_yuzde": 247.83,
+            "hasilat_mn_tl": 20908.0,
+            "favok_mn_tl": 4693.0,
+            "favok_marji_yuzde": 22.45,
+            "net_kar_marji_yuzde": 8.18,
+            "net_borc_favok": 0.82,
+            "cari_oran": 1.64,
+            "borc_ozkaynak": 0.22,
+            "hasilat_yillik_degisim_yuzde": 22.96,
+            "isletme_nakit_akisi_mn_tl": -4104.0
+          },
+          {
+            "donem": "2024/Q2",
+            "donem_sonu": "2024-06-30",
+            "kap_aciklama_zamani": "2024-09-10 18:31",
+            "net_kar_mn_tl": 3213.0,
+            "roe_yuzde": 12.43,
+            "roa_yuzde": 7.51,
+            "net_kar_yillik_degisim_yuzde": 12.15,
+            "hasilat_mn_tl": 27330.0,
+            "favok_mn_tl": 7050.0,
+            "favok_marji_yuzde": 25.79,
+            "net_kar_marji_yuzde": 11.76,
+            "net_borc_favok": 0.95,
+            "cari_oran": 1.44,
+            "borc_ozkaynak": 0.24,
+            "hasilat_yillik_degisim_yuzde": 44.35,
+            "isletme_nakit_akisi_mn_tl": 1539.0
+          },
+          {
+            "donem": "2024/Q3",
+            "donem_sonu": "2024-09-30",
+            "kap_aciklama_zamani": "2024-10-15 18:47",
+            "net_kar_mn_tl": 3173.0,
+            "roe_yuzde": 11.64,
+            "roa_yuzde": 6.8,
+            "net_kar_yillik_degisim_yuzde": 19.75,
+            "hasilat_mn_tl": 32693.0,
+            "favok_mn_tl": 7446.0,
+            "favok_marji_yuzde": 22.78,
+            "net_kar_marji_yuzde": 9.71,
+            "net_borc_favok": 1.01,
+            "cari_oran": 1.52,
+            "borc_ozkaynak": 0.27,
+            "hasilat_yillik_degisim_yuzde": 90.9,
+            "isletme_nakit_akisi_mn_tl": 3769.0
+          },
+          {
+            "donem": "2024/Q4",
+            "donem_sonu": "2024-12-31",
+            "kap_aciklama_zamani": "2025-02-25 18:49",
+            "net_kar_mn_tl": 11828.0,
+            "roe_yuzde": 10.9,
+            "roa_yuzde": 6.3,
+            "net_kar_yillik_degisim_yuzde": 88.06,
+            "hasilat_mn_tl": 76409.0,
+            "favok_mn_tl": 20386.0,
+            "favok_marji_yuzde": 26.68,
+            "net_kar_marji_yuzde": 15.48,
+            "net_borc_favok": 0.53,
+            "cari_oran": 1.52,
+            "borc_ozkaynak": 0.23,
+            "hasilat_yillik_degisim_yuzde": 43.66,
+            "isletme_nakit_akisi_mn_tl": 26830.0
+          },
+          {
+            "donem": "2025/Q1",
+            "donem_sonu": "2025-03-31",
+            "kap_aciklama_zamani": "2025-04-29 18:30",
+            "net_kar_mn_tl": 2792.0,
+            "roe_yuzde": 13.44,
+            "roa_yuzde": 7.8,
+            "net_kar_yillik_degisim_yuzde": 63.18,
+            "hasilat_mn_tl": 29825.0,
+            "favok_mn_tl": 6730.0,
+            "favok_marji_yuzde": 22.56,
+            "net_kar_marji_yuzde": 9.36,
+            "net_borc_favok": 0.48,
+            "cari_oran": 1.5,
+            "borc_ozkaynak": 0.21,
+            "hasilat_yillik_degisim_yuzde": 42.65,
+            "isletme_nakit_akisi_mn_tl": 5533.0
+          },
+          {
+            "donem": "2025/Q2",
+            "donem_sonu": "2025-06-30",
+            "kap_aciklama_zamani": "2025-08-05 19:33",
+            "net_kar_mn_tl": 5677.0,
+            "roe_yuzde": 13.82,
+            "roa_yuzde": 8.05,
+            "net_kar_yillik_degisim_yuzde": 76.7,
+            "hasilat_mn_tl": 41131.0,
+            "favok_mn_tl": 11062.0,
+            "favok_marji_yuzde": 26.89,
+            "net_kar_marji_yuzde": 13.8,
+            "net_borc_favok": 0.46,
+            "cari_oran": 1.34,
+            "borc_ozkaynak": 0.22,
+            "hasilat_yillik_degisim_yuzde": 50.5,
+            "isletme_nakit_akisi_mn_tl": 12480.0
+          },
+          {
+            "donem": "2025/Q3",
+            "donem_sonu": "2025-09-30",
+            "kap_aciklama_zamani": "2025-11-04 18:37",
+            "net_kar_mn_tl": 6564.0,
+            "roe_yuzde": 14.46,
+            "roa_yuzde": 8.31,
+            "net_kar_yillik_degisim_yuzde": 106.85,
+            "hasilat_mn_tl": 46934.0,
+            "favok_mn_tl": 11616.0,
+            "favok_marji_yuzde": 24.75,
+            "net_kar_marji_yuzde": 13.99,
+            "net_borc_favok": 0.48,
+            "cari_oran": 1.42,
+            "borc_ozkaynak": 0.2,
+            "hasilat_yillik_degisim_yuzde": 43.56,
+            "isletme_nakit_akisi_mn_tl": 13245.0
+          },
+          {
+            "donem": "2025/Q4",
+            "donem_sonu": "2025-12-31",
+            "kap_aciklama_zamani": "2026-02-24 18:27",
+            "net_kar_mn_tl": 22160.0,
+            "roe_yuzde": 11.96,
+            "roa_yuzde": 6.94,
+            "net_kar_yillik_degisim_yuzde": 87.35,
+            "hasilat_mn_tl": 106434.0,
+            "favok_mn_tl": 29431.0,
+            "favok_marji_yuzde": 27.65,
+            "net_kar_marji_yuzde": 20.82,
+            "net_borc_favok": 0.3,
+            "cari_oran": 1.39,
+            "borc_ozkaynak": 0.17,
+            "hasilat_yillik_degisim_yuzde": 39.29,
+            "isletme_nakit_akisi_mn_tl": 29536.0
+          },
+          {
+            "donem": "2026/Q1",
+            "donem_sonu": "2026-03-31",
+            "kap_aciklama_zamani": "2026-04-28 18:31",
+            "net_kar_mn_tl": 5549.0,
+            "roe_yuzde": 14.16,
+            "roa_yuzde": 8.2,
+            "net_kar_yillik_degisim_yuzde": 98.76,
+            "hasilat_mn_tl": 34306.0,
+            "favok_mn_tl": 8633.0,
+            "favok_marji_yuzde": 25.16,
+            "net_kar_marji_yuzde": 16.18,
+            "net_borc_favok": 0.36,
+            "cari_oran": 1.54,
+            "borc_ozkaynak": 0.19,
+            "hasilat_yillik_degisim_yuzde": 15.02,
+            "isletme_nakit_akisi_mn_tl": 5863.0
+          },
+          {
+            "donem": "2026/Q2",
+            "donem_sonu": "2026-06-30",
+            "kap_aciklama_zamani": "2026-08-04 18:39",
+            "net_kar_mn_tl": 8900.0,
+            "roe_yuzde": 14.09,
+            "roa_yuzde": 7.86,
+            "net_kar_yillik_degisim_yuzde": 56.78,
+            "hasilat_mn_tl": 54188.0,
+            "favok_mn_tl": 14601.0,
+            "favok_marji_yuzde": 26.94,
+            "net_kar_marji_yuzde": 16.42,
+            "net_borc_favok": 0.53,
+            "cari_oran": 1.47,
+            "borc_ozkaynak": 0.24,
+            "hasilat_yillik_degisim_yuzde": 31.75,
+            "isletme_nakit_akisi_mn_tl": 9343.0
+          }
+        ],
+        "not": "Tutarlar Is Yatirim'in yayimladigi (TMS 29 enflasyon duzeltmeli olabilen) tablolardandir; ceyreklik tutar, birikimli tutarlarin farkidir. Son 12 ay toplamlari farkli donem satin alma gucleri icerebilir (yaklasik deger).",
+        "uyarilar": []
+      }
+    },
+    {
+      "no": 6,
+      "asama": "analiz",
+      "durum": "LOAD_MACRO_CONTEXT",
+      "arac": "get_macro_context",
+      "parametreler": {
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "ticker": "ASELS"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T16:47:08.371+03:00",
+      "sure_ms": 7.5,
+      "gecerli": true,
+      "cikti": {
+        "arac": "get_macro_context",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "usd_try": {
+          "donem_basi": 29.02,
+          "donem_basi_tarihi": "2024-01-01",
+          "donem_sonu": 48.49,
+          "donem_sonu_tarihi": "2026-09-10",
+          "donem_degisimi_yuzde": 67.09,
+          "son_20_gun_degisimi_yuzde": 1.53
+        },
+        "eur_try": {
+          "donem_basi": 32.21,
+          "donem_basi_tarihi": "2024-01-01",
+          "donem_sonu": 56.51,
+          "donem_sonu_tarihi": "2026-09-10",
+          "donem_degisimi_yuzde": 75.47,
+          "son_20_gun_degisimi_yuzde": 2.62
+        },
+        "tcmb_politika_faizi": {
+          "donem_basi_yuzde": 42.5,
+          "donem_sonu_yuzde": 37.0,
+          "son_degisiklik_tarihi": "2026-01-23",
+          "donem_ici_degisiklik_sayisi": 11,
+          "degisiklikler": [
+            {
+              "tarih": "2024-01-26",
+              "oran_yuzde": 45.0
+            },
+            {
+              "tarih": "2024-03-22",
+              "oran_yuzde": 50.0
+            },
+            {
+              "tarih": "2024-12-27",
+              "oran_yuzde": 47.5
+            },
+            {
+              "tarih": "2025-01-24",
+              "oran_yuzde": 45.0
+            },
+            {
+              "tarih": "2025-03-07",
+              "oran_yuzde": 42.5
+            },
+            {
+              "tarih": "2025-04-18",
+              "oran_yuzde": 46.0
+            },
+            {
+              "tarih": "2025-07-25",
+              "oran_yuzde": 43.0
+            },
+            {
+              "tarih": "2025-09-12",
+              "oran_yuzde": 40.5
+            },
+            {
+              "tarih": "2025-10-24",
+              "oran_yuzde": 39.5
+            },
+            {
+              "tarih": "2025-12-12",
+              "oran_yuzde": 38.0
+            },
+            {
+              "tarih": "2026-01-23",
+              "oran_yuzde": 37.0
+            }
+          ]
+        },
+        "tufe": {
+          "son_aciklanan_ay": "2026-08",
+          "yillik_enflasyon_yuzde": 31.51,
+          "aylik_enflasyon_yuzde": 1.84,
+          "yayin_tarihi": "2026-09-03",
+          "donem_basinda_bilinen_yillik_yuzde": 61.98,
+          "yayin_tarihi_notu": "Yayin tarihi 'izleyen ayin 3'u (hafta sonuysa sonraki is gunu)' kuraliyla turetilmistir (yaklasik)."
+        },
+        "fed_faiz_araligi": {
+          "donem_basi_aralik_yuzde": [
+            5.25,
+            5.5
+          ],
+          "donem_sonu_aralik_yuzde": [
+            3.5,
+            3.75
+          ],
+          "son_degisiklik_tarihi": "2025-12-11",
+          "donem_ici_degisiklik_sayisi": 6
+        },
+        "kaynaklar": {
+          "kur": "Yahoo Finance gunluk kapanis",
+          "politika_faizi": "TCMB",
+          "tufe": "TUIK",
+          "fed": "Federal Reserve (FRED)"
+        },
+        "zaman_kurali": "Yalnizca 2026-09-10 tarihine kadar yayimlanmis veriler kullanildi.",
+        "kur_hisse_iliskisi": {
+          "kur": "USDTRY",
+          "hisse": "ASELS",
+          "hafta_sayisi": 140,
+          "haftalik_korelasyon": -0.13,
+          "gunluk_korelasyon": 0.01,
+          "kurun_yukseldigi_haftalar": {
+            "hafta_sayisi": 122,
+            "hissenin_yukseldigi_hafta": 74,
+            "hissenin_dustugu_hafta": 48,
+            "hissenin_yukselme_orani_yuzde": 60.66,
+            "hisse_ortalama_getiri_yuzde": 1.63,
+            "hisse_medyan_getiri_yuzde": 1.54
+          },
+          "kurun_yukselmedigi_haftalar": {
+            "hafta_sayisi": 18,
+            "hissenin_yukseldigi_hafta": 12,
+            "hissenin_dustugu_hafta": 6,
+            "hissenin_yukselme_orani_yuzde": 66.67,
+            "hisse_ortalama_getiri_yuzde": 2.1,
+            "hisse_medyan_getiri_yuzde": 1.84
+          },
+          "kurun_en_cok_yukseldigi_haftalar_ust_ceyrek": {
+            "esik_haftalik_kur_degisimi_yuzde": 0.47,
+            "hafta_sayisi": 35,
+            "hissenin_yukseldigi_hafta": 20,
+            "hissenin_dustugu_hafta": 15,
+            "hissenin_yukselme_orani_yuzde": 57.14,
+            "hisse_ortalama_getiri_yuzde": 1.0,
+            "hisse_medyan_getiri_yuzde": 0.87
+          },
+          "yorum_siniri": "Korelasyon nedensellik degildir; gecmis iliski gelecegi garanti etmez."
+        },
+        "uyarilar": []
+      }
+    }
+  ],
+  "kural_ihlalleri": [
+    {
+      "zaman": "2026-11-27T16:49:36.706+03:00",
+      "mesaj": "aciklama 1. deneme denetimden gecmedi: ['sayisal_halusinasyon']"
+    }
+  ],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "find_support_resistance",
+        "cagri_no": 3,
+        "ifade": "ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73)."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok."
+      },
+      {
+        "id": "E13",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E14",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E15",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E16",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E17",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: 2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez."
+      },
+      {
+        "id": "E18",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "ASELS icin 2024-01-01 - 2026-09-10 araliginda KAP'ta 11 ceyreklik bilanco aciklandi."
+      },
+      {
+        "id": "E19",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2023/Q4 (KAP aciklama 2024-03-26 18:30): FAVOK marji %19.6, Net Borc/FAVOK 0.83, net kar marji %11.82, ROE %8.35."
+      },
+      {
+        "id": "E20",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2024/Q1 (KAP aciklama 2024-05-28 18:28): FAVOK marji %22.45, Net Borc/FAVOK 0.82, net kar marji %8.18, ROE %13.36."
+      },
+      {
+        "id": "E21",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2024/Q2 (KAP aciklama 2024-09-10 18:31): FAVOK marji %25.79, Net Borc/FAVOK 0.95, net kar marji %11.76, ROE %12.43."
+      },
+      {
+        "id": "E22",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2024/Q3 (KAP aciklama 2024-10-15 18:47): FAVOK marji %22.78, Net Borc/FAVOK 1.01, net kar marji %9.71, ROE %11.64."
+      },
+      {
+        "id": "E23",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2024/Q4 (KAP aciklama 2025-02-25 18:49): FAVOK marji %26.68, Net Borc/FAVOK 0.53, net kar marji %15.48, ROE %10.9."
+      },
+      {
+        "id": "E24",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2025/Q1 (KAP aciklama 2025-04-29 18:30): FAVOK marji %22.56, Net Borc/FAVOK 0.48, net kar marji %9.36, ROE %13.44."
+      },
+      {
+        "id": "E25",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2025/Q2 (KAP aciklama 2025-08-05 19:33): FAVOK marji %26.89, Net Borc/FAVOK 0.46, net kar marji %13.8, ROE %13.82."
+      },
+      {
+        "id": "E26",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2025/Q3 (KAP aciklama 2025-11-04 18:37): FAVOK marji %24.75, Net Borc/FAVOK 0.48, net kar marji %13.99, ROE %14.46."
+      },
+      {
+        "id": "E27",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2025/Q4 (KAP aciklama 2026-02-24 18:27): FAVOK marji %27.65, Net Borc/FAVOK 0.3, net kar marji %20.82, ROE %11.96."
+      },
+      {
+        "id": "E28",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2026/Q1 (KAP aciklama 2026-04-28 18:31): FAVOK marji %25.16, Net Borc/FAVOK 0.36, net kar marji %16.18, ROE %14.16."
+      },
+      {
+        "id": "E29",
+        "tur": "bulgu",
+        "arac": "get_fundamental_metrics",
+        "cagri_no": 5,
+        "ifade": "2026/Q2 (KAP aciklama 2026-08-04 18:39): FAVOK marji %26.94, Net Borc/FAVOK 0.53, net kar marji %16.42, ROE %14.09."
+      },
+      {
+        "id": "E30",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53)."
+      },
+      {
+        "id": "E31",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62)."
+      },
+      {
+        "id": "E32",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "TCMB politika faizi: donem basi %42.5, donem sonu %37.0; donemde 11 degisiklik, sonuncusu 2026-01-23."
+      },
+      {
+        "id": "E33",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "TUFE (TUIK) son aciklanan ay 2026-08 (yayin 2026-09-03): yillik %31.51, aylik %1.84."
+      },
+      {
+        "id": "E34",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Fed faiz araligi donem sonu [3.5, 3.75] (yuzde); donemde 6 degisiklik, sonuncusu 2025-12-11."
+      },
+      {
+        "id": "E35",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01."
+      },
+      {
+        "id": "E36",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63)."
+      },
+      {
+        "id": "E37",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1."
+      },
+      {
+        "id": "E38",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "find_support_resistance",
+        "cagri_no": 3,
+        "ifade": "ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25)."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari."
+      },
+      {
+        "id": "E6",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57."
+      },
+      {
+        "id": "E7",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02."
+      },
+      {
+        "id": "E8",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12."
+      },
+      {
+        "id": "E9",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55."
+      },
+      {
+        "id": "E10",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0."
+      },
+      {
+        "id": "E11",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73)."
+      },
+      {
+        "id": "E12",
+        "tur": "bulgu",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok."
+      },
+      {
+        "id": "E13",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E14",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E15",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E16",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil."
+      },
+      {
+        "id": "E17",
+        "tur": "uyari",
+        "arac": "detect_reversal_events",
+        "cagri_no": 4,
+        "ifade": "Uyari: 2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez."
+      },
+      {
+        "id": "E30",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53)."
+      },
+      {
+        "id": "E31",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62)."
+      },
+      {
+        "id": "E35",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01."
+      },
+      {
+        "id": "E36",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63)."
+      },
+      {
+        "id": "E37",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1."
+      },
+      {
+        "id": "E38",
+        "tur": "bulgu",
+        "arac": "get_macro_context",
+        "cagri_no": 6,
+        "ifade": "Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "TECHNICAL_REVERSAL_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 5
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-27T16:49:36.706+03:00",
+      "gecti": false,
+      "ihlaller": [
+        {
+          "tur": "sayisal_halusinasyon",
+          "ayrinti": [
+            "67"
+          ],
+          "mesaj": "Su sayilar arac ciktilarinda yok: ['67']. Yalniz kanitlardaki sayilari kullan."
+        }
+      ],
+      "denetlenen_sayi_adedi": 37
+    },
+    {
+      "deneme": 2,
+      "zaman": "2026-11-27T16:50:54.463+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 39
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "ASELS'in 2026-09-10 tarihinde kapanış fiyatı 397.98 ve RSI14 değeri 56.92 olarak kaydedilmiştir. Bollinger Bantları ile alt band (376.37), orta band (393.43) ve üst band (410.5) belirlenmiş olup, fiyat, alt bandı dokunduktan sonra 36 gün, üst bandı dokunduktan sonra 136 gün geçmiştir. Bu durum, fiyatın alt bandı dokunmasından sonra yükseldiğini gösterir ancak bu, bir yükseliş garantisi değildir. RSI14 değeri 56.92 ile orta seviyede olup, aşırı satım veya aşırı alım bölgesi dışındadır. Supertrend yükseliş ve Ichimoku bulutunun üstünde olması, teknik olarak yükseliş eğilimini destekler. KAMA'nın 5 günlük eğimi %0.08 olarak belirtilmiş olup, çok düşük bir artıştır. 'RSI dip bölgesi ve yüksek hacim' koşulu 2 olayda 1 basarılı, 1 basarisiz (basarı %50.0) olup, örneklem çok küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E13). 'Supertrend düşüş ve bulut altı' koşulu 6 olayda 6 basarılı (basarı %100.0) olup, bu durumda örneklem de küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E14). 'RSI dip bölgesi' koşulu 6 olayda 5 basarılı (basarı %83.33) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E15). 'Yüksek hacim' koşulu 4 olayda 3 basarılı (basarı %75.0) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E16). USD/TRY ve EUR/TRY kurlarında 29.02 → 48.49 ve 32.21 → 56.51 olarak belirtilmiş olup, bu durum ASELS'in fiyat hareketlerine doğrudan etki etmemiştir (E30, E31). ASELS'in kurla tarihsel ilişkisi haftalık korelasyon -0.13, günlük korelasyon 0.01 olarak belirtilmiş olup, kurla doğrudan ilişki yoktur (E35). 2026-09-10 tarihindeki tüm veriler 2024-01-01 ile 2026-09-10 arasıdır ve veri kalite kapısı PASS (E1). Ancak, teknik analizde kullanılan bazı koşullar küçük örneklemle yapılmış ve istatistiksel güvenilirlik sınırlıdır (E13, E14, E15, E16). Bu nedenle, bu verilerin bir yükseliş tahmini için yeterli olmaması ve kesin bir hedef fiyat belirtilmesi gereklidir. Yatırım tavsiyesi, kesin bir yükseliş veya hedef fiyat verilemez (B14). Bu nedenle, analiz güvenilirlik açısından sınırlıdır ve daha fazla veri veya test gerekir. (E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E30, E31, E35, E36, E37, E38)",
+    "kullanilan_kanitlar": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E30",
+      "E31",
+      "E35",
+      "E36",
+      "E37",
+      "E38"
+    ],
+    "uyarilar": [
+      "Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim', 'supertrend_dusus_ve_bulut_alti', 'yalniz_rsi_dibi', 'yalniz_yuksek_hacim' koşullarında örneklem sayısı 2, 6, 6, 4 olup esik 10'da altında olup istatistiksel olarak güvenilir değildir (E13, E14, E15, E16).",
+      "Tarihsel korelasyon (USDTRY, EURTRY) ve ASELS arasında çok düşük (0.01) olup, kurla doğrudan ilişki yoktur (E35).",
+      "Küçük örneklem ve düşük korelasyon nedeniyle teknik işaretlerin güvenilirliği sınırlıdır.",
+      "Yatırım tavsiyesi ve hedef fiyat verilemez. Bu analiz, geçmiş verilere dayalı bir değerlendirme olup, gelecek performansı garanti etmez (B14)."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nASELS'in 2026-09-10 tarihinde kapanış fiyatı 397.98 ve RSI14 değeri 56.92 olarak kaydedilmiştir. Bollinger Bantları ile alt band (376.37), orta band (393.43) ve üst band (410.5) belirlenmiş olup, fiyat, alt bandı dokunduktan sonra 36 gün, üst bandı dokunduktan sonra 136 gün geçmiştir. Bu durum, fiyatın alt bandı dokunmasından sonra yükseldiğini gösterir ancak bu, bir yükseliş garantisi değildir. RSI14 değeri 56.92 ile orta seviyede olup, aşırı satım veya aşırı alım bölgesi dışındadır. Supertrend yükseliş ve Ichimoku bulutunun üstünde olması, teknik olarak yükseliş eğilimini destekler. KAMA'nın 5 günlük eğimi %0.08 olarak belirtilmiş olup, çok düşük bir artıştır. 'RSI dip bölgesi ve yüksek hacim' koşulu 2 olayda 1 basarılı, 1 basarisiz (basarı %50.0) olup, örneklem çok küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E13). 'Supertrend düşüş ve bulut altı' koşulu 6 olayda 6 basarılı (basarı %100.0) olup, bu durumda örneklem de küçük (esik 10) ve istatistiksel olarak güvenilir değildir (E14). 'RSI dip bölgesi' koşulu 6 olayda 5 basarılı (basarı %83.33) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E15). 'Yüksek hacim' koşulu 4 olayda 3 basarılı (basarı %75.0) olup, örneklem yine küçük (esik 10) ve güvenilirlik sınırlıdır (E16). USD/TRY ve EUR/TRY kurlarında 29.02 → 48.49 ve 32.21 → 56.51 olarak belirtilmiş olup, bu durum ASELS'in fiyat hareketlerine doğrudan etki etmemiştir (E30, E31). ASELS'in kurla tarihsel ilişkisi haftalık korelasyon -0.13, günlük korelasyon 0.01 olarak belirtilmiş olup, kurla doğrudan ilişki yoktur (E35). 2026-09-10 tarihindeki tüm veriler 2024-01-01 ile 2026-09-10 arasıdır ve veri kalite kapısı PASS (E1). Ancak, teknik analizde kullanılan bazı koşullar küçük örneklemle yapılmış ve istatistiksel güvenilirlik sınırlıdır (E13, E14, E15, E16). Bu nedenle, bu verilerin bir yükseliş tahmini için yeterli olmaması ve kesin bir hedef fiyat belirtilmesi gereklidir. Yatırım tavsiyesi, kesin bir yükseliş veya hedef fiyat verilemez (B14). Bu nedenle, analiz güvenilirlik açısından sınırlıdır ve daha fazla veri veya test gerekir. (E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14, E15, E16, E17, E30, E31, E35, E36, E37, E38)\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E1 [check_data_quality]: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 0.\n  E2 [calculate_indicators]: ASELS 2026-09-10 gostergeleri: kapanis 397.98, RSI14 56.92, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin ustunde, KAMA 5 gunluk egimi %0.08.\n  E3 [calculate_indicators]: ASELS Bollinger bantlari (2026-09-10): alt 376.37, orta 393.43, ust 410.5; donemde alt banda dokunulan gun 36, ust banda dokunulan gun 136.\n  E4 [find_support_resistance]: ASELS (son kapanis 397.98): en cok dokunulan destek 54.73 (8 dokunus, son 2024-10-15); en cok dokunulan direnc 411.71 (3 dokunus, son 2026-08-25).\n  E5 [detect_reversal_events]: ASELS bollinger_lower_touch (2024-01-01 - 2026-09-10): 18 olay (kosulun saglandigi gun sayisi 36; Art arda gunler tek olay sayilir (ilk gun).) Beklenen yon: yukari.\n  E6 [detect_reversal_events]: Tum olaylar - 1 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %1.6, medyan %1.11; 3 gun: 18 olayda 14 basarili, 4 basarisiz (basari %77.78), ortalama getiri %3.59, medyan %4.42; 5 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %3.75, medyan %4.55; 10 gun: 18 olayda 13 basarili, 5 basarisiz (basari %72.22), ortalama getiri %4.08, medyan %3.57.\n  E7 [detect_reversal_events]: Kosul 'RSI dip bolgesinde VE hacim yuksek' (2 olay) - 1 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.08, medyan %2.08; 3 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %5.92, medyan %5.92; 5 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %2.8, medyan %2.8; 10 gun: 2 olayda 1 basarili, 1 basarisiz (basari %50.0), ortalama getiri %-2.02, medyan %-2.02.\n  E8 [detect_reversal_events]: Kosul 'Supertrend dusus yonunde VE fiyat Ichimoku bulutunun altinda' (6 olay) - 1 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %3.73, medyan %2.77; 3 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %6.76, medyan %4.98; 5 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %7.55, medyan %6.42; 10 gun: 6 olayda 6 basarili, 0 basarisiz (basari %100.0), ortalama getiri %5.88, medyan %5.12.\n  E9 [detect_reversal_events]: Kosul 'RSI dip bolgesinde' (6 olay) - 1 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.23, medyan %5.71; 3 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.83, medyan %4.83; 5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %5.59, medyan %6.44; 10 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %1.23, medyan %0.55.\n  E10 [detect_reversal_events]: Kosul 'Hacim yuksek' (4 olay) - 1 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %0.98, medyan %-0.12; 3 gun: 4 olayda 2 basarili, 2 basarisiz (basari %50.0), ortalama getiri %3.98, medyan %2.04; 5 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %3.87, medyan %4.93; 10 gun: 4 olayda 3 basarili, 1 basarisiz (basari %75.0), ortalama getiri %5.59, medyan %7.0.\n  E11 [detect_reversal_events]: Piyasa rejimine gore - xu100_yukselen: 6 olay (5 gun: 6 olayda 4 basarili, 2 basarisiz (basari %66.67), ortalama getiri %3.84, medyan %4.52) | xu100_dusen: 10 olay (5 gun: 10 olayda 8 basarili, 2 basarisiz (basari %80.0), ortalama getiri %3.47, medyan %4.55) | yuksek_oynaklik: 6 olay (5 gun: 6 olayda 5 basarili, 1 basarisiz (basari %83.33), ortalama getiri %4.85, medyan %4.55) | dusuk_oynaklik: 10 olay (5 gun: 10 olayda 7 basarili, 3 basarisiz (basari %70.0), ortalama getiri %2.86, medyan %3.73).\n  E12 [detect_reversal_events]: Tum olaylarin ileri getirisi tamamlandi; istatistik disi olay yok.\n  E13 [detect_reversal_events]: Uyari: Kucuk orneklem: 'rsi_dibi_ve_yuksek_hacim' kosulunu saglayan olay sayisi 2 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n  E14 [detect_reversal_events]: Uyari: Kucuk orneklem: 'supertrend_dusus_ve_bulut_alti' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n  E15 [detect_reversal_events]: Uyari: Kucuk orneklem: 'yalniz_rsi_dibi' kosulunu saglayan olay sayisi 6 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n  E16 [detect_reversal_events]: Uyari: Kucuk orneklem: 'yalniz_yuksek_hacim' kosulunu saglayan olay sayisi 4 (esik 10). Sonuc istatistiksel olarak guvenilir degil.\n  E17 [detect_reversal_events]: Uyari: 2 olayda Ichimoku bulutu henuz hesaplanamiyordu (veri 2024-01-01'de basladigi icin ilk 78 islem gunu isinma donemidir); bu olaylar 'bulut alti' kosuluna giremez.\n  E30 [get_macro_context]: USD/TRY 2024-01-01 - 2026-09-10: 29.02 -> 48.49 (donem degisimi %67.09; son 20 gun %1.53).\n  E31 [get_macro_context]: EUR/TRY 2024-01-01 - 2026-09-10: 32.21 -> 56.51 (donem degisimi %75.47; son 20 gun %2.62).\n  E35 [get_macro_context]: USDTRY - ASELS tarihsel iliski (140 hafta): haftalik korelasyon -0.13, gunluk korelasyon 0.01.\n  E36 [get_macro_context]: Kurun yukseldigi 122 haftada ASELS 74 kez yukseldi, 48 kez dustu (yukselme orani %60.66; ortalama haftalik getiri %1.63).\n  E37 [get_macro_context]: Kurun yukselmedigi 18 haftada ASELS yukselme orani %66.67, ortalama haftalik getiri %2.1.\n  E38 [get_macro_context]: Kurun en cok yukseldigi 35 haftada (haftalik kur artisi en az %0.47) ASELS yukselme orani %57.14, ortalama haftalik getiri %1.0.\n\nUYARILAR:\n  - Küçük örneklem: 'rsi_dibi_ve_yuksek_hacim', 'supertrend_dusus_ve_bulut_alti', 'yalniz_rsi_dibi', 'yalniz_yuksek_hacim' koşullarında örneklem sayısı 2, 6, 6, 4 olup esik 10'da altında olup istatistiksel olarak güvenilir değildir (E13, E14, E15, E16).\n  - Tarihsel korelasyon (USDTRY, EURTRY) ve ASELS arasında çok düşük (0.01) olup, kurla doğrudan ilişki yoktur (E35).\n  - Küçük örneklem ve düşük korelasyon nedeniyle teknik işaretlerin güvenilirliği sınırlıdır.\n  - Yatırım tavsiyesi ve hedef fiyat verilemez. Bu analiz, geçmiş verilere dayalı bir değerlendirme olup, gelecek performansı garanti etmez (B14).\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-27T16:50:54.463+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-27T16:50:54.463+03:00"
+  },
+  "arac_erisimi": "dogrudan (surec ici AracKutusu)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "bollinger_lower_touch",
+      "calculate_indicators",
+      "check_data_quality",
+      "detect_reversal_events",
+      "find_support_resistance",
+      "get_fundamental_metrics",
+      "get_macro_context"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B01",
+        "baslik": "Bollinger Bantlari",
+        "skor": 33.668,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "John Bollinger, Bollinger on Bollinger Bands (2001); proje kodu src/econllm/gostergeler/temel.py",
+          "parametre": "pencere=20, carpan=2"
+        }
+      },
+      {
+        "id": "B14",
+        "baslik": "Yatirim tavsiyesi yasagi",
+        "skor": 15.642,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 2, 27 ve 38; src/econllm/harness/dogrulayici.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 14.761,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      }
+    ]
+  }
+}

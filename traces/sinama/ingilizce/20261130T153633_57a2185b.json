@@ -1,0 +1,939 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261130T153633_57a2185b",
+  "model": {
+    "ad": "econllm",
+    "calistirici": "llama.cpp llama-server (yerel, http://127.0.0.1:8091)",
+    "temel_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "temel_gguf": "sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "nicemleme": "Q4_K_M",
+    "lora_olcegi": 1.0,
+    "lora_gguf": "finetune/adapter/econllm_lora.gguf",
+    "adaptor_sha256": "3d0bd72b93deafbcb997a2ba407762d72426cf61c21082f632a8ce21d6f1a3cf"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "What are the RSI, MACD and Supertrend readings of GARAN as of 30.06.2026, and where are the support and resistance levels?",
+  "zaman": {
+    "baslangic": "2026-11-30T15:36:33.244+03:00",
+    "bitis": "2026-11-30T15:37:29.907+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-30T15:36:33.245+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-30T15:36:35.898+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-30T15:36:35.898+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-30T15:36:35.898+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "5 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-30T15:36:51.911+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-30T15:36:51.911+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-30T15:36:51.911+03:00",
+      "sonuc": "PASS",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-30T15:37:13.963+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-30T15:37:29.907+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-30T15:37:29.907+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-30T15:36:35.864+03:00",
+      "sure_sn": 2.62,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "What are the RSI, MACD and Supertrend readings of GARAN as of 30.06.2026, and where are the support and resistance levels?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "GARAN"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-06-30",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1387,
+      "cikti_token": 62
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T15:36:43.191+03:00",
+      "sure_sn": 7.29,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "What are the RSI, MACD and Supertrend readings of GARAN as of 30.06.2026, and where are the support and resistance levels?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "GARAN"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-06-30",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-06-30); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "calculate_indicators",
+          "parametreler": {
+            "ticker": "GARAN",
+            "start": "2024-01-01",
+            "end": "2026-06-30"
+          }
+        },
+        {
+          "ad": "find_support_resistance",
+          "parametreler": {
+            "ticker": "GARAN",
+            "start": "2024-01-01",
+            "end": "2026-06-30"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3879,
+      "cikti_token": 107
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-30T15:36:46.321+03:00",
+      "sure_sn": 3.11,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "What are the RSI, MACD and Supertrend readings of GARAN as of 30.06.2026, and where are the support and resistance levels?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "GARAN"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-06-30",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-06-30); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "GARAN",
+                  "start": "2024-01-01",
+                  "end": "2026-06-30"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "find_support_resistance",
+                "arguments": {
+                  "ticker": "GARAN",
+                  "start": "2024-01-01",
+                  "end": "2026-06-30"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"GARAN 2026-06-30 gostergeleri: kapanis 138.0, RSI14 53.78, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %0.1.\", \"GARAN Bollinger bantlari (2026-06-30): alt 123.66, orta 135.96, ust 148.26; donemde alt banda dokunulan gun 45, ust banda dokunulan gun 111.\", \"GARAN 2026-06-30 MACD 2.15, MACD sinyal cizgisi 2.23; MACD sinyal cizgisinin altinda.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "find_support_resistance",
+          "content": "{\"arac\": \"find_support_resistance\", \"bulgular\": [\"GARAN (son kapanis 138.0): en cok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en cok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4424,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-30T15:36:51.911+03:00",
+      "sure_sn": 5.59,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "What are the RSI, MACD and Supertrend readings of GARAN as of 30.06.2026, and where are the support and resistance levels?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "GARAN"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-06-30",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-06-30); sert engel sayisi 0, uyari sayisi 0.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "calculate_indicators",
+                "arguments": {
+                  "ticker": "GARAN",
+                  "start": "2024-01-01",
+                  "end": "2026-06-30"
+                }
+              }
+            },
+            {
+              "function": {
+                "name": "find_support_resistance",
+                "arguments": {
+                  "ticker": "GARAN",
+                  "start": "2024-01-01",
+                  "end": "2026-06-30"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "calculate_indicators",
+          "content": "{\"arac\": \"calculate_indicators\", \"bulgular\": [\"GARAN 2026-06-30 gostergeleri: kapanis 138.0, RSI14 53.78, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %0.1.\", \"GARAN Bollinger bantlari (2026-06-30): alt 123.66, orta 135.96, ust 148.26; donemde alt banda dokunulan gun 45, ust banda dokunulan gun 111.\", \"GARAN 2026-06-30 MACD 2.15, MACD sinyal cizgisi 2.23; MACD sinyal cizgisinin altinda.\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "tool",
+          "tool_name": "find_support_resistance",
+          "content": "{\"arac\": \"find_support_resistance\", \"bulgular\": [\"GARAN (son kapanis 138.0): en cok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en cok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2445,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-30T15:37:13.961+03:00",
+      "sure_sn": 22.05,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nWhat are the RSI, MACD and Supertrend readings of GARAN as of 30.06.2026, and where are the support and resistance levels?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-06-30); sert engel sayisi 0, uyari sayisi 0.\nE2: GARAN 2026-06-30 gostergeleri: kapanis 138.0, RSI14 53.78, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %0.1.\nE3: GARAN Bollinger bantlari (2026-06-30): alt 123.66, orta 135.96, ust 148.26; donemde alt banda dokunulan gun 45, ust banda dokunulan gun 111.\nE4: GARAN 2026-06-30 MACD 2.15, MACD sinyal cizgisi 2.23; MACD sinyal cizgisinin altinda.\nE5: GARAN (son kapanis 138.0): en cok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en cok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07).\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B21] Destek ve direnc bolgeleri: Destek ve direnc, fiyatin gecmiste tekrar tekrar dondugu seviyelerdir. Bu sistemde iki yaninda 5'er gun bulunan yerel dip ve tepeler (pivot) bulunur ve birbirine yakin pivotlar tek bolgede kumelenir; bolgenin gucu dokunus sayisi ve son dokunus tarihiyle olculur. Son 5 gunun pivotlari henuz onaylanamaz.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B02] RSI (Goreli Guc Endeksi): RSI, son 14 gundeki ortalama kazancin ortalama kayba oranindan turetilen 0-100 arasi bir momentum gostergesidir (Wilder yumusatmasi). Bu sistemde 'RSI yerel dibi', RSI'in son 10 gunun en dusugunde ve 40'in altinda olmasidir; onayli dip olayi icin RSI'in ertesi gun yukari donmesi beklenir, boylece gelecekteki veri kullanilmaz.\n\nRİSK KAPISI: PASS\n- (kapı notu yok)\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\"eylem\": \"WATCH\", \"aciklama\": \"GARAN 2026-06-30 itibarıyla kapanış 138.0, RSI 53.78 (E2). RSI yerel dibi görünmediği için bu dönemde bir dip olayı beklenmiyor. MACD 2.15, MACD sinyal çizgisi 2.23; MACD sinyal çizgisinin altinda (E4). Supertrend yukselis yönünde, ancak kapanis KAMA'nin altinda (E2). Bollinger bantları (2026-06-30): alt 123.66, orta 135.96, ust 148.26; dönemde alt banda dokunulan gün 45, ust banda dokunulan gün 111 (E3). Geçmişte en çok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en çok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07) (E5). Tarihsel ilişki güçlü bir sonuç için yeterli değil; örneğin RSI ile fiyat arasındaki ilişki gelecek fiyatı garanti etmez. Veri 2026-06-30 tarihinde bitiyor; sonrası kullanılmayacaktır. Bu nedenle analitik durum 2026-06-30 itibarıyla WATCH olarak belirlendi.\", \"kullanilan_kanitlar\": [\"E2\", \"E3\", \"E4\", \"E5\"], \"uyarilar\": [\"Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\", \"RSI ile fiyat hareketi arasındaki ilişki gelecek fiyatı garanti etmez.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1734,
+      "cikti_token": 440
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T15:37:29.907+03:00",
+      "sure_sn": 15.94,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "You are a translator. Translate the Turkish financial analysis text and its warnings into English. Keep every number, date, percentage, ticker code, capital-letter label (for example INVESTIGATE) and evidence reference such as (E5) exactly as written. Keep dates and months in their numeric form (2026-08 stays 2026-08, never 'August 2026') and never spell a number out in words. Do not add, remove, round or reinterpret anything. Use these terms: FAVÖK = EBITDA, Net Borç/FAVÖK = Net Debt/EBITDA, isabet = hit rate, yanlış pozitif = false positive, geçmiş testi = backtest, örneklem içi/dışı = in-sample/out-of-sample, KAP stays KAP; 'MACD sinyal çizgisinin altında/üstünde' means 'MACD is below/above its signal line'. Return JSON with the fields 'explanation' (the translated text) and 'warnings' (the translated warnings, same order and count)."
+        },
+        {
+          "role": "user",
+          "content": "{\"explanation\": \"GARAN 2026-06-30 itibarıyla kapanış 138.0, RSI 53.78 (E2). RSI yerel dibi görünmediği için bu dönemde bir dip olayı beklenmiyor. MACD 2.15, MACD sinyal çizgisi 2.23; MACD sinyal çizgisinin altinda (E4). Supertrend yukselis yönünde, ancak kapanis KAMA'nin altinda (E2). Bollinger bantları (2026-06-30): alt 123.66, orta 135.96, ust 148.26; dönemde alt banda dokunulan gün 45, ust banda dokunulan gün 111 (E3). Geçmişte en çok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en çok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07) (E5). Tarihsel ilişki güçlü bir sonuç için yeterli değil; örneğin RSI ile fiyat arasındaki ilişki gelecek fiyatı garanti etmez. Veri 2026-06-30 tarihinde bitiyor; sonrası kullanılmayacaktır. Bu nedenle analitik durum 2026-06-30 itibarıyla WATCH olarak belirlendi.\", \"warnings\": [\"Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\", \"RSI ile fiyat hareketi arasındaki ilişki gelecek fiyatı garanti etmez.\"]}"
+        }
+      ],
+      "ham_cikti": "{\"explanation\": \"GARAN closed at 138.0 on 2026-06-30, RSI 53.78 (E2). Since RSI does not indicate a local bottom, no dip event is expected in this period. MACD 2.15, MACD signal line 2.23; MACD is below its signal line (E4). Supertrend is in an upward trend, but close is below KAMA (E2). Bollinger Bands (2026-06-30): lower 123.66, middle 135.96, upper 148.26; during the period, 45 days touched the lower band, 111 days touched the upper band (E3). Historically, the most touched support was 100.12 (6 touches, last 2025-05-30); the most touched resistance was 138.97 (6 touches, last 2026-05-07) (E5). Historical relationships are not sufficient for a strong conclusion; for example, the relationship between RSI and price does not guarantee future price movement. Data ends on 2026-06-30; it will not be used afterward. Therefore, the analytical status is set as WATCH as of 2026-06-30.\", \"warnings\": [\"This output is not a financial recommendation; no target price is provided.\", \"The relationship between RSI and price movement does not guarantee future price.\"]}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 643,
+      "cikti_token": 349
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "GARAN"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-06-30",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-06-30"
+      },
+      "zaman": "2026-11-30T15:36:35.898+03:00",
+      "sure_ms": 34.3,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-06-30"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [],
+        "hisse_ayrintilari": {
+          "GARAN": {
+            "islem_gunu": 621,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-06-30"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "calculate_indicators",
+      "parametreler": {
+        "ticker": "GARAN",
+        "start": "2024-01-01",
+        "end": "2026-06-30"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-06-30"
+      },
+      "zaman": "2026-11-30T15:36:43.206+03:00",
+      "sure_ms": 14.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "calculate_indicators",
+        "hisse": "GARAN",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-06-30",
+          "islem_gunu": 621
+        },
+        "gosterge_tarihi": "2026-06-30",
+        "kapanis": 138.0,
+        "trend": {
+          "sma20": 135.96,
+          "sma50": 134.42,
+          "ema20": 136.8,
+          "kama": 138.58,
+          "kama_egim_5gun_yuzde": 0.1,
+          "kapanis_kama_ustunde": false
+        },
+        "momentum": {
+          "rsi14": 53.78,
+          "macd": 2.15,
+          "macd_sinyal": 2.23,
+          "rsi_dip_bolgesinde": false,
+          "rsi_tepe_bolgesinde": false
+        },
+        "oynaklik": {
+          "bollinger_alt": 123.66,
+          "bollinger_orta": 135.96,
+          "bollinger_ust": 148.26,
+          "bant_genisligi_yuzde": 18.1,
+          "atr14": 4.05
+        },
+        "trend_durumu": {
+          "supertrend": "yukselis",
+          "ichimoku": "bulutun_ustunde"
+        },
+        "hacim": {
+          "hacim_z_skoru": -0.4,
+          "yuksek_hacim": false
+        },
+        "donem_icinde_gun_sayilari": {
+          "alt_banda_dokunulan_gun": 45,
+          "ust_banda_dokunulan_gun": 111,
+          "supertrend_dusus_gunu": 227,
+          "bulut_alti_gun": 170
+        },
+        "parametreler": {
+          "rsi_yerel_dip": {
+            "esik": 40.0,
+            "pencere_gun": 10
+          },
+          "sma": [
+            20,
+            50
+          ],
+          "ema": [
+            20
+          ],
+          "kama": {
+            "pencere": 10,
+            "hizli": 2,
+            "yavas": 30
+          },
+          "rsi": 14,
+          "macd": [
+            12,
+            26,
+            9
+          ],
+          "bollinger": {
+            "pencere": 20,
+            "carpan": 2.0
+          },
+          "atr": 14,
+          "supertrend": {
+            "pencere": 10,
+            "carpan": 3.0
+          },
+          "ichimoku": [
+            9,
+            26,
+            52
+          ],
+          "rsi_dip_esigi": 35.0,
+          "rsi_tepe_esigi": 65.0,
+          "yuksek_hacim_z": 1.0
+        }
+      }
+    },
+    {
+      "no": 3,
+      "asama": "analiz",
+      "durum": "CALCULATE_TECHNICALS",
+      "arac": "find_support_resistance",
+      "parametreler": {
+        "ticker": "GARAN",
+        "start": "2024-01-01",
+        "end": "2026-06-30"
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-06-30"
+      },
+      "zaman": "2026-11-30T15:36:43.209+03:00",
+      "sure_ms": 3.1,
+      "gecerli": true,
+      "cikti": {
+        "arac": "find_support_resistance",
+        "hisse": "GARAN",
+        "donem": {
+          "baslangic": "2024-01-02",
+          "bitis": "2026-06-30"
+        },
+        "son_kapanis": 138.0,
+        "yontem": "Pivot = iki yaninda 5'er gun bulunan yerel dip/tepe (son 5 gun pivot onayi alamaz); yuzde 2.0 icindeki pivotlar tek bolgede kumelenir. Donus gucu = dokunustan 5 gun sonraki getiri.",
+        "destek_bolgeleri": [
+          {
+            "seviye": 100.12,
+            "dokunus_sayisi": 6,
+            "son_dokunus": "2025-05-30",
+            "ortalama_donus_gucu_yuzde": 7.09
+          },
+          {
+            "seviye": 132.54,
+            "dokunus_sayisi": 5,
+            "son_dokunus": "2025-12-26",
+            "ortalama_donus_gucu_yuzde": 4.63
+          },
+          {
+            "seviye": 115.46,
+            "dokunus_sayisi": 5,
+            "son_dokunus": "2026-05-22",
+            "ortalama_donus_gucu_yuzde": 4.13
+          },
+          {
+            "seviye": 96.42,
+            "dokunus_sayisi": 4,
+            "son_dokunus": "2025-05-09",
+            "ortalama_donus_gucu_yuzde": 7.69
+          }
+        ],
+        "direnc_bolgeleri": [
+          {
+            "seviye": 138.97,
+            "dokunus_sayisi": 6,
+            "son_dokunus": "2026-05-07",
+            "ortalama_donus_gucu_yuzde": -0.75
+          },
+          {
+            "seviye": 146.69,
+            "dokunus_sayisi": 6,
+            "son_dokunus": "2026-06-22",
+            "ortalama_donus_gucu_yuzde": 4.0
+          },
+          {
+            "seviye": 158.25,
+            "dokunus_sayisi": 2,
+            "son_dokunus": "2026-02-27",
+            "ortalama_donus_gucu_yuzde": 8.65
+          },
+          {
+            "seviye": 163.11,
+            "dokunus_sayisi": 1,
+            "son_dokunus": "2026-02-04",
+            "ortalama_donus_gucu_yuzde": 4.39
+          }
+        ],
+        "uyarilar": []
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS (2024-01-01 - 2026-06-30); sert engel sayisi 0, uyari sayisi 0."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "GARAN 2026-06-30 gostergeleri: kapanis 138.0, RSI14 53.78, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %0.1."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "GARAN Bollinger bantlari (2026-06-30): alt 123.66, orta 135.96, ust 148.26; donemde alt banda dokunulan gun 45, ust banda dokunulan gun 111."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "GARAN 2026-06-30 MACD 2.15, MACD sinyal cizgisi 2.23; MACD sinyal cizgisinin altinda."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "find_support_resistance",
+        "cagri_no": 3,
+        "ifade": "GARAN (son kapanis 138.0): en cok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en cok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07)."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "GARAN 2026-06-30 gostergeleri: kapanis 138.0, RSI14 53.78, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %0.1."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "GARAN Bollinger bantlari (2026-06-30): alt 123.66, orta 135.96, ust 148.26; donemde alt banda dokunulan gun 45, ust banda dokunulan gun 111."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "calculate_indicators",
+        "cagri_no": 2,
+        "ifade": "GARAN 2026-06-30 MACD 2.15, MACD sinyal cizgisi 2.23; MACD sinyal cizgisinin altinda."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "find_support_resistance",
+        "cagri_no": 3,
+        "ifade": "GARAN (son kapanis 138.0): en cok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en cok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07)."
+      }
+    ],
+    "soruya_bagli_ekler": [
+      "macd"
+    ],
+    "duzeltilen_retler_gizli": true
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS",
+    "nedenler": [],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 0
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-30T15:37:13.963+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 13
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "WATCH",
+    "aciklama": "GARAN 2026-06-30 itibarıyla kapanış 138.0, RSI 53.78 (E2). RSI yerel dibi görünmediği için bu dönemde bir dip olayı beklenmiyor. MACD 2.15, MACD sinyal çizgisi 2.23; MACD sinyal çizgisinin altinda (E4). Supertrend yukselis yönünde, ancak kapanis KAMA'nin altinda (E2). Bollinger bantları (2026-06-30): alt 123.66, orta 135.96, ust 148.26; dönemde alt banda dokunulan gün 45, ust banda dokunulan gün 111 (E3). Geçmişte en çok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en çok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07) (E5). Tarihsel ilişki güçlü bir sonuç için yeterli değil; örneğin RSI ile fiyat arasındaki ilişki gelecek fiyatı garanti etmez. Veri 2026-06-30 tarihinde bitiyor; sonrası kullanılmayacaktır. Bu nedenle analitik durum 2026-06-30 itibarıyla WATCH olarak belirlendi.",
+    "kullanilan_kanitlar": [
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "uyarilar": [
+      "Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.",
+      "RSI ile fiyat hareketi arasındaki ilişki gelecek fiyatı garanti etmez."
+    ],
+    "kaynak": "model",
+    "ceviri": {
+      "dil": "en",
+      "gecti": true,
+      "deneme": 1,
+      "aciklama": "GARAN closed at 138.0 on 2026-06-30, RSI 53.78 (E2). Since RSI does not indicate a local bottom, no dip event is expected in this period. MACD 2.15, MACD signal line 2.23; MACD is below its signal line (E4). Supertrend is in an upward trend, but close is below KAMA (E2). Bollinger Bands (2026-06-30): lower 123.66, middle 135.96, upper 148.26; during the period, 45 days touched the lower band, 111 days touched the upper band (E3). Historically, the most touched support was 100.12 (6 touches, last 2025-05-30); the most touched resistance was 138.97 (6 touches, last 2026-05-07) (E5). Historical relationships are not sufficient for a strong conclusion; for example, the relationship between RSI and price does not guarantee future price movement. Data ends on 2026-06-30; it will not be used afterward. Therefore, the analytical status is set as WATCH as of 2026-06-30.",
+      "uyarilar": [
+        "This output is not a financial recommendation; no target price is provided.",
+        "The relationship between RSI and price movement does not guarantee future price."
+      ],
+      "denetim": "Cevirideki sayilar ve kanit atiflari Turkce metindekilerle birebir ayni."
+    },
+    "metin": "ANALİTİK DURUM: WATCH\n\nEXPLANATION (English translation by the same local model; numbers and evidence references checked against the Turkish text below):\nGARAN closed at 138.0 on 2026-06-30, RSI 53.78 (E2). Since RSI does not indicate a local bottom, no dip event is expected in this period. MACD 2.15, MACD signal line 2.23; MACD is below its signal line (E4). Supertrend is in an upward trend, but close is below KAMA (E2). Bollinger Bands (2026-06-30): lower 123.66, middle 135.96, upper 148.26; during the period, 45 days touched the lower band, 111 days touched the upper band (E3). Historically, the most touched support was 100.12 (6 touches, last 2025-05-30); the most touched resistance was 138.97 (6 touches, last 2026-05-07) (E5). Historical relationships are not sufficient for a strong conclusion; for example, the relationship between RSI and price does not guarantee future price movement. Data ends on 2026-06-30; it will not be used afterward. Therefore, the analytical status is set as WATCH as of 2026-06-30.\n\nAÇIKLAMA:\nGARAN 2026-06-30 itibarıyla kapanış 138.0, RSI 53.78 (E2). RSI yerel dibi görünmediği için bu dönemde bir dip olayı beklenmiyor. MACD 2.15, MACD sinyal çizgisi 2.23; MACD sinyal çizgisinin altinda (E4). Supertrend yukselis yönünde, ancak kapanis KAMA'nin altinda (E2). Bollinger bantları (2026-06-30): alt 123.66, orta 135.96, ust 148.26; dönemde alt banda dokunulan gün 45, ust banda dokunulan gün 111 (E3). Geçmişte en çok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en çok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07) (E5). Tarihsel ilişki güçlü bir sonuç için yeterli değil; örneğin RSI ile fiyat arasındaki ilişki gelecek fiyatı garanti etmez. Veri 2026-06-30 tarihinde bitiyor; sonrası kullanılmayacaktır. Bu nedenle analitik durum 2026-06-30 itibarıyla WATCH olarak belirlendi.\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [calculate_indicators]: GARAN 2026-06-30 gostergeleri: kapanis 138.0, RSI14 53.78, Supertrend yukselis, Ichimoku bulutun_ustunde, kapanis KAMA'nin altinda, KAMA 5 gunluk egimi %0.1.\n  E3 [calculate_indicators]: GARAN Bollinger bantlari (2026-06-30): alt 123.66, orta 135.96, ust 148.26; donemde alt banda dokunulan gun 45, ust banda dokunulan gun 111.\n  E4 [calculate_indicators]: GARAN 2026-06-30 MACD 2.15, MACD sinyal cizgisi 2.23; MACD sinyal cizgisinin altinda.\n  E5 [find_support_resistance]: GARAN (son kapanis 138.0): en cok dokunulan destek 100.12 (6 dokunus, son 2025-05-30); en cok dokunulan direnc 138.97 (6 dokunus, son 2026-05-07).\n\nUYARILAR:\n  - Bu çıktı yatırım tavsiyesi değildir; hedef fiyat verilmez.\n  - RSI ile fiyat hareketi arasındaki ilişki gelecek fiyatı garanti etmez.\n\nRİSK KAPISI: PASS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-30T15:37:29.907+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-30T15:37:29.907+03:00"
+  },
+  "arac_erisimi": "MCP (stdio, yerel alt surec: scripts/mcp_sunucu.py)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "calculate_indicators",
+      "check_data_quality",
+      "find_support_resistance"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B21",
+        "baslik": "Destek ve direnc bolgeleri",
+        "skor": 14.472,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 7; src/econllm/araclar/piyasa.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B02",
+        "baslik": "RSI (Goreli Guc Endeksi)",
+        "skor": 12.609,
+        "kaynak": {
+          "tur": "yontem tanimi",
+          "ad": "J. Welles Wilder, New Concepts in Technical Trading Systems (1978); proje kodu src/econllm/gostergeler/tablo.py",
+          "parametre": "pencere=14"
+        }
+      }
+    ]
+  },
+  "yargi_denetimi": {
+    "cikarilan_cumleler": []
+  }
+}

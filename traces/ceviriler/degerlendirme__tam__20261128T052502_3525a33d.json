@@ -1,0 +1,43 @@
+{
+  "kayit": "degerlendirme/tam/20261128T052502_3525a33d.json",
+  "kaynak_sha256": "b1954338d822fd8e4239be53945095d57eedd7fa2041c31426d5351244042ac8",
+  "zaman": "2026-11-30T16:58:50.892+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "MAVI experienced 4 instances of a Supertrend reversal from an uptrend to a downtrend between 2024-01-01 and 2025-12-31 (E5). Of the 4 completed events, 2 resulted in a price drop within 5 days, 2 did not (E6). Average returns after the event: 1 day: 1.12%, 5 days: 0.57% (E6). No event occurred with both RSI bottom and high volume (E7). In the single event where the Supertrend was in a downtrend and the price was below the Ichimoku cloud, 5-day success was 1/1, average return was -0.74% (E8). A complete event did not occur under any combination of the joint conditions, so a reliable comparison cannot be made. As of 2025-12-31, RSI was 70.39 and the Supertrend was in an uptrend (E3). The number of events is small, so these results are not statistically significant (E13).",
+    "uyarilar": [
+      "Historical event statistics do not guarantee future returns.",
+      "Small sample: number of events is below 10."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "1"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 1"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:58:40.501+03:00",
+      "sure_sn": 12.21,
+      "ham_cikti": "{\"explanation\": \"MAVI experienced 4 instances of a Supertrend reversal from an uptrend to a downtrend between 2024-01-01 and 2025-12-31 (E5). Of the 4 completed events, 2 resulted in a price drop within 5 days, 2 did not (E6). Average returns after the event: 1 day: 1.12%, 5 days: 0.57% (E6). No event occurred with both RSI bottom and high volume (E7). In the single event where the Supertrend was in a downtrend and the price was below the Ichimoku cloud, 5-day success was 1/1, average return was -0.74% (E8). A complete event did not occur under any combination of the joint conditions, so a reliable comparison cannot be made. As of 2025-12-31, RSI was 70.39 and the Supertrend was in an uptrend (E3). The number of events is small, so these results are not statistically significant (E13).\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\", \"Small sample: number of events is below 10.\"]}",
+      "istem_token": 572,
+      "cikti_token": 281
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:58:50.892+03:00",
+      "sure_sn": 10.39,
+      "ham_cikti": "{\"explanation\": \"MAVI experienced 4 instances of a Supertrend reversal from an uptrend to a downtrend between 2024-01-01 and 2025-12-31 (E5). Of the 4 completed events, 2 resulted in a price drop within 5 days, 2 did not (E6). Average returns after the event: 1 day: 1.12%, 5 days: 0.57% (E6). No event occurred with both RSI bottom and high volume (E7). In the single event where the Supertrend was in a downtrend and the price was below the Ichimoku cloud, 5-day success was 1/1, average return was -0.74% (E8). A complete event did not occur under any combination of the joint conditions, so a reliable comparison cannot be made. As of 2025-12-31, RSI was 70.39 and the Supertrend was in an uptrend (E3). The number of events is small, so these results are not statistically significant (E13).\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\", \"Small sample: number of events is below 10.\"]}",
+      "istem_token": 897,
+      "cikti_token": 281
+    }
+  ]
+}

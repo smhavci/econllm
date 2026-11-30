@@ -1,0 +1,27 @@
+{
+  "kayit": "degerlendirme/tam/20261128T050032_37c46366.json",
+  "kaynak_sha256": "e942b26c12fad2a38a1d0b731f2fb9480b6795d8434debf96e093fda719f6244",
+  "zaman": "2026-11-30T17:05:51.242+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": true,
+    "deneme": 1,
+    "aciklama": "In the retail sector (BIMAS, MGROS, MAVI, SOKM), the median return over the last 60 trading days (2026-05-15 - 2026-08-14) was %-8.81 (E5). MGROS had the worst return, at %-18.68, a median difference of -9.87 points. The leader SOKM achieved a return of %5.08 (E6). In the backtest (2024-01-01 - 2026-08-14), there were 7 similar events where MGROS fell at least 9.87 points below the median (E21). Within 5 days, 6 events had 3 outcomes where the gap closed (hit rate %50.0); in 3 events, the stock declined (false positive %50.0), with median relative return -0.2 points (E22). Within 10 days, 6 events had 3 outcomes where the gap closed (hit rate %50.0); in 3 events, the stock declined (false positive %50.0), with median relative return -0.98 points (E23). Within 20 days, 6 events had 2 outcomes where the gap closed (hit rate %33.33); in 4 events, the stock declined (false positive %66.67), with median relative return -2.36 points (E24). Including transaction costs, the average net return over 20 days was %1.83, the win rate was %50.0, the maximum decline was %-26.42, and the gap to XU100 was 3.39 points (E27). For MGROS, in the most recent quarter (2026/Q2, KAP 2026-08-11 21:43), the EBITDA margin was %4.3 (previously %4.84), and Net Debt/EBITDA was 0.19 (previously 0.22) (E12) (E11). Macro environment: the USD/TRY changed by %5.13 during the same period (E13), and the TCMB policy rate ended the period at %37.0 (E15); macro data alone does not explain the lag. No significant deterioration was observed in fundamental indicators, so the lag may be temporary; however, this is not certain. The number of similar events is insufficient for a reliable conclusion; the analysis is not statistically valid.",
+    "uyarilar": [
+      "Backtest results do not guarantee future returns.",
+      "This output is not investment advice.",
+      "Small sample: the number of events identifying lag is below 10."
+    ],
+    "farklar": []
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T17:05:51.242+03:00",
+      "sure_sn": 29.42,
+      "ham_cikti": "{\"explanation\": \"In the retail sector (BIMAS, MGROS, MAVI, SOKM), the median return over the last 60 trading days (2026-05-15 - 2026-08-14) was %-8.81 (E5). MGROS had the worst return, at %-18.68, a median difference of -9.87 points. The leader SOKM achieved a return of %5.08 (E6). In the backtest (2024-01-01 - 2026-08-14), there were 7 similar events where MGROS fell at least 9.87 points below the median (E21). Within 5 days, 6 events had 3 outcomes where the gap closed (hit rate %50.0); in 3 events, the stock declined (false positive %50.0), with median relative return -0.2 points (E22). Within 10 days, 6 events had 3 outcomes where the gap closed (hit rate %50.0); in 3 events, the stock declined (false positive %50.0), with median relative return -0.98 points (E23). Within 20 days, 6 events had 2 outcomes where the gap closed (hit rate %33.33); in 4 events, the stock declined (false positive %66.67), with median relative return -2.36 points (E24). Including transaction costs, the average net return over 20 days was %1.83, the win rate was %50.0, the maximum decline was %-26.42, and the gap to XU100 was 3.39 points (E27). For MGROS, in the most recent quarter (2026/Q2, KAP 2026-08-11 21:43), the EBITDA margin was %4.3 (previously %4.84), and Net Debt/EBITDA was 0.19 (previously 0.22) (E12) (E11). Macro environment: the USD/TRY changed by %5.13 during the same period (E13), and the TCMB policy rate ended the period at %37.0 (E15); macro data alone does not explain the lag. No significant deterioration was observed in fundamental indicators, so the lag may be temporary; however, this is not certain. The number of similar events is insufficient for a reliable conclusion; the analysis is not statistically valid.\", \"warnings\": [\"Backtest results do not guarantee future returns.\", \"This output is not investment advice.\", \"Small sample: the number of events identifying lag is below 10.\"]}",
+      "istem_token": 982,
+      "cikti_token": 624
+    }
+  ]
+}

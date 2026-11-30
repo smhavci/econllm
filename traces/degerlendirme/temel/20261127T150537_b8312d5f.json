@@ -1,0 +1,792 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261127T150537_b8312d5f",
+  "model": {
+    "ad": "qwen3:4b-instruct",
+    "ozet_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "calistirici": "ollama (yerel, http://127.0.0.1:11434)",
+    "aile": "qwen3",
+    "parametre_boyutu": "4.0B",
+    "nicemleme": "Q4_K_M"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "BIMAS, MGROS, SOKM hisseleri arasında sektörünün gerisinde kalan hisse hangisi (29.05.2026, son 20 gün)? Bu hisse yakalama adayı sayılabilir mi?",
+  "zaman": {
+    "baslangic": "2026-11-27T15:05:37.824+03:00",
+    "bitis": "2026-11-27T15:06:39.576+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-27T15:05:37.825+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-27T15:05:42.556+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-27T15:05:42.556+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-27T15:05:42.556+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "calculate_indicators",
+        "find_support_resistance"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "rank_sector_relative_strength"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "test_weekday_pattern",
+        "detect_reversal_events"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_fundamental_metrics",
+        "calculate_fundamental_change"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_macro_context"
+      ],
+      "not": null
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "not": null
+    },
+    {
+      "durum": "BUILD_EVIDENCE",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "5 kanit derlendi"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-27T15:05:57.809+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-27T15:05:57.809+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "run_backtest"
+      ],
+      "not": null
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-27T15:05:57.809+03:00",
+      "sonuc": "PASS_WITH_WARNINGS",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu: PASS_WITH_WARNINGS.; POTENTIAL_CATCH_UP_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-27T15:06:39.575+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-27T15:06:39.575+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-27T15:06:39.575+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T15:05:42.541+03:00",
+      "sure_sn": 4.72,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "BIMAS, MGROS, SOKM hisseleri arasında sektörünün gerisinde kalan hisse hangisi (29.05.2026, son 20 gün)? Bu hisse yakalama adayı sayılabilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "BIMAS",
+              "MGROS",
+              "SOKM"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1405,
+      "cikti_token": 71
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T15:05:49.608+03:00",
+      "sure_sn": 7.05,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "BIMAS, MGROS, SOKM hisseleri arasında sektörünün gerisinde kalan hisse hangisi (29.05.2026, son 20 gün)? Bu hisse yakalama adayı sayılabilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "BIMAS",
+                    "MGROS",
+                    "SOKM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"BIMAS: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "rank_sector_relative_strength",
+          "parametreler": {
+            "sector": "perakende",
+            "tickers": [
+              "BIMAS",
+              "MGROS",
+              "SOKM"
+            ],
+            "horizon": 20,
+            "end": "2026-09-10"
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 3922,
+      "cikti_token": 65
+    },
+    {
+      "asama": "analiz",
+      "zaman": "2026-11-27T15:05:52.505+03:00",
+      "sure_sn": 2.89,
+      "sunulan_araclar": [
+        "calculate_indicators",
+        "find_support_resistance",
+        "rank_sector_relative_strength",
+        "test_weekday_pattern",
+        "detect_reversal_events",
+        "get_fundamental_metrics",
+        "calculate_fundamental_change",
+        "get_macro_context",
+        "get_news_events",
+        "get_speech_features"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "BIMAS, MGROS, SOKM hisseleri arasında sektörünün gerisinde kalan hisse hangisi (29.05.2026, son 20 gün)? Bu hisse yakalama adayı sayılabilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "BIMAS",
+                    "MGROS",
+                    "SOKM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"BIMAS: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "perakende",
+                  "tickers": [
+                    "BIMAS",
+                    "MGROS",
+                    "SOKM"
+                  ],
+                  "horizon": 20,
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Perakende (BIMAS, MGROS, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %14.21.\", \"En geride kalan MGROS: getiri %-1.81, sektor medyanina fark -16.02 puan. Lider SOKM: getiri %14.88, fark 0.67 puan.\", \"Siralama (zayiftan gucluye): MGROS %-1.81 (fark -16.02 puan); BIMAS %14.21 (fark 0.0 puan); SOKM %14.88 (fark 0.67 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        }
+      ],
+      "ham_cikti": "ANALIZ_TAMAM",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 4295,
+      "cikti_token": 7
+    },
+    {
+      "asama": "backtest",
+      "zaman": "2026-11-27T15:05:57.809+03:00",
+      "sure_sn": 5.3,
+      "sunulan_araclar": [
+        "run_backtest"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "BIMAS, MGROS, SOKM hisseleri arasında sektörünün gerisinde kalan hisse hangisi (29.05.2026, son 20 gün)? Bu hisse yakalama adayı sayılabilir mi?\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data_quality",
+                "arguments": {
+                  "tickers": [
+                    "BIMAS",
+                    "MGROS",
+                    "SOKM"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data_quality",
+          "content": "{\"arac\": \"check_data_quality\", \"bulgular\": [\"Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\"], \"uyarilar\": [\"BIMAS: 1 gunde hacim sifir.\"]}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - ANALIZ] Soruyu cevaplamak icin gereken hesap araclarini, dogru hisse ve dogru tarih araligiyla cagir. Gereksiz arac cagirma."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "rank_sector_relative_strength",
+                "arguments": {
+                  "sector": "perakende",
+                  "tickers": [
+                    "BIMAS",
+                    "MGROS",
+                    "SOKM"
+                  ],
+                  "horizon": 20,
+                  "end": "2026-09-10"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "rank_sector_relative_strength",
+          "content": "{\"arac\": \"rank_sector_relative_strength\", \"bulgular\": [\"Perakende (BIMAS, MGROS, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %14.21.\", \"En geride kalan MGROS: getiri %-1.81, sektor medyanina fark -16.02 puan. Lider SOKM: getiri %14.88, fark 0.67 puan.\", \"Siralama (zayiftan gucluye): MGROS %-1.81 (fark -16.02 puan); BIMAS %14.21 (fark 0.0 puan); SOKM %14.88 (fark 0.67 puan).\"], \"uyarilar\": []}"
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 2 - DEVAM] Yukaridaki sonuclara gore soruyu cevaplamak icin baska analiz araci gerekiyorsa cagir (or. geride kalan hissenin bilancosu ve makro baglam). Gerekmiyorsa yalnizca ANALIZ_TAMAM yaz."
+        },
+        {
+          "role": "assistant",
+          "content": "ANALIZ_TAMAM",
+          "tool_calls": []
+        },
+        {
+          "role": "user",
+          "content": "[ASAMA 3 - GECMIS TESTI] Bir hisse icin aday etiketi (..._CANDIDATE) verilecekse ya da bir kuralin gecmiste calisip calismadigi soruluyorsa run_backtest aracini cagir. Gecmis testi gerekmiyorsa arac cagirmadan yalnizca GECMIS_TESTI_GEREKMIYOR yaz."
+        }
+      ],
+      "ham_cikti": "GECMIS_TESTI_GEREKMIYOR",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 2316,
+      "cikti_token": 13
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T15:06:39.573+03:00",
+      "sure_sn": 41.76,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nBIMAS, MGROS, SOKM hisseleri arasında sektörünün gerisinde kalan hisse hangisi (29.05.2026, son 20 gün)? Bu hisse yakalama adayı sayılabilir mi?\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\nE2: Uyari: BIMAS: 1 gunde hacim sifir.\nE3: Perakende (BIMAS, MGROS, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %14.21.\nE4: En geride kalan MGROS: getiri %-1.81, sektor medyanina fark -16.02 puan. Lider SOKM: getiri %14.88, fark 0.67 puan.\nE5: Siralama (zayiftan gucluye): MGROS %-1.81 (fark -16.02 puan); BIMAS %14.21 (fark 0.0 puan); SOKM %14.88 (fark 0.67 puan).\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B07] Sektor geride kalma (lag score) ve yakalama: Geride kalma skoru, hissenin belirli penceredeki getirisinden emsal grubunun medyan getirisinin cikarilmasidir (yuzde puan). Geride kalan hisse otomatik olarak firsat degildir: geride kalma temel bozulmadan kaynaklaniyorsa kalici olabilir. Bu yuzden benzer gecmis olaylarda farkin 5/10/20 gunde kapanip kapanmadigi test edilir ve geride kalmaya devam eden olaylar yanlis pozitif olarak raporlanir.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B22] Enflasyon muhasebesi (TMS 29) notu: Turkiye'de sirketler 2023 sonundan itibaren mali tablolarini TMS 29 enflasyon duzeltmesiyle yayimlamaktadir. Ceyreklik tutarlar birikimli tutarlarin farki olarak hesaplandigi ve son dort ceyrek toplamlari farkli donem satin alma gucleri icerebildigi icin oranlar yaklasik degerdir. Ayrica veri saglayici gecmis donemleri sonradan yeniden duzenlemis olabilir; bu bir veri sinirlamasidir.\n\nRİSK KAPISI: PASS_WITH_WARNINGS\n- Veri kalite kontrolu: PASS_WITH_WARNINGS.\n- POTENTIAL_CATCH_UP_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz.\nİZİNLİ EYLEMLER: HOLD, WATCH, INVESTIGATE, REJECT_SIGNAL, ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\n  \"eylem\": \"INVESTIGATE\",\n  \"aciklama\": \"Perakende sektöründe (BIMAS, MGROS, SOKM) son 20 işlem günü (2026-08-13 - 2026-09-10) medyan getiri %14.21'dir. Bu dönemde MGROS, getiri %-1.81 ve sektor medyanına göre -16.02 puan geride kalır (E4, E5). BIMAS getirisi %14.21 ve medyan getirisiyle eşit (E5), SOKM getirisi %14.88 ve medyan getirisiyle 0.67 puan üstte (E5). Bu durumda MGROS, sektörün gerisinde kalan hisse olur. Ancak, BIMAS'in 1 günlük hacmi sıfır olduğu (E2) ve bu durumun veri kalitesi üzerinde etkisi olduğu belirtilmiştir. Bu, MGROS'in geride kalma durumunun geçici olabileceğini ve veri kalitesi açısından dikkat edilmesi gerektiğini gösterir. Ayrıca, geride kalmaya devam eden olayların kalıcı olabileceğini ve bu durumun temel bozulmadan kaynaklandığını belirtmektedir (B07). Yakalama adayı olarak MGROS'ı değerlendirmek, geride kalma skoru ile doğrudan ilişkilendirilir ama bu durumun geçici olup olmadığına dair geçmiş veri testi yapılmamıştır (B07). Bu nedenle, MGROS'in yakalama adayı olarak kabul edilmesi, veri kalitesi uyarısı ve geçmiş test eksikliği nedeniyle güvenilir olamaz. Bu nedenle, bu hisse için 'POTENTIAL_CATCH_UP_CANDIDATE' etiketi kullanılamaz. Veri kalite kontrolü PASS_WITH_WARNINGS (E1), ancak bu durumda sert engel yok, yumusak uyarı var (E2), bu da analizde dikkatli olunması gerektiğini gösterir. Bu nedenle, MGROS'in geride kalması ve yakalama adayı olma durumu, kanıt sınırlarına göre yeterli değildir. (E3, E4, E5, E2, B07)\",\n  \"kullanilan_kanitlar\": [\n    \"E3\",\n    \"E4\",\n    \"E5\",\n    \"E2\",\n    \"E1\"\n  ],\n  \"uyarilar\": [\n    \"BIMAS: 1 günde hacim sıfır. Bu, veri kalitesi açısından dikkat çekicidir ve analizde dikkate alınmalıdır. (E2)\",\n    \"Geride kalmaya devam eden olayların kalıcı olabileceğini ve temel bozulmadan kaynaklandığını belirtmektedir. Bu nedenle, geçici olma durumu değerlendirilmemiştir. (B07)\",\n    \"POTENTIAL_CATCH_UP_CANDIDATE etiketi, geçmiş veri testi (run_backtest) yapılmamış olduğu için kullanılamaz. (B07)\"\n  ]\n}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1772,
+      "cikti_token": 748
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "BIMAS",
+          "MGROS",
+          "SOKM"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T15:05:42.556+03:00",
+      "sure_ms": 15.0,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "PASS_WITH_WARNINGS",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [],
+        "uyarilar": [
+          "BIMAS: 1 gunde hacim sifir."
+        ],
+        "hisse_ayrintilari": {
+          "BIMAS": {
+            "islem_gunu": 673,
+            "eksik_gun": 0,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          },
+          "MGROS": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          },
+          "SOKM": {
+            "islem_gunu": 672,
+            "eksik_gun": 1,
+            "asiri_hareket_gunu": 0,
+            "son_fiyat_tarihi": "2026-09-10"
+          }
+        },
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    },
+    {
+      "no": 2,
+      "asama": "analiz",
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "arac": "rank_sector_relative_strength",
+      "parametreler": {
+        "sector": "perakende",
+        "tickers": [
+          "BIMAS",
+          "MGROS",
+          "SOKM"
+        ],
+        "horizon": 20,
+        "end": "2026-09-10"
+      },
+      "tarih_araligi": {
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T15:05:49.619+03:00",
+      "sure_ms": 10.6,
+      "gecerli": true,
+      "cikti": {
+        "arac": "rank_sector_relative_strength",
+        "sektor": "Perakende",
+        "hisseler": [
+          "BIMAS",
+          "MGROS",
+          "SOKM"
+        ],
+        "pencere_gun": 20,
+        "pencere_baslangic": "2026-08-13",
+        "pencere_bitis": "2026-09-10",
+        "sektor_medyan_getiri_yuzde": 14.21,
+        "siralama_en_zayiftan_en_gucluye": [
+          {
+            "sira": 1,
+            "hisse": "MGROS",
+            "getiri_yuzde": -1.81,
+            "medyana_fark_puan": -16.02
+          },
+          {
+            "sira": 2,
+            "hisse": "BIMAS",
+            "getiri_yuzde": 14.21,
+            "medyana_fark_puan": 0.0
+          },
+          {
+            "sira": 3,
+            "hisse": "SOKM",
+            "getiri_yuzde": 14.88,
+            "medyana_fark_puan": 0.67
+          }
+        ],
+        "en_geride_kalan": {
+          "sira": 1,
+          "hisse": "MGROS",
+          "getiri_yuzde": -1.81,
+          "medyana_fark_puan": -16.02
+        },
+        "lider": {
+          "sira": 3,
+          "hisse": "SOKM",
+          "getiri_yuzde": 14.88,
+          "medyana_fark_puan": 0.67
+        },
+        "aciklama": "medyana_fark_puan = hisse getirisi - sektor medyan getirisi (yuzde puan). Negatif = geride.",
+        "uyarilar": [],
+        "emsal_sayisi": 3
+      }
+    }
+  ],
+  "kural_ihlalleri": [],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: BIMAS: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Perakende (BIMAS, MGROS, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %14.21."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan MGROS: getiri %-1.81, sektor medyanina fark -16.02 puan. Lider SOKM: getiri %14.88, fark 0.67 puan."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Siralama (zayiftan gucluye): MGROS %-1.81 (fark -16.02 puan); BIMAS %14.21 (fark 0.0 puan); SOKM %14.88 (fark 0.67 puan)."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E1",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1."
+      },
+      {
+        "id": "E2",
+        "tur": "uyari",
+        "arac": "check_data_quality",
+        "cagri_no": 1,
+        "ifade": "Uyari: BIMAS: 1 gunde hacim sifir."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Perakende (BIMAS, MGROS, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %14.21."
+      },
+      {
+        "id": "E4",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "En geride kalan MGROS: getiri %-1.81, sektor medyanina fark -16.02 puan. Lider SOKM: getiri %14.88, fark 0.67 puan."
+      },
+      {
+        "id": "E5",
+        "tur": "bulgu",
+        "arac": "rank_sector_relative_strength",
+        "cagri_no": 2,
+        "ifade": "Siralama (zayiftan gucluye): MGROS %-1.81 (fark -16.02 puan); BIMAS %14.21 (fark 0.0 puan); SOKM %14.88 (fark 0.67 puan)."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "PASS_WITH_WARNINGS",
+    "nedenler": [
+      "Veri kalite kontrolu: PASS_WITH_WARNINGS.",
+      "POTENTIAL_CATCH_UP_CANDIDATE icin gecmis testi (run_backtest) yapilmadi; bu etiket kullanilamaz."
+    ],
+    "izinli_eylemler": [
+      "HOLD",
+      "WATCH",
+      "INVESTIGATE",
+      "REJECT_SIGNAL",
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 1
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-27T15:06:39.575+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 9
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "INVESTIGATE",
+    "aciklama": "Perakende sektöründe (BIMAS, MGROS, SOKM) son 20 işlem günü (2026-08-13 - 2026-09-10) medyan getiri %14.21'dir. Bu dönemde MGROS, getiri %-1.81 ve sektor medyanına göre -16.02 puan geride kalır (E4, E5). BIMAS getirisi %14.21 ve medyan getirisiyle eşit (E5), SOKM getirisi %14.88 ve medyan getirisiyle 0.67 puan üstte (E5). Bu durumda MGROS, sektörün gerisinde kalan hisse olur. Ancak, BIMAS'in 1 günlük hacmi sıfır olduğu (E2) ve bu durumun veri kalitesi üzerinde etkisi olduğu belirtilmiştir. Bu, MGROS'in geride kalma durumunun geçici olabileceğini ve veri kalitesi açısından dikkat edilmesi gerektiğini gösterir. Ayrıca, geride kalmaya devam eden olayların kalıcı olabileceğini ve bu durumun temel bozulmadan kaynaklandığını belirtmektedir (B07). Yakalama adayı olarak MGROS'ı değerlendirmek, geride kalma skoru ile doğrudan ilişkilendirilir ama bu durumun geçici olup olmadığına dair geçmiş veri testi yapılmamıştır (B07). Bu nedenle, MGROS'in yakalama adayı olarak kabul edilmesi, veri kalitesi uyarısı ve geçmiş test eksikliği nedeniyle güvenilir olamaz. Bu nedenle, bu hisse için 'POTENTIAL_CATCH_UP_CANDIDATE' etiketi kullanılamaz. Veri kalite kontrolü PASS_WITH_WARNINGS (E1), ancak bu durumda sert engel yok, yumusak uyarı var (E2), bu da analizde dikkatli olunması gerektiğini gösterir. Bu nedenle, MGROS'in geride kalması ve yakalama adayı olma durumu, kanıt sınırlarına göre yeterli değildir. (E3, E4, E5, E2, B07)",
+    "kullanilan_kanitlar": [
+      "E3",
+      "E4",
+      "E5",
+      "E2",
+      "E1"
+    ],
+    "uyarilar": [
+      "BIMAS: 1 günde hacim sıfır. Bu, veri kalitesi açısından dikkat çekicidir ve analizde dikkate alınmalıdır. (E2)",
+      "Geride kalmaya devam eden olayların kalıcı olabileceğini ve temel bozulmadan kaynaklandığını belirtmektedir. Bu nedenle, geçici olma durumu değerlendirilmemiştir. (B07)",
+      "POTENTIAL_CATCH_UP_CANDIDATE etiketi, geçmiş veri testi (run_backtest) yapılmamış olduğu için kullanılamaz. (B07)"
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: INVESTIGATE\n\nAÇIKLAMA:\nPerakende sektöründe (BIMAS, MGROS, SOKM) son 20 işlem günü (2026-08-13 - 2026-09-10) medyan getiri %14.21'dir. Bu dönemde MGROS, getiri %-1.81 ve sektor medyanına göre -16.02 puan geride kalır (E4, E5). BIMAS getirisi %14.21 ve medyan getirisiyle eşit (E5), SOKM getirisi %14.88 ve medyan getirisiyle 0.67 puan üstte (E5). Bu durumda MGROS, sektörün gerisinde kalan hisse olur. Ancak, BIMAS'in 1 günlük hacmi sıfır olduğu (E2) ve bu durumun veri kalitesi üzerinde etkisi olduğu belirtilmiştir. Bu, MGROS'in geride kalma durumunun geçici olabileceğini ve veri kalitesi açısından dikkat edilmesi gerektiğini gösterir. Ayrıca, geride kalmaya devam eden olayların kalıcı olabileceğini ve bu durumun temel bozulmadan kaynaklandığını belirtmektedir (B07). Yakalama adayı olarak MGROS'ı değerlendirmek, geride kalma skoru ile doğrudan ilişkilendirilir ama bu durumun geçici olup olmadığına dair geçmiş veri testi yapılmamıştır (B07). Bu nedenle, MGROS'in yakalama adayı olarak kabul edilmesi, veri kalitesi uyarısı ve geçmiş test eksikliği nedeniyle güvenilir olamaz. Bu nedenle, bu hisse için 'POTENTIAL_CATCH_UP_CANDIDATE' etiketi kullanılamaz. Veri kalite kontrolü PASS_WITH_WARNINGS (E1), ancak bu durumda sert engel yok, yumusak uyarı var (E2), bu da analizde dikkatli olunması gerektiğini gösterir. Bu nedenle, MGROS'in geride kalması ve yakalama adayı olma durumu, kanıt sınırlarına göre yeterli değildir. (E3, E4, E5, E2, B07)\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E1 [check_data_quality]: Veri kalite kapisi sonucu PASS_WITH_WARNINGS (2024-01-01 - 2026-09-10); sert engel sayisi 0, uyari sayisi 1.\n  E2 [check_data_quality]: Uyari: BIMAS: 1 gunde hacim sifir.\n  E3 [rank_sector_relative_strength]: Perakende (BIMAS, MGROS, SOKM) son 20 islem gunu (2026-08-13 - 2026-09-10): sektor medyan getirisi %14.21.\n  E4 [rank_sector_relative_strength]: En geride kalan MGROS: getiri %-1.81, sektor medyanina fark -16.02 puan. Lider SOKM: getiri %14.88, fark 0.67 puan.\n  E5 [rank_sector_relative_strength]: Siralama (zayiftan gucluye): MGROS %-1.81 (fark -16.02 puan); BIMAS %14.21 (fark 0.0 puan); SOKM %14.88 (fark 0.67 puan).\n\nUYARILAR:\n  - BIMAS: 1 günde hacim sıfır. Bu, veri kalitesi açısından dikkat çekicidir ve analizde dikkate alınmalıdır. (E2)\n  - Geride kalmaya devam eden olayların kalıcı olabileceğini ve temel bozulmadan kaynaklandığını belirtmektedir. Bu nedenle, geçici olma durumu değerlendirilmemiştir. (B07)\n  - POTENTIAL_CATCH_UP_CANDIDATE etiketi, geçmiş veri testi (run_backtest) yapılmamış olduğu için kullanılamaz. (B07)\n\nRİSK KAPISI: PASS_WITH_WARNINGS\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-27T15:06:39.575+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-27T15:06:39.575+03:00"
+  },
+  "arac_erisimi": "dogrudan (surec ici AracKutusu)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data_quality",
+      "rank_sector_relative_strength"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B07",
+        "baslik": "Sektor geride kalma (lag score) ve yakalama",
+        "skor": 30.79,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 11; src/econllm/araclar/sektor.py, backtest.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 14.996,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B22",
+        "baslik": "Enflasyon muhasebesi (TMS 29) notu",
+        "skor": 7.437,
+        "kaynak": {
+          "tur": "veri sinirlamasi",
+          "ad": "Is Yatirim mali tablolar; src/econllm/araclar/temel.py"
+        }
+      }
+    ]
+  }
+}

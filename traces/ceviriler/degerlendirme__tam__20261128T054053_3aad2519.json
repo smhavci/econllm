@@ -1,0 +1,45 @@
+{
+  "kayit": "degerlendirme/tam/20261128T054053_3aad2519.json",
+  "kaynak_sha256": "bd48ed56f36e74af70b6c45d3a64f718dcaf25823a1d649c93c9401e91cb91de",
+  "zaman": "2026-11-30T16:54:05.713+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "For ASELS, 11 quarters of financial statements were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 19.6% in the first announcement (2023/Q4, KAP 2024-03-26 18:30) to 26.94% in the last announcement (2026/Q2, KAP 2026-08-04 18:39); Net Debt/EBITDA decreased from 0.83 to 0.53 during the same period (E14) (E24). There are 4 improved, 3 mixed, and 4 deteriorated announcements compared to the previous quarter. In the improved quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based 0.44 points, sector-based 1.32 points; 5 days XU100-based 6.82 points, sector-based 8.26 points; 20 days XU100-based 12.92 points, sector-based 9.4 points (E25). In the deteriorated quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based 1.63 points, sector-based 0.17 points; 5 days XU100-based -0.9 points, sector-based -5.41 points; 20 days XU100-based 2.41 points, sector-based -12.14 points (E27). The 5-day average abnormal return is better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be stated that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results should be interpreted with a small sample warning (E30, E31, E32).",
+    "uyarilar": [
+      "Historical association does not imply causation; improved balance sheets do not mean prices will rise.",
+      "Small sample: number of announcements per class is below 10."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "1",
+          "20",
+          "5"
+        ],
+        "fazla": [],
+        "mesaj": "number(s) — missing in the translation: 1, 20, 5"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:53:44.582+03:00",
+      "sure_sn": 25.0,
+      "ham_cikti": "{\"explanation\": \"For ASELS, 11 quarters of financial statements were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 19.6% in the first announcement (2023/Q4, KAP 2024-03-26 18:30) to 26.94% in the last announcement (2026/Q2, KAP 2026-08-04 18:39); Net Debt/EBITDA decreased from 0.83 to 0.53 during the same period (E14) (E24). There are 4 improved, 3 mixed, and 4 deteriorated announcements compared to the previous quarter. In the improved quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based 0.44 points, sector-based 1.32 points; 5 days XU100-based 6.82 points, sector-based 8.26 points; 20 days XU100-based 12.92 points, sector-based 9.4 points (E25). In the deteriorated quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based 1.63 points, sector-based 0.17 points; 5 days XU100-based -0.9 points, sector-based -5.41 points; 20 days XU100-based 2.41 points, sector-based -12.14 points (E27). The 5-day average abnormal return is better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be stated that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results should be interpreted with a small sample warning (E30, E31, E32).\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 948,
+      "cikti_token": 546
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:54:05.713+03:00",
+      "sure_sn": 21.13,
+      "ham_cikti": "{\"explanation\": \"For ASELS, 11 quarters of financial statements were released between 2024-01-01 and 2026-09-10; each quarter was matched to the announcement time, not the quarter-end date (E2). The EBITDA margin increased from 19.6% in the first announcement (2023/Q4, KAP 2024-03-26 18:30) to 26.94% in the last announcement (2026/Q2, KAP 2026-08-04 18:39); Net Debt/EBITDA decreased from 0.83 to 0.53 during the same period (E14) (E24). There are 4 improved, 3 mixed, and 4 deteriorated announcements compared to the previous quarter. In the improved quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based 0.44 points, sector-based 1.32 points; 5 days XU100-based 6.82 points, sector-based 8.26 points; 20 days XU100-based 12.92 points, sector-based 9.4 points (E25). In the deteriorated quarters (4 announcements), the average abnormal return after announcement: 1 day XU100-based 1.63 points, sector-based 0.17 points; 5 days XU100-based -0.9 points, sector-based -5.41 points; 20 days XU100-based 2.41 points, sector-based -12.14 points (E27). The 5-day average abnormal return is better in improved quarters than in deteriorated ones; however, the number of announcements in each class is very small, so this difference is not statistically significant. All announcement periods have been completed up to the analysis date (E28). These results reflect only historical association; it cannot be stated that improved balance sheets increase prices (E29). The number of announcements in each class is below the threshold, so the results should be interpreted with a small sample warning (E30, E31, E32).\", \"warnings\": [\"Historical association does not imply causation; improved balance sheets do not mean prices will rise.\", \"Small sample: number of announcements per class is below 10.\"]}",
+      "istem_token": 1545,
+      "cikti_token": 546
+    }
+  ]
+}

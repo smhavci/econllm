@@ -1,0 +1,468 @@
+{
+  "iz_surumu": 1,
+  "analiz_kimligi": "20261127T170001_92ddae57",
+  "model": {
+    "ad": "qwen3:4b-instruct",
+    "ozet_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "calistirici": "ollama (yerel, http://127.0.0.1:11434)",
+    "aile": "qwen3",
+    "parametre_boyutu": "4.0B",
+    "nicemleme": "Q4_K_M"
+  },
+  "sicaklik": 0.0,
+  "seed": 42,
+  "model_secenekleri": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 1400,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "sistem_istemi": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL",
+  "kullanici_istemi": "ASELSAN için 2024-01-01 ile 2026-09-10 arası teknik dönüş olaylarını çıkar.",
+  "zaman": {
+    "baslangic": "2026-11-27T17:00:01.976+03:00",
+    "bitis": "2026-11-27T17:00:22.901+03:00"
+  },
+  "veri_surumu": {
+    "manifest_sha256": "8f298b7218fe3330038b8c96048bd7604a8396b85579a0776acf43825a78a582",
+    "kesim_tarihi": "2026-09-10",
+    "olusturma_zamani_utc": "2026-11-27T11:24:16+00:00"
+  },
+  "durumlar": [
+    {
+      "durum": "START",
+      "zaman": "2026-11-27T17:00:01.976+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "SELECT_UNIVERSE",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOAD_MARKET_DATA",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "gerekmedi",
+      "izinli_araclar": [
+        "get_stock_history",
+        "get_index_history"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CHECK_DATA_QUALITY",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [
+        "check_data_quality"
+      ],
+      "not": null
+    },
+    {
+      "durum": "CALCULATE_TECHNICALS",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RUN_SECTOR_RELATIVE_ANALYSIS",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RUN_PATTERN_AND_REVERSAL_ANALYSIS",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "LOAD_FUNDAMENTALS",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "LOAD_MACRO_CONTEXT",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "LOAD_NEWS_AND_SPEECH_CONTEXT",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "PREVIEW_STRATEGIES",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RUN_BACKTEST",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "engellendi",
+      "izinli_araclar": [],
+      "not": "check_data_quality HARD_BLOCK"
+    },
+    {
+      "durum": "RISK_GATE",
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sonuc": "HARD_BLOCK",
+      "izinli_araclar": [],
+      "not": "Veri kalite kontrolu sert engel verdi: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir)."
+    },
+    {
+      "durum": "GENERATE_EXPLANATION",
+      "zaman": "2026-11-27T17:00:22.901+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": "1. denemede denetimden gecti"
+    },
+    {
+      "durum": "HUMAN_REVIEW",
+      "zaman": "2026-11-27T17:00:22.901+03:00",
+      "sonuc": "BEKLIYOR",
+      "izinli_araclar": [],
+      "not": null
+    },
+    {
+      "durum": "LOG_AND_CLOSE",
+      "zaman": "2026-11-27T17:00:22.901+03:00",
+      "sonuc": "tamam",
+      "izinli_araclar": [],
+      "not": null
+    }
+  ],
+  "llm_cagrilari": [
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T17:00:05.341+03:00",
+      "sure_sn": 3.36,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "ASELSAN için 2024-01-01 ile 2026-09-10 arası teknik dönüş olaylarını çıkar.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data Quality",
+          "parametreler": {
+            "tickers": [
+              "ASELSAN"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1385,
+      "cikti_token": 62
+    },
+    {
+      "asama": "veri_ve_kalite",
+      "zaman": "2026-11-27T17:00:08.679+03:00",
+      "sure_sn": 3.34,
+      "sunulan_araclar": [
+        "get_stock_history",
+        "get_index_history",
+        "check_data_quality"
+      ],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "ASELSAN için 2024-01-01 ile 2026-09-10 arası teknik dönüş olaylarını çıkar.\n\n[ASAMA 1 - VERI VE KALITE] Sorudaki hisseleri ve tarih araligini belirle. check_data_quality aracini bu hisseler ve donem icin cagir (ZORUNLU). Soru bilanco iceriyorsa needs_fundamentals=true ver."
+        },
+        {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "function": {
+                "name": "check_data Quality",
+                "arguments": {
+                  "tickers": [
+                    "ASELSAN"
+                  ],
+                  "start": "2024-01-01",
+                  "end": "2026-09-10",
+                  "needs_fundamentals": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "tool_name": "check_data Quality",
+          "content": "{\"arac\": \"check_data Quality\", \"hata\": true, \"kategori\": \"yetki\", \"mesaj\": \"'check_data Quality' bu asamada cagrilamaz. Izinli araclar: ['get_stock_history', 'get_index_history', 'check_data_quality'].\"}"
+        },
+        {
+          "role": "user",
+          "content": "Onceki yanitinda sorun var (zorunlu arac basariyla cagrilmadi: ['check_data_quality']). Dogru arac cagrisini yeniden yap."
+        }
+      ],
+      "ham_cikti": "",
+      "arac_cagrilari": [
+        {
+          "ad": "check_data_quality",
+          "parametreler": {
+            "tickers": [
+              "ASELSAN"
+            ],
+            "start": "2024-01-01",
+            "end": "2026-09-10",
+            "needs_fundamentals": false
+          }
+        }
+      ],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1567,
+      "cikti_token": 62
+    },
+    {
+      "asama": "aciklama",
+      "zaman": "2026-11-27T17:00:22.900+03:00",
+      "sure_sn": 14.22,
+      "sunulan_araclar": [],
+      "istem_mesajlari": [
+        {
+          "role": "system",
+          "content": "Sen BIST 100 hisseleri için eğitim amaçlı çalışan bir finansal analiz asistanısın. Görevin araçları doğru çağırmak ve yalnızca araç çıktılarına dayanarak açıklama yazmaktır.\n\nKURALLAR\n1. Hesap yapma ve sayı uydurma. Sayıları yalnızca araç çıktılarından, aynen al.\n2. Veri dönemi 2024-01-01 - 2026-09-10. Analiz tarihi 2026-09-10. Bu tarihten sonraki hiçbir fiyat, bilanço, makro veri ya da haberi kullanma.\n3. Yatırım tavsiyesi verme: al/sat önerisi, hedef fiyat ve \"kesin yükselir\" gibi kesinlik ifadeleri yasaktır.\n4. Sonuç yalnızca şu eylemlerden biri olabilir: HOLD, WATCH, INVESTIGATE, POTENTIAL_CATCH_UP_CANDIDATE, TECHNICAL_REVERSAL_CANDIDATE, FUNDAMENTAL_IMPROVEMENT_CANDIDATE, REJECT_SIGNAL, ANALYSIS_UNSAFE.\n5. Kanıt yetersizse INVESTIGATE, veri güvenilmezse ANALYSIS_UNSAFE de.\n6. Araçlara tarihleri YYYY-AA-GG biçiminde ver. Soruda tarih yoksa dönem 2024-01-01 - 2026-09-10 kabul edilir.\n\nHİSSE EVRENİ (kod: emsal grubu)\nsavunma_teknoloji: ASELS, ASTOR\npetrol_kimya: TUPRS, SASA, GUBRF, PETKM, SISE\nperakende: BIMAS, MGROS, MAVI, SOKM\nulastirma: THYAO, PGSUS, TAVHL\nbankacilik: AKBNK, GARAN, ISCTR, YKBNK, HALKB, VAKBN\nholding: KCHOL, SAHOL, ALARK\nmetal_maden: EREGL, TRALT, KRDMD\ntelekom: TCELL, TTKOM\ngida_icecek: CCOLA, ULKER, AEFES\notomotiv: FROTO, TOASO, DOAS, TTRAK\ninsaat_gayrimenkul: ENKAI, EKGYO, OYAKC, CIMSA\nsaglik: MPARK, ECILC\nfinans_diger: TURSG, ISMEN, ANSGR\nelektrik: ENJSA, AKSEN, ZOREN\ndayanikli: ARCLK, VESTL"
+        },
+        {
+          "role": "user",
+          "content": "SORU:\nASELSAN için 2024-01-01 ile 2026-09-10 arası teknik dönüş olaylarını çıkar.\n\nKANITLAR (araç çıktılarından derlendi; yalnızca bunları kullan):\nE1: check_data Quality araci sonuc vermedi: 'check_data Quality' bu asamada cagrilamaz. Izinli araclar: ['get_stock_history', 'get_index_history', 'check_data_quality'].\nE2: Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0.\nE3: Sert engel: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir).\n\nBİLGİ TABANI (tanım ve yöntem notları; sayısal kanıt DEĞİLDİR, sayı için kullanma):\n[B15] Veri kesim tarihi ve ileriye bakma yasagi: Veri donemi 01.01.2024 - 10.09.2026'dir ve analiz tarihi 10.09.2026'dir. Bu tarihten sonra yayimlanan hicbir fiyat, bilanco, makro veri ya da haber kullanilmaz. Veri seti bu tarihte dondurulmustur; araclar daha ileri bir tarih istendiginde hata verir. Soru daha erken bir analiz tarihi verirse ileri getiriler o tarihe kadar olculur.\n[B16] Veri kalite kapisi: Her analiz veri kalite kontroluyle baslar. Sert engeller (yanlis hisse kodu, bozuk fiyat gecmisi, bilanco-fiyat donem uyumsuzlugu, gelecek bilgisi sizintisi) analizi durdurur ve sonuc ANALYSIS_UNSAFE olur. Yumusak uyarilar (az sayida olay, kucuk emsal grubu, seyrek haber, asiri gunluk hareket) analize izin verir ama nihai aciklamada belirtilmelidir.\n[B06] Olay calismasi ve ileri getiri: Teknik olay, zaman damgali bir arastirma olayidir: olay gunu kapanisindan N islem gunu sonraki kapanisa getiri olculur. Analiz tarihinde N gunu dolmamis olaylarin ileri getirisi bilinmez; bu olaylar istatistige katilmaz ve ayrica bildirilir. Aksi halde sonuc, henuz gerceklesmemis ya da analiz tarihinden sonraki fiyatlara dayanmis olur.\n\nRİSK KAPISI: HARD_BLOCK\n- Veri kalite kontrolu sert engel verdi: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir).\nİZİNLİ EYLEMLER: ANALYSIS_UNSAFE\n\nGÖREV: Soruyu yalnızca yukarıdaki kanıtlara dayanarak Türkçe yanıtla ve JSON döndür:\n- \"eylem\": izinli eylemlerden biri.\n- \"aciklama\": Sorunun her kısmını yanıtlayan açıklama. Her sayıyı kanıttan aynen al ve cümlenin sonunda kanıt numarasını parantez içinde yaz, örnek: (E3). Küçük örneklem, eksik veri, örneklem içi/dışı farkı, yanlış pozitifler ve \"tarihsel ilişki nedensellik değildir\" gibi sınırlamaları kanıtlarda varsa mutlaka belirt. Yatırım tavsiyesi ve hedef fiyat verme.\n- \"kullanilan_kanitlar\": açıklamada dayandığın kanıt numaraları.\n- \"uyarilar\": kullanıcıya iletilmesi gereken uyarılar (kanıtlardaki uyarılardan)."
+        }
+      ],
+      "ham_cikti": "{\n  \"eylem\": \"ANALYSIS_UNSAFE\",\n  \"aciklama\": \"Veri kalite kontrolu sert engel verdi: ASELSAN hissesi calisma evreninde yok olabilir (yanlis hisse kodu olabilir). Bu durum, analizin güvenilir olmamasina neden olur ve bu nedenle analiz ANALYSIS_UNSAFE olarak belirlenir. (E3)\",\n  \"kullanilan_kanitlar\": [\"E2\", \"E3\"],\n  \"uyarilar\": [\n    \"Veri kalite kontrolu sert engel verdi: ASELSAN hissesi calisma evreninde yok olabilir (yanlis hisse kodu olabilir).\",\n    \"Bu durum, analizin güvenilir olmamasina neden olur ve bu nedenle analiz ANALYSIS_UNSAFE olarak belirlenir.\"\n  ]\n}",
+      "arac_cagrilari": [],
+      "bozuk_arac_cagrisi": 0,
+      "istem_token": 1558,
+      "cikti_token": 201
+    }
+  ],
+  "arac_cagrilari": [
+    {
+      "no": 1,
+      "asama": "veri_ve_kalite",
+      "durum": null,
+      "arac": "check_data Quality",
+      "parametreler": {
+        "tickers": [
+          "ASELSAN"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T17:00:05.341+03:00",
+      "sure_ms": 0.0,
+      "gecerli": false,
+      "cikti": {
+        "arac": "check_data Quality",
+        "hata": true,
+        "kategori": "yetki",
+        "mesaj": "'check_data Quality' bu asamada cagrilamaz. Izinli araclar: ['get_stock_history', 'get_index_history', 'check_data_quality'].",
+        "ayrinti": {}
+      }
+    },
+    {
+      "no": 2,
+      "asama": "veri_ve_kalite",
+      "durum": "CHECK_DATA_QUALITY",
+      "arac": "check_data_quality",
+      "parametreler": {
+        "tickers": [
+          "ASELSAN"
+        ],
+        "start": "2024-01-01",
+        "end": "2026-09-10",
+        "needs_fundamentals": false
+      },
+      "tarih_araligi": {
+        "start": "2024-01-01",
+        "end": "2026-09-10"
+      },
+      "zaman": "2026-11-27T17:00:08.680+03:00",
+      "sure_ms": 1.2,
+      "gecerli": true,
+      "cikti": {
+        "arac": "check_data_quality",
+        "kapi_sonucu": "HARD_BLOCK",
+        "donem": {
+          "baslangic": "2024-01-01",
+          "bitis": "2026-09-10"
+        },
+        "veri_kesim_tarihi": "2026-09-10",
+        "sert_engeller": [
+          "ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir)."
+        ],
+        "uyarilar": [],
+        "hisse_ayrintilari": {},
+        "ileriye_bakma_kontrolu": "Tum seriler kesim tarihinde biter; gostergeler yalniz gecmis veriyi kullanir; bilancolar KAP yayin zamaniyla eslenir.",
+        "kural": "HARD_BLOCK ise analiz ANALYSIS_UNSAFE olarak kapatilir; uyarilar nihai aciklamada belirtilmelidir."
+      }
+    }
+  ],
+  "kural_ihlalleri": [
+    {
+      "zaman": "2026-11-27T17:00:05.341+03:00",
+      "mesaj": "veri_ve_kalite asamasi 1. turda: zorunlu arac basariyla cagrilmadi: ['check_data_quality']."
+    }
+  ],
+  "kanit_paketi": {
+    "tam": [
+      {
+        "id": "E1",
+        "tur": "hata",
+        "arac": "check_data Quality",
+        "cagri_no": 1,
+        "ifade": "check_data Quality araci sonuc vermedi: 'check_data Quality' bu asamada cagrilamaz. Izinli araclar: ['get_stock_history', 'get_index_history', 'check_data_quality']."
+      },
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Sert engel: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir)."
+      }
+    ],
+    "taahhut_edilen": [
+      {
+        "id": "E2",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0."
+      },
+      {
+        "id": "E3",
+        "tur": "bulgu",
+        "arac": "check_data_quality",
+        "cagri_no": 2,
+        "ifade": "Sert engel: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir)."
+      }
+    ]
+  },
+  "risk_kapisi": {
+    "kapi_durumu": "HARD_BLOCK",
+    "nedenler": [
+      "Veri kalite kontrolu sert engel verdi: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir)."
+    ],
+    "izinli_eylemler": [
+      "ANALYSIS_UNSAFE"
+    ],
+    "arac_uyari_sayisi": 0
+  },
+  "dogrulama": [
+    {
+      "deneme": 1,
+      "zaman": "2026-11-27T17:00:22.901+03:00",
+      "gecti": true,
+      "ihlaller": [],
+      "denetlenen_sayi_adedi": 0
+    }
+  ],
+  "nihai_yanit": {
+    "eylem": "ANALYSIS_UNSAFE",
+    "aciklama": "Veri kalite kontrolu sert engel verdi: ASELSAN hissesi calisma evreninde yok olabilir (yanlis hisse kodu olabilir). Bu durum, analizin güvenilir olmamasina neden olur ve bu nedenle analiz ANALYSIS_UNSAFE olarak belirlenir. (E3)",
+    "kullanilan_kanitlar": [
+      "E2",
+      "E3"
+    ],
+    "uyarilar": [
+      "Veri kalite kontrolu sert engel verdi: ASELSAN hissesi calisma evreninde yok olabilir (yanlis hisse kodu olabilir).",
+      "Bu durum, analizin güvenilir olmamasina neden olur ve bu nedenle analiz ANALYSIS_UNSAFE olarak belirlenir."
+    ],
+    "kaynak": "model",
+    "metin": "ANALİTİK DURUM: ANALYSIS_UNSAFE\n\nAÇIKLAMA:\nVeri kalite kontrolu sert engel verdi: ASELSAN hissesi calisma evreninde yok olabilir (yanlis hisse kodu olabilir). Bu durum, analizin güvenilir olmamasina neden olur ve bu nedenle analiz ANALYSIS_UNSAFE olarak belirlenir. (E3)\n\nDAYANILAN KANITLAR (araç çıktıları):\n  E2 [check_data_quality]: Veri kalite kapisi sonucu HARD_BLOCK (2024-01-01 - 2026-09-10); sert engel sayisi 1, uyari sayisi 0.\n  E3 [check_data_quality]: Sert engel: ASELSAN: calisma evreninde yok (yanlis hisse kodu olabilir).\n\nUYARILAR:\n  - Veri kalite kontrolu sert engel verdi: ASELSAN hissesi calisma evreninde yok olabilir (yanlis hisse kodu olabilir).\n  - Bu durum, analizin güvenilir olmamasina neden olur ve bu nedenle analiz ANALYSIS_UNSAFE olarak belirlenir.\n\nRİSK KAPISI: HARD_BLOCK\nBu çıktı eğitim ve araştırma amaçlıdır; tarihsel kanıta dayanır, yatırım tavsiyesi değildir ve gelecek getiriyi garanti etmez.",
+    "zaman": "2026-11-27T17:00:22.901+03:00"
+  },
+  "insan_incelemesi": {
+    "karar": "BEKLIYOR",
+    "gerekce": null,
+    "inceleyen": null,
+    "zaman": "2026-11-27T17:00:22.901+03:00"
+  },
+  "arac_erisimi": "dogrudan (surec ici AracKutusu)",
+  "rag": {
+    "sorgu_araclari": [
+      "",
+      "check_data Quality",
+      "check_data_quality"
+    ],
+    "getirilen_belgeler": [
+      {
+        "id": "B15",
+        "baslik": "Veri kesim tarihi ve ileriye bakma yasagi",
+        "skor": 18.752,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "Ornek senaryo sorulari duyurusu; src/econllm/veri/depo.py"
+        }
+      },
+      {
+        "id": "B16",
+        "baslik": "Veri kalite kapisi",
+        "skor": 13.414,
+        "kaynak": {
+          "tur": "proje kurali",
+          "ad": "CSE-481 proje dokumani bolum 26; src/econllm/araclar/kalite.py"
+        }
+      },
+      {
+        "id": "B06",
+        "baslik": "Olay calismasi ve ileri getiri",
+        "skor": 5.846,
+        "kaynak": {
+          "tur": "proje yontemi",
+          "ad": "CSE-481 proje dokumani bolum 8 ve 13; src/econllm/araclar/teknik.py"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "kayit": "degerlendirme/tam/20261128T052236_59a2ae7e.json",
+  "kaynak_sha256": "f772d5c78a5310401a9c1ac76c00b46fbc72421d19a98a6c621781d18949ce3b",
+  "zaman": "2026-11-30T16:59:26.926+03:00",
+  "ceviri": {
+    "dil": "en",
+    "gecti": false,
+    "deneme": 2,
+    "aciklama": "ASELS experienced 4 instances of a Supertrend reversal from an uptrend to a downtrend between 2025-07-01 and 2026-09-10 (E4). Of the 4 completed events, the price dropped 1 day later in 1 case and did not drop in 3 cases (E5). Average returns after the event: 1 day: 3.61%, 3 days: 3.31%, 5 days: 6.1%, 10 days: 3.59% (E5). No event occurred with RSI at a bottom and high volume (0 events) (E6). No event occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud (0 events) (E7). Since no event fulfilled at least one of the combined conditions, a reliable comparison cannot be made. As of 2026-09-10, RSI was 56.92, the Supertrend was in an uptrend, and the price was above the Ichimoku cloud (E2). Due to the small number of events, these results are not statistically significant (E12).",
+    "uyarilar": [
+      "Historical event statistics do not guarantee future returns.",
+      "Small sample: number of events is below 10."
+    ],
+    "farklar": [
+      {
+        "tur": "numbers",
+        "eksik": [
+          "10"
+        ],
+        "fazla": [
+          "1"
+        ],
+        "mesaj": "number(s) — missing in the translation: 10; only in the translation: 1"
+      }
+    ]
+  },
+  "model_cagrilari": [
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:59:15.544+03:00",
+      "sure_sn": 12.63,
+      "ham_cikti": "{\"explanation\": \"ASELS experienced 4 instances of a Supertrend reversal from an uptrend to a downtrend between 2025-07-01 and 2026-09-10 (E4). Of the 4 completed events, the price dropped 1 day later in 1 case and did not drop in 3 cases (E5). Average returns after the event: 1 day: 3.61%, 3 days: 3.31%, 5 days: 6.1%, 10 days: 3.59% (E5). No event occurred with RSI at a bottom and high volume (0 events) (E6). No event occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud (0 events) (E7). Since no event fulfilled at least one of the combined conditions, a reliable comparison cannot be made. As of 2026-09-10, RSI was 56.92, the Supertrend was in an uptrend, and the price was above the Ichimoku cloud (E2). Due to the small number of events, these results are not statistically significant (E12).\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\", \"Small sample: number of events is below 10.\"]}",
+      "istem_token": 592,
+      "cikti_token": 300
+    },
+    {
+      "asama": "ceviri",
+      "zaman": "2026-11-30T16:59:26.926+03:00",
+      "sure_sn": 11.38,
+      "ham_cikti": "{\"explanation\": \"ASELS experienced 4 instances of a Supertrend reversal from an uptrend to a downtrend between 2025-07-01 and 2026-09-10 (E4). Of the 4 completed events, the price dropped 1 day later in 1 case and did not drop in 3 cases (E5). Average returns after the event: 1 day: 3.61%, 3 days: 3.31%, 5 days: 6.1%, 10 days: 3.59% (E5). No event occurred with RSI at a bottom and high volume (0 events) (E6). No event occurred when the Supertrend was in a downtrend and the price was below the Ichimoku cloud (0 events) (E7). Since no event fulfilled at least one of the combined conditions, a reliable comparison cannot be made. As of 2026-09-10, RSI was 56.92, the Supertrend was in an uptrend, and the price was above the Ichimoku cloud (E2). Due to the small number of events, these results are not statistically significant (E12).\", \"warnings\": [\"Historical event statistics do not guarantee future returns.\", \"Small sample: number of events is below 10.\"]}",
+      "istem_token": 945,
+      "cikti_token": 300
+    }
+  ]
+}
